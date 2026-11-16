@@ -1,15 +1,27 @@
 from pathlib import Path
+import pandas as pd
+import tabula
 
 from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from rag.loader import load_data
+
+
+from langchain_community.document_loaders import PyPDFLoader
+
+
+def load_pdf_file(file_path: str) -> list:
+    """upload the text of a PDF file for the RAG."""
+
+    loader = PyPDFLoader(file_path)
+
+    return loader.load()
 
 
 def create_embeddings(file_paths: list[str]) -> None:
-    """Découpe les documents, crée les embeddings et les stocke."""
+    """Cut the doduments, create embeddings and store them"""
 
     embeddings = OllamaEmbeddings(model="mxbai-embed-large")
 
@@ -19,33 +31,13 @@ def create_embeddings(file_paths: list[str]) -> None:
     )
 
     for file_path in file_paths:
-        df = load_data(file_path)
+
         file_name = Path(file_path).stem
 
-        documents = []
-
-        # Transforme chaque ligne en document
-        for i, row in df.iterrows():
-
-            content = " | ".join(
-                f"{column}: {value}"
-                for column, value in row.items()
-            )
-
-            documents.append(
-                Document(
-                    page_content=content,
-                    metadata={
-                        "source": file_path,
-                        "row": i
-                    }
-                )
-            )
-
-        # Découpe les documents en chunks
+        documents = load_pdf_file(file_name)
         chunks = splitter.split_documents(documents)
 
-        # Crée une collection par fichier
+        
         vector_store = Chroma(
             collection_name=file_name,
             persist_directory="./chroma_langchain_db",
