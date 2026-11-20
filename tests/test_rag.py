@@ -1,6 +1,5 @@
 
 from src.services.rag import (
-    create_embeddings,
     get_retriever,
     answer_with_rag
 )
@@ -50,8 +49,9 @@ for file_name, question in tests:
         print(f"\n--- Passage {i} ---")
         texte = " ".join(doc.page_content.split())
         print(texte[:1000])
-        #print("Métadonnées :", doc.metadata)
-       # print("\n--- RÉPONSE GÉNÉRÉE PAR QWEN ---")
+        print("Métadonnées :", doc.metadata)
+       
 
-        #response = answer_with_rag(question, file_name)
-        #print(response)
+        response = answer_with_rag(question, file_name)
+        print("\n--- RÉPONSE GÉNÉRÉE PAR QWEN ---")
+        print(response)
