@@ -1,342 +1,315 @@
+"""PDF indexing and retrieval for the C-MAPSS project."""
+
+import hashlib
+import json
+import re
 from pathlib import Path
 
-from langchain_ollama import OllamaEmbeddings
+import chromadb
+import pdfplumber
 from langchain_chroma import Chroma
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_ollama import ChatOllama
-import pymupdf
-import base64
-from langchain_ollama import ChatOllama
-from langchain_core.messages import HumanMessage
-from pypdf import Document
+from langchain_core.documents import Document
+from langchain_ollama import OllamaEmbeddings, ChatOllama
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+from docling.document_converter import (
+    DocumentConverter,
+    PdfFormatOption
+)
 
+from docling.datamodel.base_models import InputFormat
 
+from docling.datamodel.pipeline_options import (
+    PdfPipelineOptions,
+    TableFormerMode
+)
+
+from langchain_core.documents import Document
 
 
 DB_LOCATION = "./chroma_langchain_db"
+COLLECTION_NAME = "technical_documentation"
+OLLAMA_URL = "http://172.20.128.1:11434"
+EMBEDDING_MODEL = "mxbai-embed-large"
+FORMULAS_FILE = "./formules_verifiees.json"
 
-embeddings = OllamaEmbeddings(
-        model="mxbai-embed-large",
-        base_url="http://172.20.128.1:11434"
+embeddings = OllamaEmbeddings(model=EMBEDDING_MODEL, base_url=OLLAMA_URL)
+
+
+SENSORS = {
+    "T2": "fan inlet total temperature; température totale entrée soufflante",
+    "T24": "LPC outlet total temperature; température totale sortie compresseur basse pression",
+    "T30": "HPC outlet total temperature; température totale sortie compresseur haute pression",
+    "T50": "LPT outlet total temperature; température totale sortie turbine basse pression",
+    "P2": "fan inlet pressure; pression entrée soufflante",
+    "P15": "bypass duct total pressure; pression totale conduit secondaire",
+    "P30": "HPC outlet total pressure; pression totale sortie compresseur haute pression",
+    "Nf": "physical fan speed; vitesse physique soufflante",
+    "Nc": "physical core speed; vitesse physique du corps moteur",
+    "epr": "engine pressure ratio; rapport de pression moteur",
+    "Ps30": "HPC outlet static pressure; pression statique sortie compresseur haute pression",
+    "Phi": "fuel flow to Ps30 ratio; rapport débit carburant sur Ps30",
+    "NRf": "corrected fan speed; vitesse corrigée soufflante",
+    "NRc": "corrected core speed; vitesse corrigée corps moteur",
+    "BPR": "bypass ratio; taux de dilution",
+    "farB": "burner fuel-air ratio; rapport carburant-air",
+    "htBleed": "bleed enthalpy; enthalpie de soutirage",
+    "Nf_dmd": "demanded fan speed; vitesse demandée soufflante",
+    "PCNfR_dmd": "demanded corrected fan speed; vitesse corrigée demandée soufflante",
+    "W31": "HPT coolant bleed; débit de refroidissement turbine haute pression",
+    "W32": "LPT coolant bleed; débit de refroidissement turbine basse pression",
+}
+
+
+
+def create_pdf_converter() -> DocumentConverter:
+
+    pipeline_options = PdfPipelineOptions()
+
+    pipeline_options.artifacts_path = (
+        Path.home() / ".cache/docling/models"
     )
 
-llm= ChatOllama(
-    model = "qwen3:8b",
-    base_url = "http://172.20.128.1:11434"
-)
+    pipeline_options.do_ocr = False
 
-
-
-
-
-def describe_image(image_bytes: bytes, extension: str) -> str:
-    encoded_image = base64.b64encode(image_bytes).decode("utf-8")
-
-    mime_type = "image/jpeg" if extension.lower() in ("jpg", "jpeg") else "image/png"
-
-    message = HumanMessage(
-        content=[
-            {
-                "type": "text",
-                "text": (
-                    "Décris cette image technique issue d'un document "
-                    "sur les moteurs d'avion. Identifie les composants, "
-                    "les axes, les unités et les informations importantes. "
-                    "N'invente aucune information illisible."
-                )
-            },
-            {
-                "type": "image_url",
-                "image_url": f"data:{mime_type};base64,{encoded_image}"
-            }
-        ]
+    pipeline_options.do_table_structure = True
+    pipeline_options.table_structure_options.mode = (
+        TableFormerMode.ACCURATE
     )
 
-    response = llm.invoke([message])
-    return response.content
+    #pipeline_options.do_formula_enrichment = True
 
+    pipeline_options.do_formula_enrichment = False
+    pipeline_options.do_code_enrichment = False
 
-def extract_tables(pdf_path: str):
-    tables = []
+    pipeline_options.do_picture_description = False
+    pipeline_options.do_picture_classification = False
 
-    with pymupdf.open(pdf_path) as pdf:
-        for page_number, page in enumerate(pdf, start=1):
-            for table in page.find_tables().tables:
-                tables.append({
-                    "page": page_number,
-                    "data": table.extract()
-                })
-
-    return tables
-
-
-
-
-def extract_images(pdf_path: str) -> list[dict]:
-    images = []
-
-    with pymupdf.open(pdf_path) as pdf:
-        for page_number, page in enumerate(pdf, start=1):
-            for image in page.get_images(full=True):
-                xref = image[0]
-                image_data = pdf.extract_image(xref)
-
-                images.append({
-                    "page": page_number,
-                    "image_bytes": image_data["image"],
-                    "extension": image_data["ext"]
-                })
-
-    return images
-
-def load_pdf_file(file_path: str) -> list:
-    """Charge le texte d'un fichier PDF."""
-
-    loader = PyPDFLoader(file_path)
-    return loader.load()
-
-
-import re
-import unicodedata
-
-from pathlib import Path
-from langchain_core.documents import Document
-from langchain_community.document_loaders import PyPDFLoader
-
-
-
-
-def clean_text(text: str) -> str:
-    
-    text = text.replace("\x00", "")
-    text = text.replace("\u00a0", " ")
-
-    
-    text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)
-
-    
-    text = re.sub(r"(?<!\n)\n(?!\n)", " ", text)
-
-    text = re.sub(r"\n{2,}", "\n\n", text)
-
-    
-    text = re.sub(r"[ \t]+", " ", text)
-
-    return text.strip()
-
-
-
-
-def load_pdf_file(file_path: str) -> list[Document]:
-    documents = PyPDFLoader(file_path).load()
-
-    for doc in documents:
-        doc.page_content = clean_text(doc.page_content)
-        doc.metadata["type"] = "text"
-
-    return [doc for doc in documents if doc.page_content]
-
-
-
-
-def format_table(table: dict, file_path: str) -> Document:
-    rows = table["data"]
-
-    lines = []
-
-    for row in rows:
-        cells = [
-            str(cell).strip() if cell is not None else ""
-            for cell in row
-        ]
-
-        lines.append(" | ".join(cells))
-
-    return Document(
-        page_content="\n".join(lines),
-        metadata={
-            "source": file_path,
-            "page": table["page"] - 1,
-            "type": "table"
+    return DocumentConverter(
+        format_options={
+            InputFormat.PDF: PdfFormatOption(
+                pipeline_options=pipeline_options
+            )
         }
     )
 
+def clean_text(text: str) -> str:
+    """delete useless invisible characters"""
+    text = text.replace("\x00", "")
+    text = text.replace("\u00a0", " ")
 
+    # Réunir les mots coupés en fin de ligne
+    text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)
+    # Remplacer les retours à la ligne simples par des espaces
+    text = re.sub(r"(?<!\n)\n(?!\n)", " ", text)
+    # Conserver les séparations entre paragraphes
+    text = re.sub(r"\n{2,}", "\n\n", text)
+    # Supprimer les espaces multiples
+    text = re.sub(r"[ \t]+", " ", text)
 
+    return text.strip()
+ 
+def load_pdf_file(file_path):
+    """Load the regular text of a PDF, keeping the source and page number."""
+    documents = []
+    for doc in PyPDFLoader(str(file_path)).load():
+        content = clean_text(doc.page_content)
+        if content:
+            documents.append(Document(
+                page_content=content,
+                metadata={"source": str(Path(file_path).resolve()),
+                          "page": doc.metadata.get("page", 0), "type": "text"},
+            ))
+    return documents
 
-def format_tables(file_path: str) -> list[Document]:
-    tables = extract_tables(file_path)
+#unique initialisation of the converter
+pdf_converter = create_pdf_converter()
 
-    return [
-        format_table(table, file_path)
-        for table in tables
-        if table["data"]
-    ]
+def load_pdf_file(file_path: str) -> list[Document]:
 
+    print("Début de la conversion Docling...", flush=True)
+    result = pdf_converter.convert(file_path)
+    print("Conversion Docling terminée.", flush=True)
 
-
-
-def format_images(file_path: str) -> list[Document]:
-    images = extract_images(file_path)
+    doc = result.document
 
     documents = []
 
-    for image in images:
-        description = describe_image(
-            image["image_bytes"],
-            image["extension"]
+    for page_number in sorted(doc.pages):
+
+        content = doc.export_to_markdown(
+            page_no=page_number
         )
 
-        if not description.strip():
-            continue
+        if content.strip():
 
-        documents.append(
-            Document(
-                page_content=clean_text(description),
-                metadata={
-                    "source": file_path,
-                    "page": image["page"] - 1,
-                    "type": "image"
-                }
+            documents.append(
+                Document(
+                    page_content=content,
+                    metadata={
+                        "source": file_path,
+                        "page": page_number - 1,
+                        "type": "structured"
+                    }
+                )
             )
-        )
 
     return documents
-
-
-
-
-def normalize_collection_name(file_name: str) -> str:
-    name = Path(file_name).stem
-
-    name = unicodedata.normalize("NFKD", name)
-    name = name.encode("ascii", "ignore").decode("ascii")
-
-    name = re.sub(r"[^a-zA-Z0-9._-]+", "_", name)
-    name = name.strip("._-")
-
-    if len(name) < 3:
-        raise ValueError("Nom de collection trop court")
-
-    if len(name) > 512:
-        name = name[:512].rstrip("._-")
-
-    return name
-
-
+    
 
 
 def prepare_documents(file_path: str) -> list[Document]:
-    documents = load_pdf_file(file_path)
 
-    documents.extend(format_tables(file_path))
-    documents.extend(format_images(file_path))
-
-    return documents
+    return load_pdf_file(file_path)
 
 
-def create_embeddings(file_paths: list[str]) -> None:
-    """cut and indexes texts in chroma"""
+
+def get_vector_store():
+    """ Open the same persistent Chroma collection for indexing and searching."""
+    return Chroma(collection_name=COLLECTION_NAME,
+                  persist_directory=DB_LOCATION, embedding_function=embeddings)
+
+
+def clear_collection(confirm=False):
+    """ Remove only the RAG collection, after explicit confirmation."""
+    if not confirm:
+        raise ValueError("Pass confirm=True to delete the collection.")
+    client = chromadb.PersistentClient(path=DB_LOCATION)
+    if COLLECTION_NAME in [item.name for item in client.list_collections()]:
+        client.delete_collection(COLLECTION_NAME)
+        print("Collection deleted:", COLLECTION_NAME)
+    else:
+        print("Collection does not exist.")
+
+
+
+def document_id(doc):
+    """Make a repeatable ID so re-indexing does not create duplicate chunks."""
+    text = f"{doc.metadata}|{doc.page_content}"
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+
+def create_embeddings(folder_path: str) -> None:
+
+    vector_store = Chroma(
+        collection_name=COLLECTION_NAME,
+        persist_directory=DB_LOCATION,
+        embedding_function=embeddings
+    )
 
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=800,
         chunk_overlap=150
     )
 
-    for file_path in file_paths:
+    pdf_files = sorted(Path(folder_path).rglob("*.pdf"))
 
-        file_name = Path(file_path).stem
+    if not pdf_files:
+        print("Aucun PDF trouvé.")
+        return
 
-        print(f"\nChargement du PDF : {file_name}")
+    for pdf_path in pdf_files:
 
-        documents = prepare_documents(file_path)
-        
+        print(f"\nIndexation : {pdf_path.name}", flush=True)
+
+        print("Début de l'extraction...", flush=True)
+        documents = load_pdf_file(str(pdf_path))
+        print("Extraction terminée.", flush=True)
+
+        if not documents:
+            print("Aucun contenu extrait.")
+            continue
+
+        print("Début du chunking...", flush=True)
         chunks = splitter.split_documents(documents)
+        print("Chunking terminé.", flush=True)
 
+        
+        ids = [
+            hashlib.sha256(
+                f"{pdf_path.resolve()}:{i}:{chunk.page_content}".encode("utf-8")
+            ).hexdigest()
+            for i, chunk in enumerate(chunks)
+        ]
 
-        print(f"Nombre de chunks : {len(chunks)}")
-
-        vector_store = Chroma(
-            collection_name=file_name,
-            persist_directory="./chroma_langchain_db",
-            embedding_function=embeddings
+        
+        existing_ids = set(
+            vector_store.get(ids=ids, include=[])["ids"]
         )
 
-        batch_size = 10
+        pending = [
+            (chunk, chunk_id)
+            for chunk, chunk_id in zip(chunks, ids)
+            if chunk_id not in existing_ids
+        ]
 
-        for i in range(0, len(chunks), batch_size):
+        print(f"Nombre de chunks : {len(chunks)}")
+        print(f"Déjà indexés : {len(existing_ids)}")
+        print(f"Restant à indexer : {len(pending)}")
 
-            batch = chunks[i:i + batch_size]
+       
+        for i in range(0, len(pending), 10):
 
-            print(
-                f"Indexation : {i + 1}/{len(chunks)}"
+            batch = pending[i:i + 10]
+
+            vector_store.add_documents(
+                documents=[chunk for chunk, _ in batch],
+                ids=[chunk_id for _, chunk_id in batch]
             )
 
-            vector_store.add_documents(batch)
+            print(
+                f"Progression : "
+                f"{min(i + 10, len(pending))}/{len(pending)}"
+            )
 
-        print(f"Indexation terminée : {file_name}")
-
-
-def get_retriever(file_name: str):
-    """gives back the document part concerned"""
-
-    vector_store = Chroma(
-        collection_name=normalize_collection_name(file_name),
-        persist_directory=DB_LOCATION,
-        embedding_function=embeddings
-    )
-
-    return vector_store.as_retriever(
-        search_kwargs={"k": 5}
-    )
+        print(f"Indexation terminée : {pdf_path.name}")
 
 
 
-def answer_with_rag(question: str, file_name: str) -> str:
-    """answer a question with pdf informations"""
-   
-    retriever = get_retriever(file_name)
-    documents = retriever.invoke(question)
+def get_retriever(k=5):
+    """Return the five most similar chunks by default, without calling Qwen."""
+    return get_vector_store().as_retriever(search_kwargs={"k": k})
 
+
+
+def test_retrieval(question, k=5):
+    """Print retrieved chunks and distances to evaluate retrieval without an LLM"""
+    results = get_vector_store().similarity_search_with_score(question, k=k)
+    for rank, (doc, distance) in enumerate(results, start=1):
+        source = Path(doc.metadata.get("source", "")).name
+        page = doc.metadata.get("page", 0) + 1
+        print(f"\n{rank}. {source} | page {page} | "
+              f"{doc.metadata.get('type')} | distance {distance:.4f}")
+        print(doc.page_content[:600])
+    return [doc for doc, _ in results]
+
+
+
+def answer_with_rag(question, file_name=None):
+    """Optionally generate a sourced explanation using Qwen and retrieved documents"""
+    documents = get_retriever().invoke(question)
+    if file_name:
+        documents = [doc for doc in documents
+                     if Path(doc.metadata.get("source", "")).name == Path(file_name).name]
     if not documents:
         return "Aucun passage documentaire trouvé."
 
-        
     context = "\n\n".join(
-        f"Source : {doc.metadata.get('source', 'inconnue')}\n"
-        f"Page : {doc.metadata.get('page', -1) + 1}\n"
-        f"Type : {doc.metadata.get('type', 'text')}\n"
-        f"Contenu :\n{doc.page_content}"
+        f"Source: {Path(doc.metadata['source']).name}, "
+        f"page: {doc.metadata['page'] + 1}, type: {doc.metadata['type']}\n"
+        f"{doc.page_content}"
         for doc in documents
     )
-
-    
-    llm = ChatOllama(
-        model="qwen2.5", 
-        base_url="http://172.20.128.1:11434"
+    prompt = (
+        "Tu es un assistant spécialisé dans les moteurs turbofans et C-MAPSS. "
+        "Utilise les documents fournis, cite leurs sources et pages, "
+        "précise les hypothèses et ne confonds pas observation et causalité. "
+        "Si les sources ne suffisent pas, dis-le.\n\n"
+        f"Documents:\n{context}\n\nQuestion: {question}"
     )
-
-    prompt = f"""
-    Tu es un assistant spécialisé dans l'analyse de moteurs d'avion.
-
-    Réponds à la question en utilisant les documents fournis.
-    N'invente pas d'informations absentes des documents.
-    Si les documents ne permettent pas de répondre, indique-le.
-
-    Documents :
-    {context}
-
-    Question :
-    {question}
-    """
-
-    response = llm.invoke(prompt)
-
-    return response.content
-
-
-
+    llm = ChatOllama(model="qwen3:8b", base_url=OLLAMA_URL, temperature=0)
+    return str(llm.invoke(prompt).content)
 
 
