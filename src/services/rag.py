@@ -1,14 +1,12 @@
 """PDF indexing and retrieval for the C-MAPSS project."""
 
+import os
 import hashlib
-import json
-import re
 from pathlib import Path
 
 import chromadb
-import pdfplumber
+
 from langchain_chroma import Chroma
-from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.documents import Document
 from langchain_ollama import OllamaEmbeddings, ChatOllama
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -17,24 +15,53 @@ from docling.document_converter import (
     DocumentConverter,
     PdfFormatOption
 )
-
 from docling.datamodel.base_models import InputFormat
-
 from docling.datamodel.pipeline_options import (
     PdfPipelineOptions,
     TableFormerMode
 )
 
-from langchain_core.documents import Document
+OLLAMA_HOST = os.getenv(
+    "OLLAMA_HOST",
+    "http://localhost:11434"
+)
+
+OLLAMA_MODEL = os.getenv(
+    "OLLAMA_MODEL",
+    "qwen3:8b"
+)
+
+EMBEDDING_MODEL = os.getenv(
+    "OLLAMA_EMBEDDING_MODEL",
+    "mxbai-embed-large"
+)
+
+DB_LOCATION = os.getenv(
+    "CHROMA_DB_PATH",
+    "./chroma_langchain_db"
+)
+
+DOCUMENTS_PATH = os.getenv(
+    "RAG_DOCUMENTS_PATH",
+    "./src/rag_documents"
+)
+
+DOCLING_ARTIFACTS_PATH = Path(
+    os.getenv(
+        "DOCLING_ARTIFACTS_PATH",
+        str(Path.home() / ".cache/docling/models")
+    )
+)
 
 
-DB_LOCATION = "./chroma_langchain_db"
 COLLECTION_NAME = "technical_documentation"
-OLLAMA_URL = "http://172.20.128.1:11434"
-EMBEDDING_MODEL = "mxbai-embed-large"
+
 FORMULAS_FILE = "./formules_verifiees.json"
 
-embeddings = OllamaEmbeddings(model=EMBEDDING_MODEL, base_url=OLLAMA_URL)
+embeddings = OllamaEmbeddings(
+    model=EMBEDDING_MODEL,
+    base_url=OLLAMA_HOST
+)
 
 
 SENSORS = {
@@ -67,9 +94,7 @@ def create_pdf_converter() -> DocumentConverter:
 
     pipeline_options = PdfPipelineOptions()
 
-    pipeline_options.artifacts_path = (
-        Path.home() / ".cache/docling/models"
-    )
+    pipeline_options.artifacts_path = DOCLING_ARTIFACTS_PATH
 
     pipeline_options.do_ocr = False
 
@@ -94,42 +119,24 @@ def create_pdf_converter() -> DocumentConverter:
         }
     )
 
-def clean_text(text: str) -> str:
-    """delete useless invisible characters"""
-    text = text.replace("\x00", "")
-    text = text.replace("\u00a0", " ")
 
-    # Réunir les mots coupés en fin de ligne
-    text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)
-    # Remplacer les retours à la ligne simples par des espaces
-    text = re.sub(r"(?<!\n)\n(?!\n)", " ", text)
-    # Conserver les séparations entre paragraphes
-    text = re.sub(r"\n{2,}", "\n\n", text)
-    # Supprimer les espaces multiples
-    text = re.sub(r"[ \t]+", " ", text)
-
-    return text.strip()
  
-def load_pdf_file(file_path):
-    """Load the regular text of a PDF, keeping the source and page number."""
-    documents = []
-    for doc in PyPDFLoader(str(file_path)).load():
-        content = clean_text(doc.page_content)
-        if content:
-            documents.append(Document(
-                page_content=content,
-                metadata={"source": str(Path(file_path).resolve()),
-                          "page": doc.metadata.get("page", 0), "type": "text"},
-            ))
-    return documents
 
-#unique initialisation of the converter
-pdf_converter = create_pdf_converter()
+pdf_converter = None
+
+
+def get_pdf_converter() -> DocumentConverter:
+    global pdf_converter
+
+    if pdf_converter is None:
+        pdf_converter = create_pdf_converter()
+
+    return pdf_converter
 
 def load_pdf_file(file_path: str) -> list[Document]:
 
     print("Début de la conversion Docling...", flush=True)
-    result = pdf_converter.convert(file_path)
+    result = get_pdf_converter().convert(file_path)
     print("Conversion Docling terminée.", flush=True)
 
     doc = result.document
@@ -191,7 +198,7 @@ def document_id(doc):
 
 
 
-def create_embeddings(folder_path: str) -> None:
+def create_embeddings(folder_path: str = DOCUMENTS_PATH ) -> None:
 
     vector_store = Chroma(
         collection_name=COLLECTION_NAME,
@@ -226,10 +233,18 @@ def create_embeddings(folder_path: str) -> None:
         chunks = splitter.split_documents(documents)
         print("Chunking terminé.", flush=True)
 
+        if not chunks:
+            print("Aucun chunk généré.")
+            continue
+
         
+        relative_path = pdf_path.relative_to(
+            Path(folder_path)
+        ).as_posix()
+
         ids = [
             hashlib.sha256(
-                f"{pdf_path.resolve()}:{i}:{chunk.page_content}".encode("utf-8")
+                f"{relative_path}:{i}:{chunk.page_content}".encode("utf-8")
             ).hexdigest()
             for i, chunk in enumerate(chunks)
         ]
@@ -309,7 +324,10 @@ def answer_with_rag(question, file_name=None):
         "Si les sources ne suffisent pas, dis-le.\n\n"
         f"Documents:\n{context}\n\nQuestion: {question}"
     )
-    llm = ChatOllama(model="qwen3:8b", base_url=OLLAMA_URL, temperature=0)
+    llm = ChatOllama(
+    model=OLLAMA_MODEL,
+    base_url=OLLAMA_HOST
+)
     return str(llm.invoke(prompt).content)
 
 

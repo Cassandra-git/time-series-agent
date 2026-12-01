@@ -16,7 +16,8 @@ COPY src/ ./src/
 COPY main.py ./
 
 # Installer les dépendances et le projet
-RUN uv sync --locked
+RUN --mount=type=cache,target=/root/.cache/uv \
+    UV_LINK_MODE=copy uv sync --locked
 
 # Utiliser l'environnement virtuel
 ENV PATH="/app/.venv/bin:$PATH"
