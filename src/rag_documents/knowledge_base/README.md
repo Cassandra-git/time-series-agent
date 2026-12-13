@@ -1,0 +1,9 @@
+# Knowledge Base turbofan — version pilote à valider
+
+Fiches Markdown UTF-8 avec front matter YAML (syntaxe JSON compatible YAML). Anglais scientifique conservé, titres bilingues. Toutes les fiches sont draft : validation humaine requise. Les références indiquent les pages physiques du PDF (1-based), pas les pages imprimées. Les relations algébriques et définitions statistiques ajoutées sont signalées. Les fiches ne constituent pas une procédure de maintenance.
+
+Indexation : lire uniquement fiches/**/*.md ; parser le front matter, conserver id, scope, validation_status et sources (JSON sérialisé pour Chroma). Après validation, indexer seulement les fiches approuvées. Utiliser le splitter actuel 800/150, rattacher titre et identifiant à chaque chunk, conserver les références dans les métadonnées. Ne pas indexer README, audit ou sources.json. Vérifier la longueur après contextualisation. Une collection expérimentale distincte peut contenir les brouillons, sans usage opérationnel. Ne pas convertir ces Markdown en PDF.
+
+Les PDF originaux restent dans rag_documents. Ne pas supprimer la collection baseline. Les références sont locales, les DOI et la provenance du tableau n'ont pas été vérifiés en ligne. Aucun Recall@5 mesuré ici. Les fiches de relations sont des synthèses prudentes, non des citations verbatim. Les formules sont transcrites ou simplifiées depuis le texte extrait, sans contrôle visuel exhaustif : validation des équations indispensable.
+
+Lacunes prioritaires : documentation officielle C-MAPSS (architecture, unités, corrections, régulation, modes de dégradation, paramètres de santé), cartes compresseur/turbine, signatures de défauts et modèles dynamiques. Pas de diagnostic automatique ni de délais causaux inventés. Les fiches sont un socle, non une couverture exhaustive des relations possibles.

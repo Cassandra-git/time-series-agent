@@ -1,8 +1,8 @@
 """PDF indexing and retrieval for the C-MAPSS project."""
 
-import os
 import hashlib
 from pathlib import Path
+import re
 
 import chromadb
 
@@ -21,72 +21,316 @@ from docling.datamodel.pipeline_options import (
     TableFormerMode
 )
 
-OLLAMA_HOST = os.getenv(
-    "OLLAMA_HOST",
-    "http://localhost:11434"
-)
+from agent.config import Settings
 
-OLLAMA_MODEL = os.getenv(
-    "OLLAMA_MODEL",
-    "qwen3:8b"
-)
+settings = Settings.from_env()
 
-EMBEDDING_MODEL = os.getenv(
-    "OLLAMA_EMBEDDING_MODEL",
-    "mxbai-embed-large"
-)
-
-DB_LOCATION = os.getenv(
-    "CHROMA_DB_PATH",
-    "./chroma_langchain_db"
-)
-
-DOCUMENTS_PATH = os.getenv(
-    "RAG_DOCUMENTS_PATH",
-    "./src/rag_documents"
-)
-
-DOCLING_ARTIFACTS_PATH = Path(
-    os.getenv(
-        "DOCLING_ARTIFACTS_PATH",
-        str(Path.home() / ".cache/docling/models")
-    )
-)
-
-
-COLLECTION_NAME = "technical_documentation"
-
-FORMULAS_FILE = "./formules_verifiees.json"
 
 embeddings = OllamaEmbeddings(
-    model=EMBEDDING_MODEL,
-    base_url=OLLAMA_HOST
+    model=settings.embedding_model,
+    base_url=settings.ollama_host
 )
 
 
+NASA_2008 = (
+    "Saxena et al. (2008). "
+    "Damage Propagation Modeling for Aircraft Engine "
+    "Run-to-Failure Simulation. Table 2. "
+    "https://doi.org/10.1109/PHM.2008.4711414"
+)
+
 SENSORS = {
-    "T2": "fan inlet total temperature; température totale entrée soufflante",
-    "T24": "LPC outlet total temperature; température totale sortie compresseur basse pression",
-    "T30": "HPC outlet total temperature; température totale sortie compresseur haute pression",
-    "T50": "LPT outlet total temperature; température totale sortie turbine basse pression",
-    "P2": "fan inlet pressure; pression entrée soufflante",
-    "P15": "bypass duct total pressure; pression totale conduit secondaire",
-    "P30": "HPC outlet total pressure; pression totale sortie compresseur haute pression",
-    "Nf": "physical fan speed; vitesse physique soufflante",
-    "Nc": "physical core speed; vitesse physique du corps moteur",
-    "epr": "engine pressure ratio; rapport de pression moteur",
-    "Ps30": "HPC outlet static pressure; pression statique sortie compresseur haute pression",
-    "Phi": "fuel flow to Ps30 ratio; rapport débit carburant sur Ps30",
-    "NRf": "corrected fan speed; vitesse corrigée soufflante",
-    "NRc": "corrected core speed; vitesse corrigée corps moteur",
-    "BPR": "bypass ratio; taux de dilution",
-    "farB": "burner fuel-air ratio; rapport carburant-air",
-    "htBleed": "bleed enthalpy; enthalpie de soutirage",
-    "Nf_dmd": "demanded fan speed; vitesse demandée soufflante",
-    "PCNfR_dmd": "demanded corrected fan speed; vitesse corrigée demandée soufflante",
-    "W31": "HPT coolant bleed; débit de refroidissement turbine haute pression",
-    "W32": "LPT coolant bleed; débit de refroidissement turbine basse pression",
+    "T2": {
+        "definition": "Fan inlet total temperature",
+        "description": "Température totale à l'entrée de la soufflante.",
+        "component": "Fan",
+        "location": "Fan inlet",
+        "unit": "degR",
+        "physical_principles": [
+            "Total temperature"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "T24": {
+        "definition": "Low pressure compressor outlet total temperature",
+        "description": "Température totale en sortie du compresseur basse pression.",
+        "component": "Low pressure compressor (LPC)",
+        "location": "LPC outlet",
+        "unit": "degR",
+        "physical_principles": [
+            "Total temperature",
+            "Low pressure compression"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "T30": {
+        "definition": "High pressure compressor outlet total temperature",
+        "description": "Température totale en sortie du compresseur haute pression.",
+        "component": "High pressure compressor (HPC)",
+        "location": "HPC outlet",
+        "unit": "degR",
+        "physical_principles": [
+            "Total temperature",
+            "High pressure compression"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "T50": {
+        "definition": "Low pressure turbine outlet total temperature",
+        "description": "Température totale en sortie de la turbine basse pression.",
+        "component": "Low pressure turbine (LPT)",
+        "location": "LPT outlet",
+        "unit": "degR",
+        "physical_principles": [
+            "Total temperature",
+            "Low pressure turbine"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "P2": {
+        "definition": "Fan inlet pressure",
+        "description": "Pression à l'entrée de la soufflante.",
+        "component": "Fan",
+        "location": "Fan inlet",
+        "unit": "psia",
+        "physical_principles": [
+            "Pressure"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "P15": {
+        "definition": "Bypass duct total pressure",
+        "description": "Pression totale dans le conduit secondaire.",
+        "component": "Bypass duct",
+        "location": "Bypass duct",
+        "unit": "psia",
+        "physical_principles": [
+            "Total pressure",
+            "Bypass airflow"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "P30": {
+        "definition": "High pressure compressor outlet total pressure",
+        "description": "Pression totale en sortie du compresseur haute pression.",
+        "component": "High pressure compressor (HPC)",
+        "location": "HPC outlet",
+        "unit": "psia",
+        "physical_principles": [
+            "Total pressure",
+            "High pressure compression"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "Nf": {
+        "definition": "Actual fan rotational speed",
+        "description": "Vitesse physique de rotation de la soufflante.",
+        "component": "Fan",
+        "location": None,
+        "unit": "rpm",
+        "physical_principles": [
+            "Rotational speed"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "Nc": {
+        "definition": "Actual core rotational speed",
+        "description": "Vitesse physique de rotation du corps moteur.",
+        "component": "Engine core",
+        "location": None,
+        "unit": "rpm",
+        "physical_principles": [
+            "Rotational speed"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "epr": {
+        "definition": "Engine pressure ratio",
+        "description": "Rapport entre les pressions P50 et P2.",
+        "component": "Engine",
+        "location": None,
+        "unit": "dimensionless",
+        "physical_principles": [
+            "Pressure ratio"
+        ],
+        "physical_relationships": [
+            "epr = P50 / P2"
+        ],
+        "sources": [NASA_2008]
+    },
+
+    "Ps30": {
+        "definition": "High pressure compressor outlet static pressure",
+        "description": "Pression statique en sortie du compresseur haute pression.",
+        "component": "High pressure compressor (HPC)",
+        "location": "HPC outlet",
+        "unit": "psia",
+        "physical_principles": [
+            "Static pressure",
+            "High pressure compression"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "Phi": {
+        "definition": "Fuel flow divided by Ps30",
+        "description": "Rapport du débit de carburant à la pression statique Ps30.",
+        "component": None,
+        "location": None,
+        "unit": "pps/psi",
+        "physical_principles": [
+            "Fuel flow",
+            "Static pressure"
+        ],
+        "physical_relationships": [
+            "Phi = fuel_flow / Ps30"
+        ],
+        "sources": [NASA_2008]
+    },
+
+    "NRf": {
+        "definition": "Corrected fan rotational speed",
+        "description": "Vitesse corrigée de rotation de la soufflante.",
+        "component": "Fan",
+        "location": None,
+        "unit": "rpm",
+        "physical_principles": [
+            "Corrected rotational speed"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "NRc": {
+        "definition": "Corrected core rotational speed",
+        "description": "Vitesse corrigée de rotation du corps moteur.",
+        "component": "Engine core",
+        "location": None,
+        "unit": "rpm",
+        "physical_principles": [
+            "Corrected rotational speed"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "BPR": {
+        "definition": "Bypass ratio",
+        "description": "Taux de dilution.",
+        "component": None,
+        "location": None,
+        "unit": "dimensionless",
+        "physical_principles": [
+            "Bypass ratio"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "farB": {
+        "definition": "Combustor fuel-to-air ratio",
+        "description": "Rapport carburant-air de la chambre de combustion.",
+        "component": "Combustion chamber",
+        "location": None,
+        "unit": "dimensionless",
+        "physical_principles": [
+            "Fuel-air ratio",
+            "Combustion"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "htBleed": {
+        "definition": "Bleed air enthalpy",
+        "description": "Enthalpie de soutirage.",
+        "component": None,
+        "location": None,
+        "unit": None,
+        "physical_principles": [
+            "Enthalpy",
+            "Bleed air"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "Nf_dmd": {
+        "definition": "Fan rotational speed demand",
+        "description": "Vitesse de rotation demandée de la soufflante.",
+        "component": "Fan",
+        "location": None,
+        "unit": "rpm",
+        "physical_principles": [
+            "Rotational speed demand"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "PCNfR_dmd": {
+        "definition": "Corrected fan rotational speed demand",
+        "description": "Vitesse corrigée demandée de la soufflante.",
+        "component": "Fan",
+        "location": None,
+        "unit": None,
+        "physical_principles": [
+            "Corrected rotational speed demand"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "W31": {
+        "definition": "High pressure turbine cooling bleed flow",
+        "description": "Débit de soutirage pour le refroidissement de la turbine haute pression.",
+        "component": "High pressure turbine (HPT)",
+        "location": None,
+        "unit": "lbm/s",
+        "physical_principles": [
+            "Mass flow rate",
+            "Turbine cooling",
+            "Bleed air"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    },
+
+    "W32": {
+        "definition": "Low pressure turbine cooling bleed flow",
+        "description": "Débit de soutirage pour le refroidissement de la turbine basse pression.",
+        "component": "Low pressure turbine (LPT)",
+        "location": None,
+        "unit": "lbm/s",
+        "physical_principles": [
+            "Mass flow rate",
+            "Turbine cooling",
+            "Bleed air"
+        ],
+        "physical_relationships": [],
+        "sources": [NASA_2008]
+    }
 }
+
 
 
 
@@ -94,7 +338,7 @@ def create_pdf_converter() -> DocumentConverter:
 
     pipeline_options = PdfPipelineOptions()
 
-    pipeline_options.artifacts_path = DOCLING_ARTIFACTS_PATH
+    pipeline_options.artifacts_path = Path(settings.docling_artifacts_path)
 
     pipeline_options.do_ocr = False
 
@@ -103,12 +347,14 @@ def create_pdf_converter() -> DocumentConverter:
         TableFormerMode.ACCURATE
     )
 
-    #pipeline_options.do_formula_enrichment = True
+    
 
     pipeline_options.do_formula_enrichment = False
     pipeline_options.do_code_enrichment = False
 
-    pipeline_options.do_picture_description = False
+    pipeline_options.do_picture_description =  False
+
+    pipeline_options.do_ocr = False
     pipeline_options.do_picture_classification = False
 
     return DocumentConverter(
@@ -173,19 +419,22 @@ def prepare_documents(file_path: str) -> list[Document]:
 
 
 def get_vector_store():
-    """ Open the same persistent Chroma collection for indexing and searching."""
-    return Chroma(collection_name=COLLECTION_NAME,
-                  persist_directory=DB_LOCATION, embedding_function=embeddings)
+    """Open the same persistent Chroma collection for indexing and searching."""
+    return Chroma(
+        collection_name=settings.chroma_collection_name,
+        persist_directory=settings.chroma_db_path,
+        embedding_function=embeddings
+    )
 
 
 def clear_collection(confirm=False):
     """ Remove only the RAG collection, after explicit confirmation."""
     if not confirm:
         raise ValueError("Pass confirm=True to delete the collection.")
-    client = chromadb.PersistentClient(path=DB_LOCATION)
-    if COLLECTION_NAME in [item.name for item in client.list_collections()]:
-        client.delete_collection(COLLECTION_NAME)
-        print("Collection deleted:", COLLECTION_NAME)
+    client = chromadb.PersistentClient(path=settings.chroma_db_path)
+    if settings.chroma_collection_name in [item.name for item in client.list_collections()]:
+        client.delete_collection(settings.chroma_collection_name)
+        print("Collection deleted:", settings.chroma_collection_name)
     else:
         print("Collection does not exist.")
 
@@ -198,17 +447,15 @@ def document_id(doc):
 
 
 
-def create_embeddings(folder_path: str = DOCUMENTS_PATH ) -> None:
+def create_embeddings(
+    folder_path: str = settings.rag_documents_path
+) -> None:
 
-    vector_store = Chroma(
-        collection_name=COLLECTION_NAME,
-        persist_directory=DB_LOCATION,
-        embedding_function=embeddings
-    )
+    vector_store = get_vector_store()
 
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=800,
-        chunk_overlap=150
+        chunk_size=settings.rag_chunk_size,
+        chunk_overlap=settings.rag_chunk_overlap
     )
 
     pdf_files = sorted(Path(folder_path).rglob("*.pdf"))
@@ -282,14 +529,54 @@ def create_embeddings(folder_path: str = DOCUMENTS_PATH ) -> None:
         print(f"Indexation terminée : {pdf_path.name}")
 
 
+def enrich_query(question: str) -> str:
+    """Enrich a question with documented C-MAPSS metadata."""
 
-def get_retriever(k=5):
+    sensor_informations = []
+
+    for sensor, metadata in SENSORS.items():
+        pattern = rf"\b{re.escape(sensor)}\b"
+
+        if re.search(pattern, question, flags=re.IGNORECASE):
+
+            information = [
+                f"{sensor}: {metadata['definition']}"
+            ]
+
+            if metadata["component"]:
+                information.append(
+                    f"Component: {metadata['component']}"
+                )
+
+            if metadata["location"]:
+                information.append(
+                    f"Location: {metadata['location']}"
+                )
+
+            if metadata["physical_principles"]:
+                information.append(
+                    "Physical concepts: "
+                    + ", ".join(metadata["physical_principles"])
+                )
+
+            sensor_informations.append("; ".join(information))
+
+    if not sensor_informations:
+        return question
+
+    return (
+        f"{question}\n"
+        "Physical context:\n"
+        + "\n".join(sensor_informations)
+    )
+
+def get_retriever(k: int = settings.rag_top_k):
     """Return the five most similar chunks by default, without calling Qwen."""
     return get_vector_store().as_retriever(search_kwargs={"k": k})
 
 
 
-def test_retrieval(question, k=5):
+def test_retrieval(question, k=settings.rag_top_k):
     """Print retrieved chunks and distances to evaluate retrieval without an LLM"""
     results = get_vector_store().similarity_search_with_score(question, k=k)
     for rank, (doc, distance) in enumerate(results, start=1):
@@ -297,7 +584,8 @@ def test_retrieval(question, k=5):
         page = doc.metadata.get("page", 0) + 1
         print(f"\n{rank}. {source} | page {page} | "
               f"{doc.metadata.get('type')} | distance {distance:.4f}")
-        print(doc.page_content[:600])
+        print(f"Chunk length: {len(doc.page_content)}")
+        print(doc.page_content)
     return [doc for doc, _ in results]
 
 
@@ -325,9 +613,74 @@ def answer_with_rag(question, file_name=None):
         f"Documents:\n{context}\n\nQuestion: {question}"
     )
     llm = ChatOllama(
-    model=OLLAMA_MODEL,
-    base_url=OLLAMA_HOST
+    model=settings.ollama_model,
+    base_url=settings.ollama_host
 )
     return str(llm.invoke(prompt).content)
+
+def normalize_sensor_name(name: str) -> str:
+    return name.strip().casefold()
+
+
+def get_sensor_definitions(sensors: list[str]) -> dict:
+    return_dict={}
+    for sensor in sensors:
+        for key in SENSORS:
+            if normalize_sensor_name(sensor) == normalize_sensor_name(key):
+                return_dict[key] = SENSORS[key]
+                break
+
+    return return_dict
+
+
+def rewrite_query(question: str) -> str:
+    """Rewrite an enriched question into a technical search query."""
+
+    llm = ChatOllama(
+        model=settings.ollama_model,
+        base_url=settings.ollama_host,
+        temperature=0,
+        reasoning=False,
+        num_ctx=settings.num_ctx
+    )
+
+    prompt = f"""
+You are a technical search query reformulation assistant
+specialized in turbofan engines and C-MAPSS data.
+
+Your task is to reformulate the provided question into a
+precise scientific search query for a vector database.
+
+Rules:
+- Always write the search query in English.
+- Replace sensor identifiers with their full physical definitions
+  when these definitions are provided.
+- Use relevant physical quantities, components and concepts
+  from the provided metadata.
+- Preserve the original meaning of the question.
+- Do not invent sensor definitions or physical relationships.
+- Do not introduce unsupported causal assumptions.
+- Do not answer the question.
+- Return only the reformulated search query.
+
+Example:
+
+Input:
+What is the difference between P30 and Ps30?
+Physical context:
+P30: High pressure compressor outlet total pressure.
+Ps30: High pressure compressor outlet static pressure.
+
+Output:
+Difference between total pressure and static pressure
+at the high-pressure compressor outlet of a turbofan engine.
+
+Question to reformulate:
+{question}
+"""
+
+    response = llm.invoke(prompt)
+
+    return response.content.strip()
 
 
