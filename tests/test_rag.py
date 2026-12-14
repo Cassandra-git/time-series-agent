@@ -126,7 +126,7 @@ import chromadb
 # pprint(get_sensor_definitions([]))
 
 
-from services.rag import enrich_query, test_retrieval
+
 
 # questions = [
 #     "L'air subit-il une accélération initiale avec une augmentation "
@@ -438,24 +438,348 @@ from services.rag import enrich_query, test_retrieval
 #     Page :
 #     Texte original : 
 
-questions = [
+# questions = [
     
-    "Qu'est ce qu'un turbofan ?",
+#     "Qu'est ce qu'un turbofan ?",
 
-    "Comment modélise-t-on une tendance sur les mesures de capteurs ?",
+#     "Comment modélise-t-on une tendance sur les mesures de capteurs ?",
 
     
-    "Comment refroidit-on les tuyères des turbines ?",
+#     "Comment refroidit-on les tuyères des turbines ?",
 
-    "Comment le turbofan de haut taux de dérivation maintient la vitesse de ses ventilateurs ?",
+#     "Comment le turbofan de haut taux de dérivation maintient la vitesse de ses ventilateurs ?",
 
-    "Comment mesurer la poussée du turbofan et quels en sont les paramètres?",
+#     "Comment mesurer la poussée du turbofan et quels en sont les paramètres?",
 
-    "Quels sont les matériaux utilisés dans un turbofan ?",
+#     "Quels sont les matériaux utilisés dans un turbofan ?",
 
-    "Quels sont les conséquences du défaut d'un ventilateur sur le turbofan ?",
-]
+#     "Quels sont les conséquences du défaut d'un ventilateur sur le turbofan ?",
+# ]
 
-for question in questions:
-    print(f"\nQUESTION: {question}")
-    test_retrieval(question)
+# for question in questions:
+#     print(f"\nQUESTION: {question}")
+#     test_retrieval(question)
+
+
+from pathlib import Path
+from collections import Counter
+
+from services.rag import (
+    load_markdown_file,
+    create_embeddings,
+    get_vector_store,
+    settings,
+    tokenize,
+    build_bm25_index,
+    lexical_search
+)
+
+
+def test_load_markdown_file():
+
+    print("\n========== TEST MARKDOWN LOADING ==========")
+
+    folder = (
+        Path(settings.rag_documents_path)
+        / "knowledge_base"
+        / "fiches"
+    )
+
+    files = sorted(folder.rglob("*.md"))
+
+    assert files, "Aucune fiche Markdown trouvée."
+
+    print(f"Nombre de fiches trouvées : {len(files)}")
+
+    file = files[0]
+
+    print(f"Fiche testée : {file.name}")
+
+    documents = load_markdown_file(str(file))
+
+    assert len(documents) == 1
+
+    for doc in documents:
+
+        assert doc.page_content.strip()
+
+        print("\n--- CONTENT ---")
+        print(doc.page_content)
+
+        print("\n--- METADATA ---")
+
+        for key, value in doc.metadata.items():
+
+            print(
+                f"{key}: {value} "
+                f"| Type: {type(value).__name__}"
+            )
+
+            assert isinstance(value, (str, int, float, bool))
+
+        assert "source" in doc.metadata
+        assert "title" in doc.metadata
+
+    print("\nTest réussi.")
+
+
+def test_create_embeddings():
+
+    print("\n========== TEST INDEXATION ==========")
+
+    vector_store = get_vector_store()
+
+    before = len(vector_store.get(include=[])["ids"])
+
+    create_embeddings()
+
+    after = len(vector_store.get(include=[])["ids"])
+
+    print(f"\nChunks avant indexation : {before}")
+    print(f"Chunks après indexation : {after}")
+    print(f"Nouveaux chunks : {after - before}")
+
+    assert after > 0
+
+    print("\nTest réussi.")
+
+
+def test_indexed_content():
+
+    print("\n========== TEST INDEXED CONTENT ==========")
+
+    vector_store = get_vector_store()
+
+    result = vector_store.get(
+        include=["documents", "metadatas"]
+    )
+
+    ids = result["ids"]
+    documents = result["documents"]
+    metadatas = result["metadatas"]
+
+    assert ids, "La collection est vide."
+
+    print(f"Nombre total de chunks : {len(ids)}")
+
+    sources = Counter(
+        metadata["relative_path"]
+        for metadata in metadatas
+    )
+
+    print(f"Nombre de fiches indexées : {len(sources)}")
+
+    print("\n--- DISTRIBUTION DES CHUNKS ---")
+
+    for source, count in sorted(sources.items()):
+        print(f"{source} : {count} chunks")
+
+    print("\n--- EXEMPLES DE CHUNKS ---")
+
+    for chunk_id, content, metadata in list(
+        zip(ids, documents, metadatas)
+    )[:5]:
+
+        print("\n" + "=" * 70)
+
+        print(f"ID : {chunk_id}")
+        print(f"Source : {metadata.get('source')}")
+        print(f"Titre : {metadata.get('title')}")
+        print(f"Chunk index : {metadata.get('chunk_index')}")
+        print(f"Longueur : {len(content)} caractères")
+
+        print("\nContenu :")
+        print(content)
+
+    print("\n--- VALIDATION DU CONTENU ---")
+
+    for content, metadata in zip(documents, metadatas):
+
+        assert content.strip()
+        assert metadata["type"] == "markdown"
+        assert "title" in metadata
+        assert "source" in metadata
+        assert "relative_path" in metadata
+        assert "chunk_index" in metadata
+
+        assert content.startswith(
+            f"Title: {metadata['title']}\n\n"
+        )
+
+    folder = (
+        Path(settings.rag_documents_path)
+        / "knowledge_base"
+    )
+
+    expected_sources = {
+        file.relative_to(folder).as_posix()
+        for file in (folder / "fiches").rglob("*.md")
+    }
+
+    missing_sources = expected_sources - set(sources)
+    unexpected_sources = set(sources) - expected_sources
+
+    print(f"Fiches attendues : {len(expected_sources)}")
+    print(f"Fiches indexées : {len(sources)}")
+    print(f"Fiches manquantes : {missing_sources}")
+    print(f"Fiches inattendues : {unexpected_sources}")
+
+    assert not missing_sources
+    assert not unexpected_sources
+
+    print("\nTest réussi.")
+
+
+def test_indexation_idempotence():
+
+    print("\n========== TEST IDEMPOTENCE ==========")
+
+    vector_store = get_vector_store()
+
+    before = set(vector_store.get(include=[])["ids"])
+
+    create_embeddings()
+
+    after = set(vector_store.get(include=[])["ids"])
+
+    assert before, "La collection initiale est vide."
+
+    print(f"Chunks avant : {len(before)}")
+    print(f"Chunks après : {len(after)}")
+    print(f"Nouveaux chunks : {len(after - before)}")
+
+    assert before == after, "L'indexation n'est pas idempotente."
+
+    print("\nTest réussi.")
+
+
+def test_retrieval(question, k=settings.rag_top_k):
+    """Evaluate knowledge base retrieval without an LLM."""
+
+    print("\n" + "=" * 80)
+    print(f"Question : {question}")
+    print(f"Top K : {k}")
+    print("=" * 80)
+
+    results = get_vector_store().similarity_search_with_score(
+        question, k=k
+    )
+
+    for rank, (doc, distance) in enumerate(results, start=1):
+
+        metadata = doc.metadata
+
+        print("\n" + "-" * 80)
+        print(f"Rank : {rank}")
+        print(f"Distance : {distance:.4f}")
+        print(f"Fiche ID : {metadata.get('id', 'N/A')}")
+        print(f"Title : {metadata.get('title', 'N/A')}")
+        print(f"Source : {metadata.get('relative_path', 'N/A')}")
+        print(f"Type : {metadata.get('type', 'N/A')}")
+        print(f"Chunk index : {metadata.get('chunk_index', 'N/A')}")
+        print(f"Sources : {metadata.get('sources', 'N/A')}")
+        print(f"Chunk length : {len(doc.page_content)}")
+
+        print("\n--- CONTENT ---")
+        print(doc.page_content)
+
+    return [doc for doc, _ in results]
+
+
+def test_retrieval_baseline():
+
+    questions = [
+        "Qu'est-ce qu'un turbofan ?",
+
+        "Comment modélise-t-on une tendance sur les mesures de capteurs ?",
+
+        "Comment refroidit-on les tuyères des turbines ?",
+
+        "Comment le turbofan de haut taux de dérivation maintient "
+        "la vitesse de ses ventilateurs ?",
+
+        "Comment mesurer la poussée du turbofan et quels en sont "
+        "les paramètres ?",
+
+
+        "Quels sont les conséquences du défaut d'un ventilateur "
+        "sur le turbofan ?"
+    ]
+
+    for question in questions:
+        test_retrieval(question,  k=settings.rag_top_k)
+
+
+# if __name__ == "__main__":
+#     test_retrieval_baseline()
+
+
+# if __name__ == "__main__":
+
+#     test_load_markdown_file()
+#     test_create_embeddings()
+#     test_indexed_content()
+#     test_indexation_idempotence()
+
+
+# if __name__ == "__main__":
+
+    # print(f"Collection : {settings.chroma_collection_name}")
+
+    # assert len(get_vector_store().get(include=[])["ids"]) == 0
+
+    # test_create_embeddings()
+    # test_indexed_content()
+    # test_retrieval_baseline()
+
+# assert tokenize("Nf-dmd") == ["nf_dmd"]
+
+# assert tokenize("Nf_dmd") == ["nf_dmd"]
+
+# assert tokenize("PCNfR-dmd,") == ["pcnfr_dmd"]
+
+# assert tokenize("High-pressure turbine") == [
+#     "high", "pressure", "turbine"
+# ]
+
+# assert tokenize("Compare Nf-dmd and Nf_dmd.") == [
+#     "compare", "nf_dmd", "and", "nf_dmd"
+# ]
+
+# assert tokenize("Nf_dmd") == ["nf_dmd"]
+
+# assert tokenize("PCNfR-dmd,") == ["pcnfr_dmd"]
+
+# assert tokenize("High-pressure turbine") == [
+#     "high", "pressure", "turbine"
+# ]
+
+# assert tokenize("Compare Nf-dmd and Nf_dmd.") == [
+#     "compare", "nf_dmd", "and", "nf_dmd"
+# ]
+
+# assert tokenize("") == []
+# if __name__ == "__main__":
+#     print(tokenize("Nf-dmd"))
+#     print(tokenize("Nf_dmd"))
+#     print(tokenize("High-pressure turbine"))
+#     print(tokenize("Compare Nf-dmd and Ps30."))
+
+
+if __name__ == "__main__":
+
+    bm25, data = build_bm25_index()
+
+    print(f"Number of indexed passages: {bm25.corpus_size}")
+
+    question = "How are turbine nozzle guide vanes cooled?"
+
+    results = lexical_search(question, 5, bm25, data)
+
+    for rank, (doc, score) in enumerate(results, start=1):
+        print("\n" + "-" * 80)
+        print(f"Rank: {rank}")
+        print(f"BM25 score: {score:.4f}")
+        print(f"Fiche ID: {doc.metadata.get('id')}")
+        print(f"Chroma ID: {doc.id}")
+        print(f"Content: {doc.page_content}")

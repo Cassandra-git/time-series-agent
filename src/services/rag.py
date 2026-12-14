@@ -3,13 +3,16 @@
 import hashlib
 from pathlib import Path
 import re
-
+import json
+import frontmatter
 import chromadb
+import numpy as np
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_ollama import OllamaEmbeddings, ChatOllama
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from rank_bm25 import BM25Okapi
 
 from docling.document_converter import (
     DocumentConverter,
@@ -412,9 +415,9 @@ def load_pdf_file(file_path: str) -> list[Document]:
     
 
 
-def prepare_documents(file_path: str) -> list[Document]:
+# def prepare_documents(file_path: str) -> list[Document]:
 
-    return load_pdf_file(file_path)
+#     return load_pdf_file(file_path)
 
 
 
@@ -447,86 +450,86 @@ def document_id(doc):
 
 
 
-def create_embeddings(
-    folder_path: str = settings.rag_documents_path
-) -> None:
+# def create_embeddings(
+#     folder_path: str = settings.rag_documents_path
+# ) -> None:
 
-    vector_store = get_vector_store()
+#     vector_store = get_vector_store()
 
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=settings.rag_chunk_size,
-        chunk_overlap=settings.rag_chunk_overlap
-    )
+#     splitter = RecursiveCharacterTextSplitter(
+#         chunk_size=settings.rag_chunk_size,
+#         chunk_overlap=settings.rag_chunk_overlap
+#     )
 
-    pdf_files = sorted(Path(folder_path).rglob("*.pdf"))
+#     pdf_files = sorted(Path(folder_path).rglob("*.pdf"))
 
-    if not pdf_files:
-        print("Aucun PDF trouvé.")
-        return
+#     if not pdf_files:
+#         print("Aucun PDF trouvé.")
+#         return
 
-    for pdf_path in pdf_files:
+#     for pdf_path in pdf_files:
 
-        print(f"\nIndexation : {pdf_path.name}", flush=True)
+#         print(f"\nIndexation : {pdf_path.name}", flush=True)
 
-        print("Début de l'extraction...", flush=True)
-        documents = load_pdf_file(str(pdf_path))
-        print("Extraction terminée.", flush=True)
+#         print("Début de l'extraction...", flush=True)
+#         documents = load_pdf_file(str(pdf_path))
+#         print("Extraction terminée.", flush=True)
 
-        if not documents:
-            print("Aucun contenu extrait.")
-            continue
+#         if not documents:
+#             print("Aucun contenu extrait.")
+#             continue
 
-        print("Début du chunking...", flush=True)
-        chunks = splitter.split_documents(documents)
-        print("Chunking terminé.", flush=True)
+#         print("Début du chunking...", flush=True)
+#         chunks = splitter.split_documents(documents)
+#         print("Chunking terminé.", flush=True)
 
-        if not chunks:
-            print("Aucun chunk généré.")
-            continue
-
-        
-        relative_path = pdf_path.relative_to(
-            Path(folder_path)
-        ).as_posix()
-
-        ids = [
-            hashlib.sha256(
-                f"{relative_path}:{i}:{chunk.page_content}".encode("utf-8")
-            ).hexdigest()
-            for i, chunk in enumerate(chunks)
-        ]
+#         if not chunks:
+#             print("Aucun chunk généré.")
+#             continue
 
         
-        existing_ids = set(
-            vector_store.get(ids=ids, include=[])["ids"]
-        )
+#         relative_path = pdf_path.relative_to(
+#             Path(folder_path)
+#         ).as_posix()
 
-        pending = [
-            (chunk, chunk_id)
-            for chunk, chunk_id in zip(chunks, ids)
-            if chunk_id not in existing_ids
-        ]
+#         ids = [
+#             hashlib.sha256(
+#                 f"{relative_path}:{i}:{chunk.page_content}".encode("utf-8")
+#             ).hexdigest()
+#             for i, chunk in enumerate(chunks)
+#         ]
 
-        print(f"Nombre de chunks : {len(chunks)}")
-        print(f"Déjà indexés : {len(existing_ids)}")
-        print(f"Restant à indexer : {len(pending)}")
+        
+#         existing_ids = set(
+#             vector_store.get(ids=ids, include=[])["ids"]
+#         )
+
+#         pending = [
+#             (chunk, chunk_id)
+#             for chunk, chunk_id in zip(chunks, ids)
+#             if chunk_id not in existing_ids
+#         ]
+
+#         print(f"Nombre de chunks : {len(chunks)}")
+#         print(f"Déjà indexés : {len(existing_ids)}")
+#         print(f"Restant à indexer : {len(pending)}")
 
        
-        for i in range(0, len(pending), 10):
+#         for i in range(0, len(pending), 10):
 
-            batch = pending[i:i + 10]
+#             batch = pending[i:i + 10]
 
-            vector_store.add_documents(
-                documents=[chunk for chunk, _ in batch],
-                ids=[chunk_id for _, chunk_id in batch]
-            )
+#             vector_store.add_documents(
+#                 documents=[chunk for chunk, _ in batch],
+#                 ids=[chunk_id for _, chunk_id in batch]
+#             )
 
-            print(
-                f"Progression : "
-                f"{min(i + 10, len(pending))}/{len(pending)}"
-            )
+#             print(
+#                 f"Progression : "
+#                 f"{min(i + 10, len(pending))}/{len(pending)}"
+#             )
 
-        print(f"Indexation terminée : {pdf_path.name}")
+#         print(f"Indexation terminée : {pdf_path.name}")
 
 
 def enrich_query(question: str) -> str:
@@ -576,17 +579,17 @@ def get_retriever(k: int = settings.rag_top_k):
 
 
 
-def test_retrieval(question, k=settings.rag_top_k):
-    """Print retrieved chunks and distances to evaluate retrieval without an LLM"""
-    results = get_vector_store().similarity_search_with_score(question, k=k)
-    for rank, (doc, distance) in enumerate(results, start=1):
-        source = Path(doc.metadata.get("source", "")).name
-        page = doc.metadata.get("page", 0) + 1
-        print(f"\n{rank}. {source} | page {page} | "
-              f"{doc.metadata.get('type')} | distance {distance:.4f}")
-        print(f"Chunk length: {len(doc.page_content)}")
-        print(doc.page_content)
-    return [doc for doc, _ in results]
+# def test_retrieval(question, k=settings.rag_top_k):
+#     """Print retrieved chunks and distances to evaluate retrieval without an LLM"""
+#     results = get_vector_store().similarity_search_with_score(question, k=k)
+#     for rank, (doc, distance) in enumerate(results, start=1):
+#         source = Path(doc.metadata.get("source", "")).name
+#         page = doc.metadata.get("page", 0) + 1
+#         print(f"\n{rank}. {source} | page {page} | "
+#               f"{doc.metadata.get('type')} | distance {distance:.4f}")
+#         print(f"Chunk length: {len(doc.page_content)}")
+#         print(doc.page_content)
+#     return [doc for doc, _ in results]
 
 
 
@@ -684,3 +687,253 @@ Question to reformulate:
     return response.content.strip()
 
 
+def load_markdown_file(file_path: str) -> list[Document]:
+
+    documents = []
+    metadata = {}
+    content_lines = []
+
+    with open(file_path, "r", encoding="utf-8") as file:
+        post = frontmatter.load(file)
+
+    lines = post.content.splitlines()
+
+    for line in lines:
+
+        if line.strip() in ("## Sources", "## Sources à contrôler"):
+            break
+
+        content_lines.append(line)
+
+    cleaned_content = "\n".join(content_lines).strip()
+
+    for key, value in post.metadata.items():
+
+        if isinstance(value, (dict, list)):
+            value = json.dumps(value, ensure_ascii=False)
+
+        elif value is None:
+            value = ""
+
+        metadata[str(key)] = value
+
+    metadata["source"] = str(file_path)
+    metadata["type"] = "markdown"
+
+    documents.append(
+        Document(
+            page_content=cleaned_content,
+            metadata=metadata,
+        )
+    )
+
+    return documents
+
+
+def test_load_markdown_file(file_path: str):
+
+    documents = load_markdown_file(file_path)
+
+    print(f"Number of documents: {len(documents)}")
+
+    for doc in documents:
+        print("\n--- CONTENT ---")
+        print(doc.page_content)
+
+        print("\n--- METADATA ---")
+        for key, value in doc.metadata.items():
+            print(f"{key}: {value} | Type: {type(value).__name__}")
+
+
+def prepare_documents(file_path: str) -> list[Document]:
+
+    return load_markdown_file(file_path)
+
+
+def create_embeddings(
+    folder_path: str = str(
+        Path(settings.rag_documents_path) / "knowledge_base"
+    )
+) -> None:
+
+    vector_store = get_vector_store()
+
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=settings.rag_chunk_size,
+        chunk_overlap=settings.rag_chunk_overlap
+    )
+
+    folder = Path(folder_path)
+    fiches_path = folder / "fiches"
+
+    if not fiches_path.is_dir():
+        raise FileNotFoundError(
+            f"Répertoire introuvable : {fiches_path}"
+        )
+
+    files = sorted(fiches_path.rglob("*.md"))
+
+    print(f"Nombre de fiches à traiter : {len(files)}")
+
+    for file in files:
+
+        print(f"\nIndexation : {file.name}", flush=True)
+
+        print("Début de l'extraction...", flush=True)
+        documents = prepare_documents(str(file))
+        print("Extraction terminée.", flush=True)
+
+        if not documents:
+            print("Aucun contenu extrait.")
+            continue
+
+        print("Début du chunking...", flush=True)
+        chunks = splitter.split_documents(documents)
+        print("Chunking terminé.", flush=True)
+
+        if not chunks:
+            print("Aucun chunk généré.")
+            continue
+
+        relative_path = file.relative_to(folder).as_posix()
+
+        for i, chunk in enumerate(chunks):
+
+            title = chunk.metadata.get("title", file.stem)
+
+            chunk.page_content = (
+                f"Title: {title}\n\n"
+                f"{chunk.page_content}"
+            )
+
+            chunk.metadata["chunk_index"] = i
+            chunk.metadata["relative_path"] = relative_path
+
+        ids = [
+            hashlib.sha256(
+                f"{relative_path}:{i}:{chunk.page_content}".encode("utf-8")
+            ).hexdigest()
+            for i, chunk in enumerate(chunks)
+        ]
+
+        existing_ids = set(
+            vector_store.get(ids=ids, include=[])["ids"]
+        )
+
+        pending = [
+            (chunk, chunk_id)
+            for chunk, chunk_id in zip(chunks, ids)
+            if chunk_id not in existing_ids
+        ]
+
+        print(f"Nombre de chunks : {len(chunks)}")
+        print(f"Déjà indexés : {len(existing_ids)}")
+        print(f"Restant à indexer : {len(pending)}")
+
+        for i in range(0, len(pending), 10):
+
+            batch = pending[i:i + 10]
+
+            vector_store.add_documents(
+                documents=[chunk for chunk, _ in batch],
+                ids=[chunk_id for _, chunk_id in batch]
+            )
+
+            print(
+                f"Progression : "
+                f"{min(i + 10, len(pending))}/{len(pending)}"
+            )
+
+        print(f"Indexation terminée : {file.name}")
+
+
+import re
+
+def tokenize(text: str) -> list[str]:
+    lexical_list = []
+    sensors = {sensor.lower() for sensor in SENSORS}
+
+    words = text.lower().split()
+
+    for word in words:
+        word = word.strip(".,;:!?()[]{}\"'")
+
+        normalized_word = word.replace("-", "_")
+
+        if normalized_word in sensors:
+            lexical_list.append(normalized_word)
+        else:
+            lexical_list.extend(
+                re.sub(r"[-_.,;:!?()'’/]+", " ", word).split()
+            )
+
+    return lexical_list
+
+
+
+import numpy as np
+from rank_bm25 import BM25Okapi
+from langchain_core.documents import Document
+
+
+def build_bm25_index():
+    """Build the lexical index from the ChromaDB corpus."""
+
+    data = get_vector_store().get(
+        include=["documents", "metadatas"]
+    )
+
+    corpus = []
+
+    for passage in data["documents"]:
+        corpus.append(tokenize(passage))
+
+    if not corpus or not any(corpus):
+        raise ValueError("The lexical corpus is empty.")
+
+    bm25 = BM25Okapi(corpus)
+
+    return bm25, data
+
+
+def lexical_search(
+    question: str,
+    k: int,
+    bm25,
+    data
+) -> list[tuple[Document, float]]:
+    """Retrieve the k most relevant lexical passages."""
+
+    passages_concerned = []
+
+    if k <= 0:
+        return passages_concerned
+
+    query_tokens = tokenize(question)
+    scores = bm25.get_scores(query_tokens)
+
+    passages_indices_sorted = np.argsort(scores)[::-1]
+
+    for p in passages_indices_sorted:
+
+        # Exclude passages without lexical matches
+        if not any(
+            token in bm25.doc_freqs[p]
+            for token in query_tokens
+        ):
+            continue
+
+        document = Document(
+            id=data["ids"][p],
+            page_content=data["documents"][p],
+            metadata=data["metadatas"][p]
+        )
+
+        passages_concerned.append(
+            (document, float(scores[p]))
+        )
+
+        if len(passages_concerned) == k:
+            break
+
+    return passages_concerned

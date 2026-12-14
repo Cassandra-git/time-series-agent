@@ -1,0 +1,1436 @@
+Collection : turbofan_knowledge_base_v2
+
+========== TEST INDEXATION ==========
+Nombre de fiches à traiter : 48
+
+Indexation : ARCH.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : ARCH.md
+
+Indexation : COMB.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : COMB.md
+
+Indexation : FAN.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : FAN.md
+
+Indexation : HPC.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : HPC.md
+
+Indexation : HPT.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : HPT.md
+
+Indexation : LPC.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : LPC.md
+
+Indexation : LPT.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : LPT.md
+
+Indexation : COOL.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : COOL.md
+
+Indexation : EQ-COMP.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 2
+Déjà indexés : 0
+Restant à indexer : 2
+Progression : 2/2
+Indexation terminée : EQ-COMP.md
+
+Indexation : EQ-TOTAL.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : EQ-TOTAL.md
+
+Indexation : EQ-TURB.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : EQ-TURB.md
+
+Indexation : THRUST.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : THRUST.md
+
+Indexation : REL-COMB.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-COMB.md
+
+Indexation : REL-DYN-CONTROL.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-DYN-CONTROL.md
+
+Indexation : REL-DYN-FAN.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-DYN-FAN.md
+
+Indexation : REL-DYN-MARGIN.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-DYN-MARGIN.md
+
+Indexation : REL-DYN-THROTTLE.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-DYN-THROTTLE.md
+
+Indexation : REL-DYN-TORQUE.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-DYN-TORQUE.md
+
+Indexation : REL-DYN-WEAR.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-DYN-WEAR.md
+
+Indexation : REL-FAN.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-FAN.md
+
+Indexation : REL-HP.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-HP.md
+
+Indexation : REL-LP.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-LP.md
+
+Indexation : REL-P30-PS30.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-P30-PS30.md
+
+Indexation : REL-T24-T30.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : REL-T24-T30.md
+
+Indexation : SENSOR-BPR.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-BPR.md
+
+Indexation : SENSOR-NRc.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-NRc.md
+
+Indexation : SENSOR-NRf.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-NRf.md
+
+Indexation : SENSOR-Nc.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-Nc.md
+
+Indexation : SENSOR-Nf.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-Nf.md
+
+Indexation : SENSOR-Nf_dmd.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-Nf_dmd.md
+
+Indexation : SENSOR-P15.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-P15.md
+
+Indexation : SENSOR-P2.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-P2.md
+
+Indexation : SENSOR-P30.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-P30.md
+
+Indexation : SENSOR-PCNfR_dmd.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-PCNfR_dmd.md
+
+Indexation : SENSOR-Phi.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-Phi.md
+
+Indexation : SENSOR-Ps30.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-Ps30.md
+
+Indexation : SENSOR-T2.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-T2.md
+
+Indexation : SENSOR-T24.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-T24.md
+
+Indexation : SENSOR-T30.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-T30.md
+
+Indexation : SENSOR-T50.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-T50.md
+
+Indexation : SENSOR-W31.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-W31.md
+
+Indexation : SENSOR-W32.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-W32.md
+
+Indexation : SENSOR-epr.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-epr.md
+
+Indexation : SENSOR-farB.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-farB.md
+
+Indexation : SENSOR-htBleed.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : SENSOR-htBleed.md
+
+Indexation : STAT-MEAN.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : STAT-MEAN.md
+
+Indexation : STAT-RESID.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 2
+Déjà indexés : 0
+Restant à indexer : 2
+Progression : 2/2
+Indexation terminée : STAT-RESID.md
+
+Indexation : STAT-TREND.md
+Début de l'extraction...
+Extraction terminée.
+Début du chunking...
+Chunking terminé.
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+Nombre de chunks : 1
+Déjà indexés : 0
+Restant à indexer : 1
+Progression : 1/1
+Indexation terminée : STAT-TREND.md
+
+Chunks avant indexation : 0
+Chunks après indexation : 50
+Nouveaux chunks : 50
+
+Test réussi.
+
+========== TEST INDEXED CONTENT ==========
+Nombre total de chunks : 50
+Nombre de fiches indexées : 48
+
+--- DISTRIBUTION DES CHUNKS ---
+fiches/components/ARCH.md : 1 chunks
+fiches/components/COMB.md : 1 chunks
+fiches/components/FAN.md : 1 chunks
+fiches/components/HPC.md : 1 chunks
+fiches/components/HPT.md : 1 chunks
+fiches/components/LPC.md : 1 chunks
+fiches/components/LPT.md : 1 chunks
+fiches/physics/COOL.md : 1 chunks
+fiches/physics/EQ-COMP.md : 2 chunks
+fiches/physics/EQ-TOTAL.md : 1 chunks
+fiches/physics/EQ-TURB.md : 1 chunks
+fiches/physics/THRUST.md : 1 chunks
+fiches/relationships/REL-COMB.md : 1 chunks
+fiches/relationships/REL-DYN-CONTROL.md : 1 chunks
+fiches/relationships/REL-DYN-FAN.md : 1 chunks
+fiches/relationships/REL-DYN-MARGIN.md : 1 chunks
+fiches/relationships/REL-DYN-THROTTLE.md : 1 chunks
+fiches/relationships/REL-DYN-TORQUE.md : 1 chunks
+fiches/relationships/REL-DYN-WEAR.md : 1 chunks
+fiches/relationships/REL-FAN.md : 1 chunks
+fiches/relationships/REL-HP.md : 1 chunks
+fiches/relationships/REL-LP.md : 1 chunks
+fiches/relationships/REL-P30-PS30.md : 1 chunks
+fiches/relationships/REL-T24-T30.md : 1 chunks
+fiches/sensors/SENSOR-BPR.md : 1 chunks
+fiches/sensors/SENSOR-NRc.md : 1 chunks
+fiches/sensors/SENSOR-NRf.md : 1 chunks
+fiches/sensors/SENSOR-Nc.md : 1 chunks
+fiches/sensors/SENSOR-Nf.md : 1 chunks
+fiches/sensors/SENSOR-Nf_dmd.md : 1 chunks
+fiches/sensors/SENSOR-P15.md : 1 chunks
+fiches/sensors/SENSOR-P2.md : 1 chunks
+fiches/sensors/SENSOR-P30.md : 1 chunks
+fiches/sensors/SENSOR-PCNfR_dmd.md : 1 chunks
+fiches/sensors/SENSOR-Phi.md : 1 chunks
+fiches/sensors/SENSOR-Ps30.md : 1 chunks
+fiches/sensors/SENSOR-T2.md : 1 chunks
+fiches/sensors/SENSOR-T24.md : 1 chunks
+fiches/sensors/SENSOR-T30.md : 1 chunks
+fiches/sensors/SENSOR-T50.md : 1 chunks
+fiches/sensors/SENSOR-W31.md : 1 chunks
+fiches/sensors/SENSOR-W32.md : 1 chunks
+fiches/sensors/SENSOR-epr.md : 1 chunks
+fiches/sensors/SENSOR-farB.md : 1 chunks
+fiches/sensors/SENSOR-htBleed.md : 1 chunks
+fiches/statistics/STAT-MEAN.md : 1 chunks
+fiches/statistics/STAT-RESID.md : 2 chunks
+fiches/statistics/STAT-TREND.md : 1 chunks
+
+--- EXEMPLES DE CHUNKS ---
+
+======================================================================
+ID : 07299d80aacbafb4268e418f7e30b661136d299d826be935add06f9e5eec7ba2
+Source : src/rag_documents/knowledge_base/fiches/components/ARCH.md
+Titre : Turbofan architecture — turboréacteur double flux
+Chunk index : 0
+Longueur : 697 caractères
+
+Contenu :
+Title: Turbofan architecture — turboréacteur double flux
+
+# Turbofan architecture — turboréacteur double flux
+
+A turbofan engine uses a ducted fan driven by a gas turbine. The core stream passes through compression, combustion and turbine expansion; the bypass stream avoids the hot core. In a separate-flow turbofan, cold-stream thrust and hot-stream thrust contribute to total thrust. Mixed-flow configurations combine streams before exhaust.
+
+The number of spools and the presence of a gearbox depend on engine architecture. Do not equate turbojet, turbofan, turboprop or automotive turbocharger. The NASA ITB model includes an additional interstage turbine burner, not established for C-MAPSS.
+
+======================================================================
+ID : ee4965643ed9fb586908d11f9f5638ed6b2b3bfb30c82442b69d2c1c1744fc03
+Source : src/rag_documents/knowledge_base/fiches/components/COMB.md
+Titre : Combustor — chambre de combustion
+Chunk index : 0
+Longueur : 732 caractères
+
+Contenu :
+Title: Combustor — chambre de combustion
+
+# Combustor — chambre de combustion
+
+The combustor adds chemical energy to the compressed core air through fuel combustion. Combustor inlet temperature (CIT), air-to-fuel ratio (AFR) and combustor pressure ratio (CPR) affect combustion performance. The turbofan-specific parametric study in Aygun §4.3 reports lower adiabatic flame temperature with increasing AFR over the studied range. Do not transfer numerical results from turbojet, turboprop or turboshaft sections.
+
+farB is burner fuel-air ratio; Phi is fuel flow divided by Ps30. Neither is directly a flame-temperature measurement. T30 may approximate combustor inlet temperature only with appropriate station mapping. See REL-COMB.
+
+======================================================================
+ID : 1ec7ec1a00beaef440952d3ad15d4297f50aba04e3f2e81b68a72b0ebc9e92c1
+Source : src/rag_documents/knowledge_base/fiches/components/FAN.md
+Titre : Fan — ventilateur, bypass ratio and fan pressure ratio
+Chunk index : 0
+Longueur : 721 caractères
+
+Contenu :
+Title: Fan — ventilateur, bypass ratio and fan pressure ratio
+
+# Fan — ventilateur, bypass ratio and fan pressure ratio
+
+The fan transfers mechanical work to the air. Bypass ratio (BPR) is the bypass mass flow divided by core mass flow. Fan pressure ratio is a total-pressure ratio across the fan. In a conventional two-spool architecture, the low-pressure turbine drives the fan and LPC; a geared configuration permits different rotational speeds.
+
+C-MAPSS candidate variables: Nf, NRf, Nf_dmd, PCNfR_dmd, T2, P2, P15, BPR. P15 is bypass-duct total pressure, not necessarily the exact fan exit station. A change in Nf does not determine BPR or thrust without operating conditions and component maps. See REL-FAN, REL-LP.
+
+======================================================================
+ID : aa1deb1c926b19f4dd32ab664f7577e4e0f45942632bb2993c11b2f8801d8c05
+Source : src/rag_documents/knowledge_base/fiches/components/HPC.md
+Titre : High-pressure compressor (HPC) — compresseur haute pression
+Chunk index : 0
+Longueur : 836 caractères
+
+Contenu :
+Title: High-pressure compressor (HPC) — compresseur haute pression
+
+# High-pressure compressor (HPC) — compresseur haute pression
+
+The HPC increases core-flow total pressure before combustion by receiving mechanical work from the high-pressure spool. The associated C-MAPSS outlet variables are T30 (total temperature), P30 (total pressure), Ps30 (static pressure). T24 describes LPC outlet total temperature; Nc and NRc describe core speed and corrected core speed, respectively.
+
+Relevant physical principles: steady-flow energy balance, compressible flow, isentropic and polytropic compression, shaft power balance. See EQ-COMP, EQ-TOTAL, REL-T24-T30, REL-P30-PS30, REL-HP. A rising T30 at unchanged T24 is not a unique signature of HPC degradation. Inlet total pressure, mass flow, operating point and efficiency must be considered.
+
+======================================================================
+ID : 4536bfd4829c08a787bb7670cb6e7fabc5ebfcca615f23b1ad2568d4346dbaff
+Source : src/rag_documents/knowledge_base/fiches/components/HPT.md
+Titre : High-pressure turbine (HPT) — turbine haute pression
+Chunk index : 0
+Longueur : 461 caractères
+
+Contenu :
+Title: High-pressure turbine (HPT) — turbine haute pression
+
+# High-pressure turbine (HPT) — turbine haute pression
+
+The HPT extracts work from hot gases to drive the high-pressure compressor through the high-pressure shaft. Turbine work depends on mass flow and total enthalpy drop. W31 is HPT coolant bleed, not turbine shaft power or metal temperature. The available sensor table does not list a direct HPT inlet/outlet temperature pair. See REL-HP and COOL.
+
+--- VALIDATION DU CONTENU ---
+Fiches attendues : 48
+Fiches indexées : 48
+Fiches manquantes : set()
+Fiches inattendues : set()
+
+Test réussi.
+
+================================================================================
+Question : Qu'est-ce qu'un turbofan ?
+Top K : 5
+================================================================================
+
+--------------------------------------------------------------------------------
+Rank : 1
+Distance : 0.6031
+Fiche ID : ARCH
+Title : Turbofan architecture — turboréacteur double flux
+Source : fiches/components/ARCH.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "thermodynamic_analysis_turbofan_engine_un.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 4, "locator": "§3.1"}, {"document": "Turbofan-Engine_un.pdf", "pdf_page": 1, "locator": "definition"}]
+Chunk length : 697
+
+--- CONTENT ---
+Title: Turbofan architecture — turboréacteur double flux
+
+# Turbofan architecture — turboréacteur double flux
+
+A turbofan engine uses a ducted fan driven by a gas turbine. The core stream passes through compression, combustion and turbine expansion; the bypass stream avoids the hot core. In a separate-flow turbofan, cold-stream thrust and hot-stream thrust contribute to total thrust. Mixed-flow configurations combine streams before exhaust.
+
+The number of spools and the presence of a gearbox depend on engine architecture. Do not equate turbojet, turbofan, turboprop or automotive turbocharger. The NASA ITB model includes an additional interstage turbine burner, not established for C-MAPSS.
+
+--------------------------------------------------------------------------------
+Rank : 2
+Distance : 0.6495
+Fiche ID : THRUST
+Title : Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+Source : fiches/physics/THRUST.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 1, "locator": "§2.1.1–2.1.2"}, {"document": "thermodynamic_analysis_turbofan_engine_un.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 5, "locator": "§3.8–3.10"}]
+Chunk length : 703
+
+--- CONTENT ---
+Title: Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+
+# Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+
+A separate-flow turbofan has cold-stream and hot-stream thrust contributions. Momentum balance includes momentum flux and pressure-area terms at exhaust. The single-inlet single-exhaust equation in NASA §2.1.1 must not be used unchanged for a separate-flow turbofan. SFC is fuel mass flow divided by thrust. The supplied sensor table does not explicitly provide thrust, exhaust areas, exhaust velocities or core and bypass mass flows; direct calculation of total thrust is therefore not established. BPR alone is insufficient.
+
+--------------------------------------------------------------------------------
+Rank : 3
+Distance : 0.6950
+Fiche ID : REL-DYN-FAN
+Title : Fan performance, inlet distortion and thrust
+Source : fiches/relationships/REL-DYN-FAN.md
+Type : markdown
+Chunk index : 0
+Sources : [{"id": "S17", "url": "https://ntrs.nasa.gov/citations/20130011042", "locator": "Abstract"}]
+Chunk length : 531
+
+--- CONTENT ---
+Title: Fan performance, inlet distortion and thrust
+
+# Fan performance, inlet distortion and thrust
+
+Liu et al. combine inlet/fan CFD with a nonlinear dynamic commercial turbofan model. In their high angle-of-attack simulations, reduced fan performance adversely affects compressor stability margins and thrust. The response depends strongly on the control system. This is an inlet-distortion study, not evidence that every fan fault produces the same response.
+
+Source: S17 — Abstract — https://ntrs.nasa.gov/citations/20130011042
+
+--------------------------------------------------------------------------------
+Rank : 4
+Distance : 0.7349
+Fiche ID : COMB
+Title : Combustor — chambre de combustion
+Source : fiches/components/COMB.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "Effects_of_air_to_fuel_ratio_on_parameters_of_combustor_used_for_gas_turbine.pdf", "pdf_page": 10, "locator": "§4.3, Fig.14–15"}, {"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "§3.4"}, {"document": "tableau_sensors_un.pdf", "pdf_page": 1, "locator": "sensor table"}]
+Chunk length : 732
+
+--- CONTENT ---
+Title: Combustor — chambre de combustion
+
+# Combustor — chambre de combustion
+
+The combustor adds chemical energy to the compressed core air through fuel combustion. Combustor inlet temperature (CIT), air-to-fuel ratio (AFR) and combustor pressure ratio (CPR) affect combustion performance. The turbofan-specific parametric study in Aygun §4.3 reports lower adiabatic flame temperature with increasing AFR over the studied range. Do not transfer numerical results from turbojet, turboprop or turboshaft sections.
+
+farB is burner fuel-air ratio; Phi is fuel flow divided by Ps30. Neither is directly a flame-temperature measurement. T30 may approximate combustor inlet temperature only with appropriate station mapping. See REL-COMB.
+
+--------------------------------------------------------------------------------
+Rank : 5
+Distance : 0.7351
+Fiche ID : EQ-COMP
+Title : Compressor isentropic efficiency — rendement isentropique et rapport de compression
+Source : fiches/physics/EQ-COMP.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "Eq. (3)–(5)"}, {"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 2, "locator": "§2.2"}]
+Chunk length : 698
+
+--- CONTENT ---
+Title: Compressor isentropic efficiency — rendement isentropique et rapport de compression
+
+# Compressor isentropic efficiency — rendement isentropique et rapport de compression
+
+Physical law — In the parametric turbofan cycle model of Cihangir et al., compressor isentropic efficiency is $\eta_{isen,comp}=(\pi_{comp}^{(\gamma_c-1)/\gamma_c}-1)/(\tau_{comp}-1)$ (S05, PDF p.4, Eq. 4, visually checked). The pressure ratio is outlet/inlet total pressure and the temperature ratio is outlet/inlet total temperature (S10, PDF p.2, §2.2). Gamma is the specific heat ratio of cold air. Use absolute temperatures and pressures. This is a constant-property cycle relation, not a transient response model.
+
+================================================================================
+Question : Comment modélise-t-on une tendance sur les mesures de capteurs ?
+Top K : 5
+================================================================================
+
+--------------------------------------------------------------------------------
+Rank : 1
+Distance : 0.7236
+Fiche ID : STAT-RESID
+Title : Sensor dependencies — residuals, correlation and operating context
+Source : fiches/statistics/STAT-RESID.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "RobustMonitoringofTurbofanSensors_deux.pdf", "pdf_page": 1, "locator": "Abstract"}, {"document": "RobustMonitoringofTurbofanSensors_deux.pdf", "pdf_page": 3, "locator": "§3, Features extraction"}]
+Chunk length : 675
+
+--- CONTENT ---
+Title: Sensor dependencies — residuals, correlation and operating context
+
+# Sensor dependencies — residuals, correlation and operating context
+
+Lacaille §3 proposes analyzing pressure or temperature curves against shaft speed as an alternative to time, and regressing each sensor on simultaneous measurements to analyze residuals. A residual is observed minus model-predicted measurement (standard statistical definition). A large residual indicates disagreement with the reference model, not proof of a specific failed component. Dependent faulty measurements can contaminate the model. The paper describes a test-bench setting; validation is needed for C-MAPSS cycle data.
+
+--------------------------------------------------------------------------------
+Rank : 2
+Distance : 0.7359
+Fiche ID : STAT-TREND
+Title : Sensor trend — linear temporal regression and drift
+Source : fiches/statistics/STAT-TREND.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "RobustMonitoringofTurbofanSensors_deux.pdf", "pdf_page": 2, "locator": "Dealing with trends"}]
+Chunk length : 575
+
+--- CONTENT ---
+Title: Sensor trend — linear temporal regression and drift
+
+# Sensor trend — linear temporal regression and drift
+
+Documented method — Lacaille estimates a local trend using linear temporal regression over a buffer of past observations, then compares it with a confidence interval around the normal tendency (S11, PDF p.2, Dealing with trends). The paper distinguishes sensor deterioration from normal wear, speed or consumption trends. This is a test-bench monitoring method; its statistical assumptions and transfer to cycle-indexed C-MAPSS observations require validation.
+
+--------------------------------------------------------------------------------
+Rank : 3
+Distance : 0.7596
+Fiche ID : STAT-MEAN
+Title : Mean, variance and moving average — interprétation des moyennes
+Source : fiches/statistics/STAT-MEAN.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "RobustMonitoringofTurbofanSensors_deux.pdf", "pdf_page": 2, "locator": "Intermittencies and other known patterns"}]
+Chunk length : 604
+
+--- CONTENT ---
+Title: Mean, variance and moving average — interprétation des moyennes
+
+# Mean, variance and moving average — interprétation des moyennes
+
+Documented observation — Lacaille describes an N2 tachometer acquisition-chain intermittency on a turbofan test bench: short grounding periods in the analog signal result in lower computed speed and increased variance. The author also describes a small decrease in mean and increased variance as possible precursors to intermittency (S11, PDF p.2, Fig.3 and surrounding text). This is a specific sensor fault example, not a general core-speed degradation signature.
+
+--------------------------------------------------------------------------------
+Rank : 4
+Distance : 0.8257
+Fiche ID : STAT-RESID
+Title : Sensor dependencies — residuals, correlation and operating context
+Source : fiches/statistics/STAT-RESID.md
+Type : markdown
+Chunk index : 1
+Sources : [{"document": "RobustMonitoringofTurbofanSensors_deux.pdf", "pdf_page": 1, "locator": "Abstract"}, {"document": "RobustMonitoringofTurbofanSensors_deux.pdf", "pdf_page": 3, "locator": "§3, Features extraction"}]
+Chunk length : 307
+
+--- CONTENT ---
+Title: Sensor dependencies — residuals, correlation and operating context
+
+Correlation or lag between T24 and T30, or Nc and P30, can arise from common operating conditions or control. Correlation does not establish causal direction. Compare within regimes and account for shared trends and autocorrelation.
+
+--------------------------------------------------------------------------------
+Rank : 5
+Distance : 0.8542
+Fiche ID : REL-DYN-WEAR
+Title : Simulated deterioration and sensor time series
+Source : fiches/relationships/REL-DYN-WEAR.md
+Type : markdown
+Chunk index : 0
+Sources : [{"id": "S19", "url": "https://data.nasa.gov/dataset/damage-propagation-modeling-for-aircraft-engine-run-to-failure-simulation", "locator": "NASA dataset description / article abstract"}]
+Chunk length : 694
+
+--- CONTENT ---
+Title: Simulated deterioration and sensor time series
+
+# Simulated deterioration and sensor time series
+
+Saxena et al. generate sensor response surfaces with a thermodynamic engine simulation as module flow and efficiency vary. Their run-to-failure scenario imposes progressive exponential losses from randomly selected deterioration starting points. The resulting measurements are simulated cycle histories; this does not establish a universal direction of change for any individual sensor or identify a specific physical fault.
+
+Source: S19 — NASA dataset description / article abstract — https://data.nasa.gov/dataset/damage-propagation-modeling-for-aircraft-engine-run-to-failure-simulation
+
+================================================================================
+Question : Comment refroidit-on les tuyères des turbines ?
+Top K : 5
+================================================================================
+
+--------------------------------------------------------------------------------
+Rank : 1
+Distance : 0.7332
+Fiche ID : LPT
+Title : Low-pressure turbine (LPT) — turbine basse pression
+Source : fiches/components/LPT.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 10, "locator": "§3.7"}, {"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "§3.6–3.7"}, {"document": "tableau_sensors_un.pdf", "pdf_page": 1, "locator": "T50, W32"}]
+Chunk length : 480
+
+--- CONTENT ---
+Title: Low-pressure turbine (LPT) — turbine basse pression
+
+# Low-pressure turbine (LPT) — turbine basse pression
+
+The LPT supplies mechanical work to the fan and LPC in the conventional two-spool model. T50 is total temperature at LPT outlet; W32 is LPT coolant bleed. T50 is downstream of combustion and turbine expansion, so its trend depends on upstream gas temperature, expansion, flow, cooling and operating point. It does not isolate LPT efficiency. See REL-LP and EQ-TURB.
+
+--------------------------------------------------------------------------------
+Rank : 2
+Distance : 0.8047
+Fiche ID : EQ-TURB
+Title : Turbine expansion and polytropic efficiency — détente
+Source : fiches/physics/EQ-TURB.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "§3.6–3.7, Eq. 14"}]
+Chunk length : 496
+
+--- CONTENT ---
+Title: Turbine expansion and polytropic efficiency — détente
+
+# Turbine expansion and polytropic efficiency — détente
+
+Physical principle — In the turbofan cycle model of Cihangir et al., turbine polytropic efficiency compares actual differential work extracted with ideal differential work for a specified pressure change (S05, PDF p.4, §3.7, Eq.14). The compressor convention is reversed. The study uses separate cold and hot gas properties. No simplified shaft-power equation is retained here.
+
+--------------------------------------------------------------------------------
+Rank : 3
+Distance : 0.8455
+Fiche ID : REL-DYN-TORQUE
+Title : Fuel flow, turbine torque and spool speed — réponse transitoire
+Source : fiches/relationships/REL-DYN-TORQUE.md
+Type : markdown
+Chunk index : 0
+Sources : [{"id": "S16", "url": "https://ntrs.nasa.gov/api/citations/20220016302/downloads/TransientOptimization_7.pdf#page=1", "locator": "p.1, Introduction"}]
+Chunk length : 658
+
+--- CONTENT ---
+Title: Fuel flow, turbine torque and spool speed — réponse transitoire
+
+# Fuel flow, turbine torque and spool speed — réponse transitoire
+
+In the two-shaft gas turbine mechanism described by Kratz, a fuel-flow change alters turbine gas-path energy and extracted power. During acceleration or deceleration, compressor and turbine torques temporarily differ, changing shaft speed. Shaft inertia prevents an instantaneous speed response. This mechanism concerns power transients, not a quantified delay between C-MAPSS cycle samples.
+
+Source: S16 — p.1, Introduction — https://ntrs.nasa.gov/api/citations/20220016302/downloads/TransientOptimization_7.pdf#page=1
+
+--------------------------------------------------------------------------------
+Rank : 4
+Distance : 0.8531
+Fiche ID : HPT
+Title : High-pressure turbine (HPT) — turbine haute pression
+Source : fiches/components/HPT.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "§3.6"}, {"document": "tableau_sensors_un.pdf", "pdf_page": 1, "locator": "W31"}]
+Chunk length : 461
+
+--- CONTENT ---
+Title: High-pressure turbine (HPT) — turbine haute pression
+
+# High-pressure turbine (HPT) — turbine haute pression
+
+The HPT extracts work from hot gases to drive the high-pressure compressor through the high-pressure shaft. Turbine work depends on mass flow and total enthalpy drop. W31 is HPT coolant bleed, not turbine shaft power or metal temperature. The available sensor table does not list a direct HPT inlet/outlet temperature pair. See REL-HP and COOL.
+
+--------------------------------------------------------------------------------
+Rank : 5
+Distance : 0.8660
+Fiche ID : EQ-COMP
+Title : Compressor isentropic efficiency — rendement isentropique et rapport de compression
+Source : fiches/physics/EQ-COMP.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "Eq. (3)–(5)"}, {"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 2, "locator": "§2.2"}]
+Chunk length : 698
+
+--- CONTENT ---
+Title: Compressor isentropic efficiency — rendement isentropique et rapport de compression
+
+# Compressor isentropic efficiency — rendement isentropique et rapport de compression
+
+Physical law — In the parametric turbofan cycle model of Cihangir et al., compressor isentropic efficiency is $\eta_{isen,comp}=(\pi_{comp}^{(\gamma_c-1)/\gamma_c}-1)/(\tau_{comp}-1)$ (S05, PDF p.4, Eq. 4, visually checked). The pressure ratio is outlet/inlet total pressure and the temperature ratio is outlet/inlet total temperature (S10, PDF p.2, §2.2). Gamma is the specific heat ratio of cold air. Use absolute temperatures and pressures. This is a constant-property cycle relation, not a transient response model.
+
+================================================================================
+Question : Comment le turbofan de haut taux de dérivation maintient la vitesse de ses ventilateurs ?
+Top K : 5
+================================================================================
+
+--------------------------------------------------------------------------------
+Rank : 1
+Distance : 0.5594
+Fiche ID : ARCH
+Title : Turbofan architecture — turboréacteur double flux
+Source : fiches/components/ARCH.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "thermodynamic_analysis_turbofan_engine_un.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 4, "locator": "§3.1"}, {"document": "Turbofan-Engine_un.pdf", "pdf_page": 1, "locator": "definition"}]
+Chunk length : 697
+
+--- CONTENT ---
+Title: Turbofan architecture — turboréacteur double flux
+
+# Turbofan architecture — turboréacteur double flux
+
+A turbofan engine uses a ducted fan driven by a gas turbine. The core stream passes through compression, combustion and turbine expansion; the bypass stream avoids the hot core. In a separate-flow turbofan, cold-stream thrust and hot-stream thrust contribute to total thrust. Mixed-flow configurations combine streams before exhaust.
+
+The number of spools and the presence of a gearbox depend on engine architecture. Do not equate turbojet, turbofan, turboprop or automotive turbocharger. The NASA ITB model includes an additional interstage turbine burner, not established for C-MAPSS.
+
+--------------------------------------------------------------------------------
+Rank : 2
+Distance : 0.6287
+Fiche ID : THRUST
+Title : Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+Source : fiches/physics/THRUST.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 1, "locator": "§2.1.1–2.1.2"}, {"document": "thermodynamic_analysis_turbofan_engine_un.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 5, "locator": "§3.8–3.10"}]
+Chunk length : 703
+
+--- CONTENT ---
+Title: Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+
+# Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+
+A separate-flow turbofan has cold-stream and hot-stream thrust contributions. Momentum balance includes momentum flux and pressure-area terms at exhaust. The single-inlet single-exhaust equation in NASA §2.1.1 must not be used unchanged for a separate-flow turbofan. SFC is fuel mass flow divided by thrust. The supplied sensor table does not explicitly provide thrust, exhaust areas, exhaust velocities or core and bypass mass flows; direct calculation of total thrust is therefore not established. BPR alone is insufficient.
+
+--------------------------------------------------------------------------------
+Rank : 3
+Distance : 0.6319
+Fiche ID : REL-DYN-FAN
+Title : Fan performance, inlet distortion and thrust
+Source : fiches/relationships/REL-DYN-FAN.md
+Type : markdown
+Chunk index : 0
+Sources : [{"id": "S17", "url": "https://ntrs.nasa.gov/citations/20130011042", "locator": "Abstract"}]
+Chunk length : 531
+
+--- CONTENT ---
+Title: Fan performance, inlet distortion and thrust
+
+# Fan performance, inlet distortion and thrust
+
+Liu et al. combine inlet/fan CFD with a nonlinear dynamic commercial turbofan model. In their high angle-of-attack simulations, reduced fan performance adversely affects compressor stability margins and thrust. The response depends strongly on the control system. This is an inlet-distortion study, not evidence that every fan fault produces the same response.
+
+Source: S17 — Abstract — https://ntrs.nasa.gov/citations/20130011042
+
+--------------------------------------------------------------------------------
+Rank : 4
+Distance : 0.6466
+Fiche ID : COMB
+Title : Combustor — chambre de combustion
+Source : fiches/components/COMB.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "Effects_of_air_to_fuel_ratio_on_parameters_of_combustor_used_for_gas_turbine.pdf", "pdf_page": 10, "locator": "§4.3, Fig.14–15"}, {"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "§3.4"}, {"document": "tableau_sensors_un.pdf", "pdf_page": 1, "locator": "sensor table"}]
+Chunk length : 732
+
+--- CONTENT ---
+Title: Combustor — chambre de combustion
+
+# Combustor — chambre de combustion
+
+The combustor adds chemical energy to the compressed core air through fuel combustion. Combustor inlet temperature (CIT), air-to-fuel ratio (AFR) and combustor pressure ratio (CPR) affect combustion performance. The turbofan-specific parametric study in Aygun §4.3 reports lower adiabatic flame temperature with increasing AFR over the studied range. Do not transfer numerical results from turbojet, turboprop or turboshaft sections.
+
+farB is burner fuel-air ratio; Phi is fuel flow divided by Ps30. Neither is directly a flame-temperature measurement. T30 may approximate combustor inlet temperature only with appropriate station mapping. See REL-COMB.
+
+--------------------------------------------------------------------------------
+Rank : 5
+Distance : 0.6494
+Fiche ID : FAN
+Title : Fan — ventilateur, bypass ratio and fan pressure ratio
+Source : fiches/components/FAN.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "thermodynamic_analysis_turbofan_engine_un.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "etude_thermodynamique_turboreacteur_un.pdf", "pdf_page": 2, "locator": "§1.1"}, {"document": "tableau_sensors_un.pdf", "pdf_page": 1, "locator": "sensor table"}]
+Chunk length : 721
+
+--- CONTENT ---
+Title: Fan — ventilateur, bypass ratio and fan pressure ratio
+
+# Fan — ventilateur, bypass ratio and fan pressure ratio
+
+The fan transfers mechanical work to the air. Bypass ratio (BPR) is the bypass mass flow divided by core mass flow. Fan pressure ratio is a total-pressure ratio across the fan. In a conventional two-spool architecture, the low-pressure turbine drives the fan and LPC; a geared configuration permits different rotational speeds.
+
+C-MAPSS candidate variables: Nf, NRf, Nf_dmd, PCNfR_dmd, T2, P2, P15, BPR. P15 is bypass-duct total pressure, not necessarily the exact fan exit station. A change in Nf does not determine BPR or thrust without operating conditions and component maps. See REL-FAN, REL-LP.
+
+================================================================================
+Question : Comment mesurer la poussée du turbofan et quels en sont les paramètres ?
+Top K : 5
+================================================================================
+
+--------------------------------------------------------------------------------
+Rank : 1
+Distance : 0.6211
+Fiche ID : THRUST
+Title : Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+Source : fiches/physics/THRUST.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 1, "locator": "§2.1.1–2.1.2"}, {"document": "thermodynamic_analysis_turbofan_engine_un.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 5, "locator": "§3.8–3.10"}]
+Chunk length : 703
+
+--- CONTENT ---
+Title: Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+
+# Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+
+A separate-flow turbofan has cold-stream and hot-stream thrust contributions. Momentum balance includes momentum flux and pressure-area terms at exhaust. The single-inlet single-exhaust equation in NASA §2.1.1 must not be used unchanged for a separate-flow turbofan. SFC is fuel mass flow divided by thrust. The supplied sensor table does not explicitly provide thrust, exhaust areas, exhaust velocities or core and bypass mass flows; direct calculation of total thrust is therefore not established. BPR alone is insufficient.
+
+--------------------------------------------------------------------------------
+Rank : 2
+Distance : 0.6483
+Fiche ID : EQ-COMP
+Title : Compressor isentropic efficiency — rendement isentropique et rapport de compression
+Source : fiches/physics/EQ-COMP.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "Eq. (3)–(5)"}, {"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 2, "locator": "§2.2"}]
+Chunk length : 698
+
+--- CONTENT ---
+Title: Compressor isentropic efficiency — rendement isentropique et rapport de compression
+
+# Compressor isentropic efficiency — rendement isentropique et rapport de compression
+
+Physical law — In the parametric turbofan cycle model of Cihangir et al., compressor isentropic efficiency is $\eta_{isen,comp}=(\pi_{comp}^{(\gamma_c-1)/\gamma_c}-1)/(\tau_{comp}-1)$ (S05, PDF p.4, Eq. 4, visually checked). The pressure ratio is outlet/inlet total pressure and the temperature ratio is outlet/inlet total temperature (S10, PDF p.2, §2.2). Gamma is the specific heat ratio of cold air. Use absolute temperatures and pressures. This is a constant-property cycle relation, not a transient response model.
+
+--------------------------------------------------------------------------------
+Rank : 3
+Distance : 0.6497
+Fiche ID : ARCH
+Title : Turbofan architecture — turboréacteur double flux
+Source : fiches/components/ARCH.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "thermodynamic_analysis_turbofan_engine_un.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 4, "locator": "§3.1"}, {"document": "Turbofan-Engine_un.pdf", "pdf_page": 1, "locator": "definition"}]
+Chunk length : 697
+
+--- CONTENT ---
+Title: Turbofan architecture — turboréacteur double flux
+
+# Turbofan architecture — turboréacteur double flux
+
+A turbofan engine uses a ducted fan driven by a gas turbine. The core stream passes through compression, combustion and turbine expansion; the bypass stream avoids the hot core. In a separate-flow turbofan, cold-stream thrust and hot-stream thrust contribute to total thrust. Mixed-flow configurations combine streams before exhaust.
+
+The number of spools and the presence of a gearbox depend on engine architecture. Do not equate turbojet, turbofan, turboprop or automotive turbocharger. The NASA ITB model includes an additional interstage turbine burner, not established for C-MAPSS.
+
+--------------------------------------------------------------------------------
+Rank : 4
+Distance : 0.6633
+Fiche ID : REL-DYN-FAN
+Title : Fan performance, inlet distortion and thrust
+Source : fiches/relationships/REL-DYN-FAN.md
+Type : markdown
+Chunk index : 0
+Sources : [{"id": "S17", "url": "https://ntrs.nasa.gov/citations/20130011042", "locator": "Abstract"}]
+Chunk length : 531
+
+--- CONTENT ---
+Title: Fan performance, inlet distortion and thrust
+
+# Fan performance, inlet distortion and thrust
+
+Liu et al. combine inlet/fan CFD with a nonlinear dynamic commercial turbofan model. In their high angle-of-attack simulations, reduced fan performance adversely affects compressor stability margins and thrust. The response depends strongly on the control system. This is an inlet-distortion study, not evidence that every fan fault produces the same response.
+
+Source: S17 — Abstract — https://ntrs.nasa.gov/citations/20130011042
+
+--------------------------------------------------------------------------------
+Rank : 5
+Distance : 0.6790
+Fiche ID : COMB
+Title : Combustor — chambre de combustion
+Source : fiches/components/COMB.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "Effects_of_air_to_fuel_ratio_on_parameters_of_combustor_used_for_gas_turbine.pdf", "pdf_page": 10, "locator": "§4.3, Fig.14–15"}, {"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "§3.4"}, {"document": "tableau_sensors_un.pdf", "pdf_page": 1, "locator": "sensor table"}]
+Chunk length : 732
+
+--- CONTENT ---
+Title: Combustor — chambre de combustion
+
+# Combustor — chambre de combustion
+
+The combustor adds chemical energy to the compressed core air through fuel combustion. Combustor inlet temperature (CIT), air-to-fuel ratio (AFR) and combustor pressure ratio (CPR) affect combustion performance. The turbofan-specific parametric study in Aygun §4.3 reports lower adiabatic flame temperature with increasing AFR over the studied range. Do not transfer numerical results from turbojet, turboprop or turboshaft sections.
+
+farB is burner fuel-air ratio; Phi is fuel flow divided by Ps30. Neither is directly a flame-temperature measurement. T30 may approximate combustor inlet temperature only with appropriate station mapping. See REL-COMB.
+
+================================================================================
+Question : Quels sont les matériaux utilisés dans un turbofan ?
+Top K : 5
+================================================================================
+
+--------------------------------------------------------------------------------
+Rank : 1
+Distance : 0.6037
+Fiche ID : ARCH
+Title : Turbofan architecture — turboréacteur double flux
+Source : fiches/components/ARCH.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "thermodynamic_analysis_turbofan_engine_un.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 4, "locator": "§3.1"}, {"document": "Turbofan-Engine_un.pdf", "pdf_page": 1, "locator": "definition"}]
+Chunk length : 697
+
+--- CONTENT ---
+Title: Turbofan architecture — turboréacteur double flux
+
+# Turbofan architecture — turboréacteur double flux
+
+A turbofan engine uses a ducted fan driven by a gas turbine. The core stream passes through compression, combustion and turbine expansion; the bypass stream avoids the hot core. In a separate-flow turbofan, cold-stream thrust and hot-stream thrust contribute to total thrust. Mixed-flow configurations combine streams before exhaust.
+
+The number of spools and the presence of a gearbox depend on engine architecture. Do not equate turbojet, turbofan, turboprop or automotive turbocharger. The NASA ITB model includes an additional interstage turbine burner, not established for C-MAPSS.
+
+--------------------------------------------------------------------------------
+Rank : 2
+Distance : 0.6588
+Fiche ID : THRUST
+Title : Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+Source : fiches/physics/THRUST.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 1, "locator": "§2.1.1–2.1.2"}, {"document": "thermodynamic_analysis_turbofan_engine_un.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 5, "locator": "§3.8–3.10"}]
+Chunk length : 703
+
+--- CONTENT ---
+Title: Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+
+# Turbofan thrust and specific fuel consumption — poussée et consommation spécifique
+
+A separate-flow turbofan has cold-stream and hot-stream thrust contributions. Momentum balance includes momentum flux and pressure-area terms at exhaust. The single-inlet single-exhaust equation in NASA §2.1.1 must not be used unchanged for a separate-flow turbofan. SFC is fuel mass flow divided by thrust. The supplied sensor table does not explicitly provide thrust, exhaust areas, exhaust velocities or core and bypass mass flows; direct calculation of total thrust is therefore not established. BPR alone is insufficient.
+
+--------------------------------------------------------------------------------
+Rank : 3
+Distance : 0.6993
+Fiche ID : EQ-TURB
+Title : Turbine expansion and polytropic efficiency — détente
+Source : fiches/physics/EQ-TURB.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "§3.6–3.7, Eq. 14"}]
+Chunk length : 496
+
+--- CONTENT ---
+Title: Turbine expansion and polytropic efficiency — détente
+
+# Turbine expansion and polytropic efficiency — détente
+
+Physical principle — In the turbofan cycle model of Cihangir et al., turbine polytropic efficiency compares actual differential work extracted with ideal differential work for a specified pressure change (S05, PDF p.4, §3.7, Eq.14). The compressor convention is reversed. The study uses separate cold and hot gas properties. No simplified shaft-power equation is retained here.
+
+--------------------------------------------------------------------------------
+Rank : 4
+Distance : 0.7117
+Fiche ID : COOL
+Title : Turbine cooling — film cooling, impingement and bleed air
+Source : fiches/physics/COOL.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "refroidissement_turbines_gaz.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "refroidissement_turbines_gaz.pdf", "pdf_page": 2, "locator": "§1–1.1"}, {"document": "tableau_sensors_un.pdf", "pdf_page": 1, "locator": "W31,W32"}]
+Chunk length : 816
+
+--- CONTENT ---
+Title: Turbine cooling — film cooling, impingement and bleed air
+
+# Turbine cooling — film cooling, impingement and bleed air
+
+Internal convection, multipass channels with turbulence promoters, pin fins, impingement cooling (jets impactants) and external film cooling are techniques described for gas turbine blades and vanes, including aircraft-engine examples. Cooling aims to maintain metal temperature compatible with material limits. The actual cooling layout depends on manufacturer and machine.
+
+W31 and W32 denote HPT and LPT coolant bleed in the supplied sensor table. Their variation cannot establish blade metal temperature or cooling-hole blockage. A quantitative prediction requires coolant inlet state, gas state, geometry and heat-transfer model. Do not assume bypass air supplies the cooling circuit.
+
+--------------------------------------------------------------------------------
+Rank : 5
+Distance : 0.7119
+Fiche ID : LPT
+Title : Low-pressure turbine (LPT) — turbine basse pression
+Source : fiches/components/LPT.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 10, "locator": "§3.7"}, {"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "§3.6–3.7"}, {"document": "tableau_sensors_un.pdf", "pdf_page": 1, "locator": "T50, W32"}]
+Chunk length : 480
+
+--- CONTENT ---
+Title: Low-pressure turbine (LPT) — turbine basse pression
+
+# Low-pressure turbine (LPT) — turbine basse pression
+
+The LPT supplies mechanical work to the fan and LPC in the conventional two-spool model. T50 is total temperature at LPT outlet; W32 is LPT coolant bleed. T50 is downstream of combustion and turbine expansion, so its trend depends on upstream gas temperature, expansion, flow, cooling and operating point. It does not isolate LPT efficiency. See REL-LP and EQ-TURB.
+
+================================================================================
+Question : Quels sont les conséquences du défaut d'un ventilateur sur le turbofan ?
+Top K : 5
+================================================================================
+
+--------------------------------------------------------------------------------
+Rank : 1
+Distance : 0.7000
+Fiche ID : COMB
+Title : Combustor — chambre de combustion
+Source : fiches/components/COMB.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "Effects_of_air_to_fuel_ratio_on_parameters_of_combustor_used_for_gas_turbine.pdf", "pdf_page": 10, "locator": "§4.3, Fig.14–15"}, {"document": "energy_and_performance_analysis_turbofan.pdf", "pdf_page": 4, "locator": "§3.4"}, {"document": "tableau_sensors_un.pdf", "pdf_page": 1, "locator": "sensor table"}]
+Chunk length : 732
+
+--- CONTENT ---
+Title: Combustor — chambre de combustion
+
+# Combustor — chambre de combustion
+
+The combustor adds chemical energy to the compressed core air through fuel combustion. Combustor inlet temperature (CIT), air-to-fuel ratio (AFR) and combustor pressure ratio (CPR) affect combustion performance. The turbofan-specific parametric study in Aygun §4.3 reports lower adiabatic flame temperature with increasing AFR over the studied range. Do not transfer numerical results from turbojet, turboprop or turboshaft sections.
+
+farB is burner fuel-air ratio; Phi is fuel flow divided by Ps30. Neither is directly a flame-temperature measurement. T30 may approximate combustor inlet temperature only with appropriate station mapping. See REL-COMB.
+
+--------------------------------------------------------------------------------
+Rank : 2
+Distance : 0.7217
+Fiche ID : FAN
+Title : Fan — ventilateur, bypass ratio and fan pressure ratio
+Source : fiches/components/FAN.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "thermodynamic_analysis_turbofan_engine_un.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "etude_thermodynamique_turboreacteur_un.pdf", "pdf_page": 2, "locator": "§1.1"}, {"document": "tableau_sensors_un.pdf", "pdf_page": 1, "locator": "sensor table"}]
+Chunk length : 721
+
+--- CONTENT ---
+Title: Fan — ventilateur, bypass ratio and fan pressure ratio
+
+# Fan — ventilateur, bypass ratio and fan pressure ratio
+
+The fan transfers mechanical work to the air. Bypass ratio (BPR) is the bypass mass flow divided by core mass flow. Fan pressure ratio is a total-pressure ratio across the fan. In a conventional two-spool architecture, the low-pressure turbine drives the fan and LPC; a geared configuration permits different rotational speeds.
+
+C-MAPSS candidate variables: Nf, NRf, Nf_dmd, PCNfR_dmd, T2, P2, P15, BPR. P15 is bypass-duct total pressure, not necessarily the exact fan exit station. A change in Nf does not determine BPR or thrust without operating conditions and component maps. See REL-FAN, REL-LP.
+
+--------------------------------------------------------------------------------
+Rank : 3
+Distance : 0.7250
+Fiche ID : REL-DYN-FAN
+Title : Fan performance, inlet distortion and thrust
+Source : fiches/relationships/REL-DYN-FAN.md
+Type : markdown
+Chunk index : 0
+Sources : [{"id": "S17", "url": "https://ntrs.nasa.gov/citations/20130011042", "locator": "Abstract"}]
+Chunk length : 531
+
+--- CONTENT ---
+Title: Fan performance, inlet distortion and thrust
+
+# Fan performance, inlet distortion and thrust
+
+Liu et al. combine inlet/fan CFD with a nonlinear dynamic commercial turbofan model. In their high angle-of-attack simulations, reduced fan performance adversely affects compressor stability margins and thrust. The response depends strongly on the control system. This is an inlet-distortion study, not evidence that every fan fault produces the same response.
+
+Source: S17 — Abstract — https://ntrs.nasa.gov/citations/20130011042
+
+--------------------------------------------------------------------------------
+Rank : 4
+Distance : 0.7432
+Fiche ID : ARCH
+Title : Turbofan architecture — turboréacteur double flux
+Source : fiches/components/ARCH.md
+Type : markdown
+Chunk index : 0
+Sources : [{"document": "thermodynamic_analysis_turbofan_engine_un.pdf", "pdf_page": 1, "locator": "Introduction"}, {"document": "relation_composants_turboreacteur-10-28.pdf", "pdf_page": 4, "locator": "§3.1"}, {"document": "Turbofan-Engine_un.pdf", "pdf_page": 1, "locator": "definition"}]
+Chunk length : 697
+
+--- CONTENT ---
+Title: Turbofan architecture — turboréacteur double flux
+
+# Turbofan architecture — turboréacteur double flux
+
+A turbofan engine uses a ducted fan driven by a gas turbine. The core stream passes through compression, combustion and turbine expansion; the bypass stream avoids the hot core. In a separate-flow turbofan, cold-stream thrust and hot-stream thrust contribute to total thrust. Mixed-flow configurations combine streams before exhaust.
+
+The number of spools and the presence of a gearbox depend on engine architecture. Do not equate turbojet, turbofan, turboprop or automotive turbocharger. The NASA ITB model includes an additional interstage turbine burner, not established for C-MAPSS.
+
+--------------------------------------------------------------------------------
+Rank : 5
+Distance : 0.7514
+Fiche ID : REL-DYN-MARGIN
+Title : HPC and LPC operability during acceleration and deceleration
+Source : fiches/relationships/REL-DYN-MARGIN.md
+Type : markdown
+Chunk index : 0
+Sources : [{"id": "S16", "url": "https://ntrs.nasa.gov/api/citations/20220016302/downloads/TransientOptimization_7.pdf#page=1", "locator": "p.1, Introduction"}]
+Chunk length : 581
+
+--- CONTENT ---
+Title: HPC and LPC operability during acceleration and deceleration
+
+# HPC and LPC operability during acceleration and deceleration
+
+Kratz describes a temporary mismatch between airflow and shaft speed during engine transients. For two-spool engines, HPC operability tends to deteriorate during acceleration and LPC operability during deceleration. This refers to transient operability margin, not permanent component damage or a universal sensor trend.
+
+Source: S16 — p.1, Introduction — https://ntrs.nasa.gov/api/citations/20220016302/downloads/TransientOptimization_7.pdf#page=1

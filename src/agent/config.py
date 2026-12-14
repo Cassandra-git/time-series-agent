@@ -27,7 +27,7 @@ class Settings:
     # RAG settings
     embedding_model: str = "mxbai-embed-large"
     chroma_db_path: str = "./chroma_langchain_db"
-    chroma_collection_name: str = "technical_documentation"
+    chroma_collection_name: str = "turbofan_knowledge_base_v2"
     rag_documents_path: str = "./src/rag_documents"
     docling_artifacts_path: str = str(
         Path.home() / ".cache/docling/models"
@@ -36,7 +36,7 @@ class Settings:
     # Document splitting and retrieval
     rag_chunk_size: int = 800
     rag_chunk_overlap: int = 150
-    rag_top_k: int = 5
+    rag_top_k: int = 20
 
     @classmethod
     def from_env(cls) -> "Settings":
