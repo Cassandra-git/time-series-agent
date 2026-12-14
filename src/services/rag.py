@@ -901,7 +901,7 @@ def lexical_search(
     k: int,
     bm25,
     data
-) -> list[tuple[Document, float]]:
+) -> list[tuple[Document, float, float]]:
     """Retrieve the k most relevant lexical passages."""
 
     passages_concerned = []
@@ -916,12 +916,7 @@ def lexical_search(
 
     for p in passages_indices_sorted:
 
-        # Exclude passages without lexical matches
-        if not any(
-            token in bm25.doc_freqs[p]
-            for token in query_tokens
-        ):
-            continue
+        coverage = lexical_coverage(query_tokens,bm25.doc_freqs[p])
 
         document = Document(
             id=data["ids"][p],
@@ -929,11 +924,89 @@ def lexical_search(
             metadata=data["metadatas"][p]
         )
 
+        
+
         passages_concerned.append(
-            (document, float(scores[p]))
+            (document, float(scores[p]), coverage)
         )
 
         if len(passages_concerned) == k:
             break
 
     return passages_concerned
+
+
+def lexical_coverage(query_tokens: list[str],document_freqs: dict[str, int]) -> float:
+
+    set_q = set(query_tokens)
+    set_doc_freq = set(document_freqs)
+
+    if not set_q:
+        return 0.0
+
+    count = len(set_q & set_doc_freq)
+
+    return (count / len(set_q)) * 100
+
+
+from langchain_core.documents import Document
+
+from src.services.rag import get_vector_store
+from src.services.lexical_retriever import lexical_search
+
+
+def hybrid_search(
+    question: str,
+    bm25,
+    data
+) -> list[Document]:
+    """Retrieve passages using vector search and conditional lexical enrichment."""
+
+    selected_documents = []
+    selected_ids = set()
+    lexical_count = 0
+
+    # 1. Vector search
+    vector_results = get_vector_store().similarity_search(
+        question,
+        k=3
+    )
+
+    # 2. Preserve the three vector passages
+    for doc in vector_results:
+
+        if doc.id is None:
+            raise ValueError("Missing ChromaDB document ID.")
+
+        if doc.id not in selected_ids:
+            selected_documents.append(doc)
+            selected_ids.add(doc.id)
+
+    # 3. Lexical search
+    lexical_results = lexical_search(
+        question,
+        k=5,
+        bm25=bm25,
+        data=data
+    )
+
+    # 4. Select lexical passages
+    for doc, score, coverage in lexical_results:
+
+        if doc.id is None:
+            raise ValueError("Missing ChromaDB document ID.")
+
+        # Exclude duplicate passages
+        if doc.id in selected_ids:
+            continue
+
+        # Accept the first two unique lexical passages
+        # Additional passages require coverage above 90%
+        if lexical_count < 2 or coverage > 90.0:
+
+            selected_documents.append(doc)
+            selected_ids.add(doc.id)
+
+            lexical_count += 1
+
+    return selected_documents

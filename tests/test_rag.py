@@ -471,7 +471,8 @@ from services.rag import (
     settings,
     tokenize,
     build_bm25_index,
-    lexical_search
+    lexical_search,
+    hybrid_search
 )
 
 
@@ -766,20 +767,59 @@ def test_retrieval_baseline():
 #     print(tokenize("Compare Nf-dmd and Ps30."))
 
 
+# if __name__ == "__main__":
+
+#     bm25, data = build_bm25_index()
+
+#     print(f"Number of indexed passages: {bm25.corpus_size}")
+
+#     questions = [
+#     # "Comment refroidit-on les tuyères des turbines ?",
+#     "How are turbine nozzle guide vanes cooled?"
+#     ]
+#     for question in questions:
+#         results = lexical_search(question, 5, bm25, data)
+
+#         for rank, (doc, score, coverage) in enumerate(results, start=1):
+#             print("\n" + "-" * 80)
+#             print(f"Rank: {rank}")
+#             print(f"BM25 score: {score:.4f}")
+#             print(f"coverage score: {coverage:.4f}")
+#             print(f"Fiche ID: {doc.metadata.get('id')}")
+#             print(f"Chroma ID: {doc.id}")
+#             print(f"Content: {doc.page_content}")
+
+
+#     question = "How are turbine nozzle guide vanes cooled?"
+#     print("------------------------test recherche vectorielle--------------------")
+#     test_retrieval(question, k=5)
+
+
 if __name__ == "__main__":
+
+    from src.services.lexical_retriever import build_bm25_index
 
     bm25, data = build_bm25_index()
 
-    print(f"Number of indexed passages: {bm25.corpus_size}")
-
     question = "How are turbine nozzle guide vanes cooled?"
 
-    results = lexical_search(question, 5, bm25, data)
+    results = hybrid_search(question, bm25, data)
 
-    for rank, (doc, score) in enumerate(results, start=1):
+    print(f"Question: {question}")
+    print(f"Number of selected passages: {len(results)}")
+
+    for rank, doc in enumerate(results, start=1):
+
         print("\n" + "-" * 80)
         print(f"Rank: {rank}")
-        print(f"BM25 score: {score:.4f}")
         print(f"Fiche ID: {doc.metadata.get('id')}")
         print(f"Chroma ID: {doc.id}")
         print(f"Content: {doc.page_content}")
+
+    # Verify absence of duplicate passages
+    ids = [doc.id for doc in results]
+
+    assert len(ids) == len(set(ids))
+    assert len(results) <= 8
+
+    print("\nHybrid retrieval tests passed.")
