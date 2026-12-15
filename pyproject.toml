@@ -21,6 +21,7 @@ dependencies = [
     "pyarrow>=26.0.1",
     "langchain-core>=1.7.6",
     "numpy>=2.5.4",
+    "streamlit>=1.68.0",
 ]
 
 [tool.setuptools.packages.find]
