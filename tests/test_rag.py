@@ -472,10 +472,11 @@ from services.rag import (
     tokenize,
     build_bm25_index,
     lexical_search,
-    hybrid_search
+    hybrid_search,
+    enrich_query
 )
 
-
+import frontmatter
 def test_load_markdown_file():
 
     print("\n========== TEST MARKDOWN LOADING ==========")
@@ -496,6 +497,13 @@ def test_load_markdown_file():
 
     print(f"Fiche testée : {file.name}")
 
+    print("Chemin absolu :", file.resolve())
+
+    post = frontmatter.load(str(file))
+
+    print("Frontmatter détecté :", post.metadata)
+    print("Début du contenu :", repr(post.content[:300]))
+
     documents = load_markdown_file(str(file))
 
     assert len(documents) == 1
@@ -515,6 +523,8 @@ def test_load_markdown_file():
                 f"{key}: {value} "
                 f"| Type: {type(value).__name__}"
             )
+            print("Metadata:", doc.metadata)
+
 
             assert isinstance(value, (str, int, float, bool))
 
@@ -598,6 +608,12 @@ def test_indexed_content():
 
         assert content.strip()
         assert metadata["type"] == "markdown"
+
+        print("Metadata:", metadata)
+        print("Source:", metadata.get("source"))
+        print("Title:", metadata.get("title"))
+
+       
         assert "title" in metadata
         assert "source" in metadata
         assert "relative_path" in metadata
@@ -717,6 +733,7 @@ def test_retrieval_baseline():
 
 # if __name__ == "__main__":
 
+    
 #     test_load_markdown_file()
 #     test_create_embeddings()
 #     test_indexed_content()
@@ -795,31 +812,381 @@ def test_retrieval_baseline():
 #     test_retrieval(question, k=5)
 
 
-if __name__ == "__main__":
+import json
 
-    from src.services.lexical_retriever import build_bm25_index
+from src.services.rag import get_vector_store
 
+
+def export_benchmark_corpus():
+    """Export indexed passages for manual relevance annotation."""
+
+    data = get_vector_store().get(
+        include=["documents", "metadatas"]
+    )
+
+    corpus = []
+
+    for i, chunk_id in enumerate(data["ids"]):
+
+        metadata = data["metadatas"][i]
+
+        corpus.append({
+            "chunk_id": chunk_id,
+            "fiche_id": metadata.get("id"),
+            "title": metadata.get("title"),
+            "chunk_index": metadata.get("chunk_index"),
+            "content": data["documents"][i]
+        })
+
+    corpus.sort(
+        key=lambda doc: (
+            doc["fiche_id"] or "",
+            doc["chunk_index"] or 0
+        )
+    )
+
+    with open(
+        "benchmark_corpus.json",
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        json.dump(
+            corpus,
+            file,
+            ensure_ascii=False,
+            indent=4
+        )
+
+    print(f"Number of exported passages: {len(corpus)}")
+    print("Corpus exported to benchmark_corpus.json")
+
+
+
+
+def test_hybrid_benchmark():
+    """Compare vector, lexical and hybrid retrieval performances."""
+
+    benchmark = [
+        (
+            "How are turbine nozzle guide vanes cooled?",
+            "COOL"
+        ),
+        (
+            "How does a gearbox allow the fan and low-pressure "
+            "turbine to rotate at different speeds?",
+            "REL-FAN"
+        ),
+        (
+            "How can sensor measurement trends be modeled "
+            "using local regression?",
+            "STAT-TREND"
+        ),
+        (
+            "How does a fuel flow change affect turbine torque "
+            "and spool speed during transients?",
+            "REL-DYN-TORQUE"
+        ),
+        (
+            "How does high angle of attack affect fan performance "
+            "and compressor stability margins?",
+            "REL-DYN-FAN"
+        ),
+        (
+            "What is the relationship between fuel flow and "
+            "compressor discharge pressure during throttle transients?",
+            "REL-DYN-THROTTLE"
+        )
+    ]
+
+    # Initialize retrieval systems
     bm25, data = build_bm25_index()
+    vector_store = get_vector_store()
 
-    question = "How are turbine nozzle guide vanes cooled?"
+    methods = ["vector", "lexical", "hybrid"]
 
-    results = hybrid_search(question, bm25, data)
+    metrics = {
+        method: {
+            "hits_at_1": 0,
+            "hits_at_3": 0,
+            "hits_at_5": 0,
+            "hits_final": 0,
+            "reciprocal_rank": 0.0,
+            "total_passages": 0
+        }
+        for method in methods
+    }
 
-    print(f"Question: {question}")
-    print(f"Number of selected passages: {len(results)}")
+    def get_expected_rank(documents, expected_id):
+        """Return the rank of the expected passage."""
 
-    for rank, doc in enumerate(results, start=1):
+        for rank, doc in enumerate(documents, start=1):
+            if doc.metadata.get("id") == expected_id:
+                return rank
 
-        print("\n" + "-" * 80)
-        print(f"Rank: {rank}")
-        print(f"Fiche ID: {doc.metadata.get('id')}")
-        print(f"Chroma ID: {doc.id}")
-        print(f"Content: {doc.page_content}")
+        return None
 
-    # Verify absence of duplicate passages
-    ids = [doc.id for doc in results]
+    for question_number, (question, expected_id) in enumerate(
+        benchmark, start=1
+    ):
 
-    assert len(ids) == len(set(ids))
-    assert len(results) <= 8
+        print("\n" + "=" * 90)
+        print(f"Question {question_number}: {question}")
+        print(f"Expected fiche: {expected_id}")
+        print("=" * 90)
 
-    print("\nHybrid retrieval tests passed.")
+        # 1. Vector retrieval
+        vector_results = vector_store.similarity_search(
+            question,
+            k=30
+        )
+
+        # 2. Lexical retrieval
+        lexical_results = lexical_search(
+            question,
+            k=5,
+            bm25=bm25,
+            data=data
+        )
+
+        lexical_documents = [
+            doc for doc, score, coverage in lexical_results
+        ]
+
+        # 3. Hybrid retrieval
+        hybrid_results = hybrid_search(
+            question,
+            bm25,
+            data
+        )
+
+        results = {
+            "vector": vector_results,
+            "lexical": lexical_documents,
+            "hybrid": hybrid_results
+        }
+
+        ranks = {}
+
+        # 4. Evaluate each retrieval method
+        for method, documents in results.items():
+
+            rank = get_expected_rank(
+                documents,
+                expected_id
+            )
+
+            ranks[method] = rank
+
+            metrics[method]["total_passages"] += len(documents)
+
+            if rank is not None:
+
+                metrics[method]["hits_final"] += 1
+
+                if rank <= 1:
+                    metrics[method]["hits_at_1"] += 1
+
+                if rank <= 3:
+                    metrics[method]["hits_at_3"] += 1
+
+                if rank <= 5:
+                    metrics[method]["hits_at_5"] += 1
+
+                    metrics[method]["reciprocal_rank"] += (
+                        1.0 / rank
+                    )
+
+            print(f"\n--- {method.upper()} SEARCH ---")
+            print(f"Number of passages: {len(documents)}")
+            print(f"Expected fiche rank: {rank}")
+
+            for position, doc in enumerate(documents, start=1):
+
+                fiche_id = doc.metadata.get("id")
+
+                marker = (
+                    " <-- EXPECTED"
+                    if fiche_id == expected_id
+                    else ""
+                )
+
+                print(f"{position}. {fiche_id}{marker}")
+
+        # 5. Display lexical scores and coverage
+        print("\n--- LEXICAL SCORES ---")
+
+        for rank, (doc, score, coverage) in enumerate(
+            lexical_results, start=1
+        ):
+
+            print(
+                f"{rank}. {doc.metadata.get('id')} | "
+                f"BM25: {score:.4f} | "
+                f"Coverage: {coverage:.2f}%"
+            )
+
+        # 6. Compare hybrid and vector retrieval at k=5
+        vector_rank = ranks["vector"]
+        hybrid_rank = ranks["hybrid"]
+
+        vector_hit = (
+            vector_rank is not None and vector_rank <= 5
+        )
+
+        hybrid_hit = (
+            hybrid_rank is not None and hybrid_rank <= 5
+        )
+
+        print("\n--- HYBRID IMPACT ---")
+
+        if hybrid_hit and not vector_hit:
+            print("GAIN: expected passage recovered.")
+
+        elif vector_hit and not hybrid_hit:
+            print("LOSS: expected passage removed from top 5.")
+
+        elif vector_hit and hybrid_hit:
+
+            if hybrid_rank < vector_rank:
+                print("IMPROVEMENT: better ranking.")
+
+            elif hybrid_rank > vector_rank:
+                print("DEGRADATION: lower ranking.")
+
+            else:
+                print("UNCHANGED: same ranking.")
+
+        else:
+            print("FAILURE: expected passage absent from both top 5.")
+
+        # 7. Validate hybrid retrieval constraints
+        hybrid_ids = [doc.id for doc in hybrid_results]
+
+        assert all(doc_id is not None for doc_id in hybrid_ids)
+        assert len(hybrid_ids) == len(set(hybrid_ids))
+        assert len(hybrid_results) <= 8
+
+    # 8. Display global benchmark results
+    n_questions = len(benchmark)
+
+    print("\n" + "=" * 90)
+    print("GLOBAL BENCHMARK RESULTS")
+    print(f"Number of questions: {n_questions}")
+    print("=" * 90)
+
+    print(
+        f"{'Method':<12}"
+        f"{'Recall@1':>12}"
+        f"{'Recall@3':>12}"
+        f"{'Recall@5':>12}"
+        f"{'Recall final':>15}"
+        f"{'MRR@5':>10}"
+        f"{'Avg docs':>12}"
+    )
+
+    print("-" * 85)
+
+    for method, values in metrics.items():
+
+        recall_at_1 = values["hits_at_1"] / n_questions
+        recall_at_3 = values["hits_at_3"] / n_questions
+        recall_at_5 = values["hits_at_5"] / n_questions
+        recall_final = values["hits_final"] / n_questions
+
+        mrr_at_5 = (
+            values["reciprocal_rank"] / n_questions
+        )
+
+        avg_documents = (
+            values["total_passages"] / n_questions
+        )
+
+        print(
+            f"{method:<12}"
+            f"{recall_at_1:>12.2%}"
+            f"{recall_at_3:>12.2%}"
+            f"{recall_at_5:>12.2%}"
+            f"{recall_final:>15.2%}"
+            f"{mrr_at_5:>10.4f}"
+            f"{avg_documents:>12.2f}"
+        )
+
+    print("\nHybrid benchmark completed successfully.")
+
+
+# if __name__ == "__main__":
+
+    # export_benchmark_corpus()
+    # test_hybrid_benchmark()
+    # bm25, data = build_bm25_index()
+
+    # question = "How does a gearbox allow the fan and low-pressure turbine to rotate at different speeds?" 
+
+    # results = hybrid_search(question, bm25, data)
+
+    # print(f"Question: {question}")
+    # print(f"Number of selected passages: {len(results)}")
+
+    # for rank, doc in enumerate(results, start=1):
+
+    #     print("\n" + "-" * 80)
+    #     print(f"Rank: {rank}")
+    #     print(f"Fiche ID: {doc.metadata.get('id')}")
+    #     print(f"Chroma ID: {doc.id}")
+    #     print(f"Content: {doc.page_content}")
+
+    # # Verify absence of duplicate passages
+    # ids = [doc.id for doc in results]
+
+    # assert len(ids) == len(set(ids))
+    # assert len(results) <= 8
+
+    # print("\nHybrid retrieval tests passed.")
+
+def export_indexed_chunks():
+
+    vector_store = get_vector_store()
+
+    data = vector_store.get(
+        include=["documents", "metadatas"]
+    )
+
+    chunks = []
+
+    for chunk_id, content, metadata in zip(
+        data["ids"],
+        data["documents"],
+        data["metadatas"],
+        strict=True,
+    ):
+        chunks.append({
+            "chunk_id": chunk_id,
+            "content": content,
+            "metadata": metadata,
+        })
+
+    output_path = Path("outputs/indexed_chunks.json")
+
+    output_path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    with output_path.open("w", encoding="utf-8") as file:
+        json.dump(
+            chunks,
+            file,
+            ensure_ascii=False,
+            indent=4,
+        )
+
+    print(f"Nombre de chunks exportés : {len(chunks)}")
+    print(f"Fichier créé : {output_path.resolve()}")
+
+
+
+# if __name__ == "__main__":
+
+#     export_indexed_chunks()
+

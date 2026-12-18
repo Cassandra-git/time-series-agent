@@ -17,8 +17,8 @@ from langchain_core.tools import InjectedToolCallId, tool
 from langgraph.prebuilt import InjectedState
 from langgraph.types import Command, interrupt
 
-from services.data_loader import SUPPORTED_FORMATS, convert_to_parquet
-from services.data_loader import inspect_dataset as audit_dataset
+from src.services.data_loader import SUPPORTED_FORMATS, convert_to_parquet
+from src.services.data_loader import inspect_dataset as audit_dataset
 from tools import analysis_tools
 from tools import rag_tool
 from src.services.rag import get_sensor_definitions
@@ -214,36 +214,29 @@ def make_agent_tools(processed_dir: str) -> list:
         """
         return store_embeddings()
 
+    
     @tool
     def provide_passages(question: str) -> list[dict]:
         """
-        Retrieve the five most semantically similar documentation
-        passages to the question, including their sources and page numbers.
+        Retrieve relevant scientific and technical documentation
+        using hybrid semantic and lexical search.
 
-        Use this tool to obtain technical knowledge and interpret
-        analysis results.
+        Use this tool to interpret time-series analysis results
+        and understand turbofan physical behaviour.
 
         When the question involves C-MAPSS sensors, first call
         get_sensors_definitions to retrieve their documented metadata.
 
-        Use this metadata to reformulate the user's question into
-        a precise technical search query in English, using physical
-        quantities, associated components and relevant physical concepts.
+        Submit a precise technical question in English.
+        Preserve the original C-MAPSS sensor names.
 
-        Do not introduce unsupported physical relationships or
-        assume a cause that has not been established.
+        Sensor definitions are automatically added to the search query.
 
-        
-        Example:
+        Do not introduce unsupported physical relationships
+        or assume a cause that has not been established.
 
-        User question:
-            What is the difference between P30 and Ps30?
-
-        Expected search query after retrieving sensor definitions:
-            Difference between total pressure and static pressure
-            at the high-pressure compressor outlet.
-
-
+        Retrieved passages provide scientific evidence but do not
+        necessarily establish the cause of an observed behaviour.
         """
         return rag_tool.provide_passages(question)
         
@@ -279,7 +272,7 @@ def make_agent_tools(processed_dir: str) -> list:
         plot_boxplot,
         plot_scatter,
         plot_correlation_heatmap,
-        create_embeddings,
-        provide_passages,
-        get_sensors_definitions
+        # create_embeddings,
+        # provide_passages,
+        # get_sensors_definitions
     ]

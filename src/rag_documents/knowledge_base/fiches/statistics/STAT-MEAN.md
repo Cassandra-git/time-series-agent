@@ -3,7 +3,7 @@
   "id": "STAT-MEAN",
   "title": "Mean, variance and moving average — interprétation des moyennes",
   "scope": "turbofan",
-  "validation_status": "draft_source_reviewed",
+  "validation_status": "draft",
   "sources": [
     {
       "document": "RobustMonitoringofTurbofanSensors_deux.pdf",

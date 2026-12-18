@@ -1,7 +1,7 @@
 """Command-line interface of the time series agent.
 
-    uv run python main.py --dataset datasets/sample/ASE4.csv
-    uv run python main.py --dataset datasets/sample/ASE4.csv "Quelle est la moyenne de ASE_T ?"
+    uv run python main.py --dataset datasets/sample/train_FD001_csv
+    uv run python main.py --dataset datasets/sample/train_FD001.csv "What's the mean of T4 ?"
 
 Without a question, starts a multi-turn conversation (type "exit" to quit).
 """

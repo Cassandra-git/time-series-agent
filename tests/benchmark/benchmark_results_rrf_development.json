@@ -1,0 +1,1321 @@
+{
+  "experiment": "rrf",
+  "split": "development",
+  "c": 60,
+  "summary": {
+    "supported": {
+      "recall@5": 0.7301587301587301,
+      "hit@5": 0.873015873015873,
+      "precision@5": 0.21904761904761905,
+      "mrr@5": 0.608994708994709,
+      "ndcg@5": 0.5910077219246135
+    },
+    "partial": {
+      "recall@5": 0.7222222222222222,
+      "hit@5": 0.8333333333333334,
+      "precision@5": 0.26666666666666666,
+      "mrr@5": 0.7083333333333334,
+      "ndcg@5": 0.6798871103064328
+    },
+    "all_evaluable": {
+      "recall@5": 0.7294685990338164,
+      "hit@5": 0.8695652173913043,
+      "precision@5": 0.22318840579710145,
+      "mrr@5": 0.6176328502415459,
+      "ndcg@5": 0.5987363643925978
+    }
+  },
+  "questions": {
+    "Q001": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "retrieved_chunk_ids": [
+        "08f1d341eb55432e0b1f4d9c3e63471cfe7bc437e9a9df9069d033ea844fd608",
+        "45398e49ab4475369b0c18515bf07116bfdede4d3966264ef699b851b9f1ed25",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+        "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+        "8f0f8dd3c0418df808216472464440f52e916e424a56b21700c826849cfa5e16"
+      ],
+      "expected_chunk_ids": [
+        "45398e49ab4475369b0c18515bf07116bfdede4d3966264ef699b851b9f1ed25"
+      ]
+    },
+    "Q002": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "a6347125b39b8b0d3deb37163f01d172d16f898b635bc85af37a7c800f00603f",
+        "b124d4b8fcbc0e70cf336dc73586f60a01abd8975e22d8e92862b115552c8414",
+        "08f1d341eb55432e0b1f4d9c3e63471cfe7bc437e9a9df9069d033ea844fd608",
+        "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a"
+      ],
+      "expected_chunk_ids": [
+        "a6347125b39b8b0d3deb37163f01d172d16f898b635bc85af37a7c800f00603f"
+      ]
+    },
+    "Q003": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "retrieved_chunk_ids": [
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "24b4d0c161b7a86bfdb6362f72b8d8c4220eb55661d00d6de5aa7810afccbd7d",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d"
+      ],
+      "expected_chunk_ids": [
+        "24b4d0c161b7a86bfdb6362f72b8d8c4220eb55661d00d6de5aa7810afccbd7d"
+      ]
+    },
+    "Q004": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "retrieved_chunk_ids": [
+        "1bc037985254e971c0174b381dcd7f13ca36461a57d05cc2c4a1fe7032bc60d6",
+        "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "36f1a806cebef49ea2abfdbaf7d4578c72c6f2565a686e8f514e2c253ac5e89e"
+      ],
+      "expected_chunk_ids": [
+        "36f1a806cebef49ea2abfdbaf7d4578c72c6f2565a686e8f514e2c253ac5e89e"
+      ]
+    },
+    "Q005": {
+      "coverage_status": "supported",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.2640681225725909,
+      "retrieved_chunk_ids": [
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "efa7812b4920688b706518a6f65d9e29394c4669bd8f3a6f885e4a817d7f1ce9",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9"
+      ],
+      "expected_chunk_ids": [
+        "ed04a8348c6e6473ef7e45b828c8315d18f2cb4537c3bd9bc34b12b13ba0212e",
+        "efa7812b4920688b706518a6f65d9e29394c4669bd8f3a6f885e4a817d7f1ce9"
+      ]
+    },
+    "Q006": {
+      "coverage_status": "supported",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.2640681225725909,
+      "retrieved_chunk_ids": [
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "89c89e01ed915c47737e83f70f839945dd7a41e5765902c58e384587d0276072",
+        "ec48b00f7c14fc2eab42e33792349e92ae73d350ef8cea16c7a4e9ef14354540"
+      ],
+      "expected_chunk_ids": [
+        "89c89e01ed915c47737e83f70f839945dd7a41e5765902c58e384587d0276072",
+        "c4a9b267aaa3f67eb46deb3210ff6259d5d633f6c5db14320bb7d39a351fe40c"
+      ]
+    },
+    "Q010": {
+      "coverage_status": "partial",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "684a4ad1d9aff270dee7db991a037288a41b97062cd88470d5b174bffaa3d61b",
+        "570ae532388661018cd22212bb33ae0f37715a352bcb9928aeeb095afaeeb530",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b"
+      ],
+      "expected_chunk_ids": [
+        "570ae532388661018cd22212bb33ae0f37715a352bcb9928aeeb095afaeeb530",
+        "684a4ad1d9aff270dee7db991a037288a41b97062cd88470d5b174bffaa3d61b"
+      ]
+    },
+    "Q011": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6509209298071326,
+      "retrieved_chunk_ids": [
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+        "ae7101b3943c77b47cd203ceddc6c377661b0b354668d9c49488ac54376e7484",
+        "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+        "10620d6cfc1ec9435bb653dc34527d5d4e0d961fe18cfc6b039394e2b72c3960",
+        "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d"
+      ],
+      "expected_chunk_ids": [
+        "10620d6cfc1ec9435bb653dc34527d5d4e0d961fe18cfc6b039394e2b72c3960",
+        "ae7101b3943c77b47cd203ceddc6c377661b0b354668d9c49488ac54376e7484"
+      ]
+    },
+    "Q012": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.5012658353418871,
+      "retrieved_chunk_ids": [
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+        "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75",
+        "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+        "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44",
+        "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2"
+      ],
+      "expected_chunk_ids": [
+        "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2",
+        "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44"
+      ]
+    },
+    "Q013": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "9dce54917f7ec38e4f537240fc08dd608460f33c5fd8877f85c795ca575701d4",
+        "99b1ad3493211c70ec4ec6c6675bdcd7aae6f23fb2bb2277d079bf134f58e6fb",
+        "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334"
+      ],
+      "expected_chunk_ids": [
+        "9dce54917f7ec38e4f537240fc08dd608460f33c5fd8877f85c795ca575701d4"
+      ]
+    },
+    "Q016": {
+      "coverage_status": "supported",
+      "recall@5": 0.6666666666666666,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6713860725233041,
+      "retrieved_chunk_ids": [
+        "07299d80aacbafb4268e418f7e30b661136d299d826be935add06f9e5eec7ba2",
+        "99b1ad3493211c70ec4ec6c6675bdcd7aae6f23fb2bb2277d079bf134f58e6fb",
+        "44d414459f187f057d3f5e3f65510b2e1039912c527c0e25b856b40c036a50a7",
+        "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334",
+        "ba8c857696ea3c247e0733ef3287d378f2c8117b0e66cde2127f33a7d14fb2bf"
+      ],
+      "expected_chunk_ids": [
+        "07299d80aacbafb4268e418f7e30b661136d299d826be935add06f9e5eec7ba2",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334"
+      ]
+    },
+    "Q017": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+        "605402721d383718baaaa2d481e688c49cf77aa220323191c37abfc28aca27a5",
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "a6347125b39b8b0d3deb37163f01d172d16f898b635bc85af37a7c800f00603f",
+        "b124d4b8fcbc0e70cf336dc73586f60a01abd8975e22d8e92862b115552c8414"
+      ],
+      "expected_chunk_ids": [
+        "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84"
+      ]
+    },
+    "Q018": {
+      "coverage_status": "supported",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "retrieved_chunk_ids": [
+        "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+        "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+        "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+        "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097"
+      ],
+      "expected_chunk_ids": [
+        "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3"
+      ]
+    },
+    "Q019": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "retrieved_chunk_ids": [
+        "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+        "1f97861a2bc3911627ee2da2f2d29d2338207b4be8f1a01ebae7cd223c758643",
+        "1bc037985254e971c0174b381dcd7f13ca36461a57d05cc2c4a1fe7032bc60d6",
+        "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+        "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44"
+      ],
+      "expected_chunk_ids": [
+        "1f97861a2bc3911627ee2da2f2d29d2338207b4be8f1a01ebae7cd223c758643"
+      ]
+    },
+    "Q020": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "4536bfd4829c08a787bb7670cb6e7fabc5ebfcca615f23b1ad2568d4346dbaff",
+        "d4c1ec7e55bec6000a62668ffbb92b3c117dfb1e02c5e63e60a04bd1cdbd15a5",
+        "8f0f8dd3c0418df808216472464440f52e916e424a56b21700c826849cfa5e16",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0"
+      ],
+      "expected_chunk_ids": [
+        "4536bfd4829c08a787bb7670cb6e7fabc5ebfcca615f23b1ad2568d4346dbaff"
+      ]
+    },
+    "Q021": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "7014a637786641becc50cd4e5c0fe7b35d82ade8af957cd37c42ae1c2546dede",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "36f1a806cebef49ea2abfdbaf7d4578c72c6f2565a686e8f514e2c253ac5e89e",
+        "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84"
+      ],
+      "expected_chunk_ids": [
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b"
+      ]
+    },
+    "Q025": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "retrieved_chunk_ids": [
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+        "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+        "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496",
+        "42b9bc01542cacda0e5bdf9bf80e611aa06113b1411abab1a0fc0a1a1fb70726"
+      ],
+      "expected_chunk_ids": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e"
+      ]
+    },
+    "Q026": {
+      "coverage_status": "supported",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "retrieved_chunk_ids": [
+        "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+        "da7c77dd8c2cf9e58d25ddbe4d9e3f1f4d2575118223ed2de2a83689a7186d51",
+        "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+        "08f1d341eb55432e0b1f4d9c3e63471cfe7bc437e9a9df9069d033ea844fd608",
+        "605402721d383718baaaa2d481e688c49cf77aa220323191c37abfc28aca27a5"
+      ],
+      "expected_chunk_ids": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+        "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74"
+      ]
+    },
+    "Q027": {
+      "coverage_status": "supported",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "retrieved_chunk_ids": [
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93"
+      ],
+      "expected_chunk_ids": [
+        "e2d15c15c4b20e9d5b172ac2e18b081a22b2f4c0882baade15a64fc0382a67f3"
+      ]
+    },
+    "Q028": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859"
+      ],
+      "expected_chunk_ids": [
+        "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987"
+      ]
+    },
+    "Q029": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "retrieved_chunk_ids": [
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5"
+      ],
+      "expected_chunk_ids": [
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ]
+    },
+    "Q030": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "retrieved_chunk_ids": [
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+        "593d711dabdd5ed8b6abed35e23721e54daec1c7185855cb559f582085d961fa",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c"
+      ],
+      "expected_chunk_ids": [
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ]
+    },
+    "Q031": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "767169840d93751f7200b6a627f9d3d651f5a7756f13392ea86aa8e91510a34a",
+        "e2d15c15c4b20e9d5b172ac2e18b081a22b2f4c0882baade15a64fc0382a67f3",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "0b3341749b31e3b1e0c358d675d52586cd15c71ec8bee7d8c362763411bb0832"
+      ],
+      "expected_chunk_ids": [
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974"
+      ]
+    },
+    "Q032": {
+      "coverage_status": "supported",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.38685280723454163,
+      "retrieved_chunk_ids": [
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1"
+      ],
+      "expected_chunk_ids": [
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb"
+      ]
+    },
+    "Q033": {
+      "coverage_status": "supported",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "retrieved_chunk_ids": [
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+        "684a4ad1d9aff270dee7db991a037288a41b97062cd88470d5b174bffaa3d61b",
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+        "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b"
+      ],
+      "expected_chunk_ids": [
+        "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ]
+    },
+    "Q034": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67",
+        "ec48b00f7c14fc2eab42e33792349e92ae73d350ef8cea16c7a4e9ef14354540",
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974"
+      ],
+      "expected_chunk_ids": [
+        "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67"
+      ]
+    },
+    "Q037": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "a29b0639b76598baba64def4b659396e09238455269e985ed33b26a0c0ac3257",
+        "87c04724ee83033100c159febbb8e1e1d2df64dab7d8c01f327159101a54f3dc",
+        "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "30df5a8b58622528974abe71530a0401efa99ff53c1a30275b53c8cefe38a86b"
+      ],
+      "expected_chunk_ids": [
+        "a29b0639b76598baba64def4b659396e09238455269e985ed33b26a0c0ac3257"
+      ]
+    },
+    "Q039": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "retrieved_chunk_ids": [
+        "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496",
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+        "593d711dabdd5ed8b6abed35e23721e54daec1c7185855cb559f582085d961fa",
+        "ba8c857696ea3c247e0733ef3287d378f2c8117b0e66cde2127f33a7d14fb2bf"
+      ],
+      "expected_chunk_ids": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e"
+      ]
+    },
+    "Q040": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "retrieved_chunk_ids": [
+        "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+        "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+        "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6"
+      ],
+      "expected_chunk_ids": [
+        "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d"
+      ]
+    },
+    "Q041": {
+      "coverage_status": "supported",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "retrieved_chunk_ids": [
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb"
+      ],
+      "expected_chunk_ids": [
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ]
+    },
+    "Q042": {
+      "coverage_status": "supported",
+      "recall@5": 0.3333333333333333,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.46927872602275644,
+      "retrieved_chunk_ids": [
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794",
+        "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827",
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3"
+      ],
+      "expected_chunk_ids": [
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ]
+    },
+    "Q043": {
+      "coverage_status": "supported",
+      "recall@5": 0.6666666666666666,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.5307212739772434,
+      "retrieved_chunk_ids": [
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974"
+      ],
+      "expected_chunk_ids": [
+        "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b"
+      ]
+    },
+    "Q046": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.6,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+        "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+        "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d"
+      ],
+      "expected_chunk_ids": [
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097",
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1"
+      ]
+    },
+    "Q048": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6934264036172708,
+      "retrieved_chunk_ids": [
+        "767169840d93751f7200b6a627f9d3d651f5a7756f13392ea86aa8e91510a34a",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+        "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67",
+        "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130"
+      ],
+      "expected_chunk_ids": [
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea"
+      ]
+    },
+    "Q050": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.8772153153380493,
+      "retrieved_chunk_ids": [
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+        "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3"
+      ],
+      "expected_chunk_ids": [
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0"
+      ]
+    },
+    "Q051": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "retrieved_chunk_ids": [
+        "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+        "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496",
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+        "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+        "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987"
+      ],
+      "expected_chunk_ids": [
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0"
+      ]
+    },
+    "Q052": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+        "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e"
+      ],
+      "expected_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd"
+      ]
+    },
+    "Q053": {
+      "coverage_status": "supported",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "retrieved_chunk_ids": [
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+        "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96"
+      ],
+      "expected_chunk_ids": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0"
+      ]
+    },
+    "Q055": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "retrieved_chunk_ids": [
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+        "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67",
+        "ec48b00f7c14fc2eab42e33792349e92ae73d350ef8cea16c7a4e9ef14354540",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd"
+      ],
+      "expected_chunk_ids": [
+        "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67"
+      ]
+    },
+    "Q057": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "retrieved_chunk_ids": [
+        "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2",
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+        "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+        "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96",
+        "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75"
+      ],
+      "expected_chunk_ids": [
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111"
+      ]
+    },
+    "Q058": {
+      "coverage_status": "partial",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "retrieved_chunk_ids": [
+        "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "4d612d477e21b58dcb44f7f61ecb809272f645bb820ecb71241d4eb964c82d38",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043"
+      ],
+      "expected_chunk_ids": [
+        "7014a637786641becc50cd4e5c0fe7b35d82ade8af957cd37c42ae1c2546dede",
+        "ba8c857696ea3c247e0733ef3287d378f2c8117b0e66cde2127f33a7d14fb2bf",
+        "d4c1ec7e55bec6000a62668ffbb92b3c117dfb1e02c5e63e60a04bd1cdbd15a5"
+      ]
+    },
+    "Q059": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "retrieved_chunk_ids": [
+        "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+        "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056"
+      ],
+      "expected_chunk_ids": [
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0"
+      ]
+    },
+    "Q060": {
+      "coverage_status": "supported",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "retrieved_chunk_ids": [
+        "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "a29b0639b76598baba64def4b659396e09238455269e985ed33b26a0c0ac3257",
+        "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+        "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097"
+      ],
+      "expected_chunk_ids": [
+        "30df5a8b58622528974abe71530a0401efa99ff53c1a30275b53c8cefe38a86b"
+      ]
+    },
+    "Q061": {
+      "coverage_status": "supported",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "retrieved_chunk_ids": [
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "638a36f824921d76d461d2fecf8cb88f1d4a84975591957fc605ee47b957dd9c",
+        "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "e2d15c15c4b20e9d5b172ac2e18b081a22b2f4c0882baade15a64fc0382a67f3"
+      ],
+      "expected_chunk_ids": [
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb"
+      ]
+    },
+    "Q062": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5706417189553201,
+      "retrieved_chunk_ids": [
+        "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96",
+        "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097"
+      ],
+      "expected_chunk_ids": [
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96"
+      ]
+    },
+    "Q063": {
+      "coverage_status": "supported",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "retrieved_chunk_ids": [
+        "14d707285c3f98bb2fe47f3040430541024a3ab3506fd1efb799d0be617ea93f",
+        "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+        "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea"
+      ],
+      "expected_chunk_ids": [
+        "14d707285c3f98bb2fe47f3040430541024a3ab3506fd1efb799d0be617ea93f",
+        "30df5a8b58622528974abe71530a0401efa99ff53c1a30275b53c8cefe38a86b"
+      ]
+    },
+    "Q067": {
+      "coverage_status": "supported",
+      "recall@5": 0.6666666666666666,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.49818925746641285,
+      "retrieved_chunk_ids": [
+        "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+        "605402721d383718baaaa2d481e688c49cf77aa220323191c37abfc28aca27a5",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb"
+      ],
+      "expected_chunk_ids": [
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "605402721d383718baaaa2d481e688c49cf77aa220323191c37abfc28aca27a5",
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ]
+    },
+    "Q068": {
+      "coverage_status": "supported",
+      "recall@5": 0.3333333333333333,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.46927872602275644,
+      "retrieved_chunk_ids": [
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "da50a7e3443e346a4d491bbd7ea2e1a367f9469d808cd633cb26519c7d1c7d4a",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b"
+      ],
+      "expected_chunk_ids": [
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794",
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5"
+      ]
+    },
+    "Q069": {
+      "coverage_status": "partial",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794",
+        "027336f118f7617ba3301eba906f6d3f2907e3e98de758e234994107d7e9a80e",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+        "1837cf80eafe533126c8d5b6b236a7ec5b54c7fb6033a2df034406c0ea8f828c",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9"
+      ],
+      "expected_chunk_ids": [
+        "027336f118f7617ba3301eba906f6d3f2907e3e98de758e234994107d7e9a80e",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794"
+      ]
+    },
+    "Q073": {
+      "coverage_status": "partial",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+        "1837cf80eafe533126c8d5b6b236a7ec5b54c7fb6033a2df034406c0ea8f828c",
+        "db530d9bf51ff8363e0b3e5491b3ba55c7bc34245e3635cf2b7ce1c35e3db3e2",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78"
+      ],
+      "expected_chunk_ids": [
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9"
+      ]
+    },
+    "Q075": {
+      "coverage_status": "supported",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.38685280723454163,
+      "retrieved_chunk_ids": [
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5"
+      ],
+      "expected_chunk_ids": [
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ]
+    },
+    "Q077": {
+      "coverage_status": "supported",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "retrieved_chunk_ids": [
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e"
+      ],
+      "expected_chunk_ids": [
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10"
+      ]
+    },
+    "Q078": {
+      "coverage_status": "supported",
+      "recall@5": 0.6666666666666666,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.7039180890341347,
+      "retrieved_chunk_ids": [
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+        "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+        "1837cf80eafe533126c8d5b6b236a7ec5b54c7fb6033a2df034406c0ea8f828c",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a"
+      ],
+      "expected_chunk_ids": [
+        "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3"
+      ]
+    },
+    "Q079": {
+      "coverage_status": "supported",
+      "recall@5": 0.3333333333333333,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.46927872602275644,
+      "retrieved_chunk_ids": [
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974"
+      ],
+      "expected_chunk_ids": [
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3",
+        "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b"
+      ]
+    },
+    "Q081": {
+      "coverage_status": "supported",
+      "recall@5": 0.3333333333333333,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.20210734650054757,
+      "retrieved_chunk_ids": [
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794",
+        "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "24b4d0c161b7a86bfdb6362f72b8d8c4220eb55661d00d6de5aa7810afccbd7d"
+      ],
+      "expected_chunk_ids": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb"
+      ]
+    },
+    "Q082": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+        "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75",
+        "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2",
+        "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+        "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea"
+      ],
+      "expected_chunk_ids": [
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111"
+      ]
+    },
+    "Q083": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056"
+      ],
+      "expected_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd"
+      ]
+    },
+    "Q084": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.6,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "1837cf80eafe533126c8d5b6b236a7ec5b54c7fb6033a2df034406c0ea8f828c",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794"
+      ],
+      "expected_chunk_ids": [
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "1837cf80eafe533126c8d5b6b236a7ec5b54c7fb6033a2df034406c0ea8f828c",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9"
+      ]
+    },
+    "Q085": {
+      "coverage_status": "partial",
+      "recall@5": 0.3333333333333333,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.20210734650054757,
+      "retrieved_chunk_ids": [
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9"
+      ],
+      "expected_chunk_ids": [
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794"
+      ]
+    },
+    "Q088": {
+      "coverage_status": "partial",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.8772153153380493,
+      "retrieved_chunk_ids": [
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130",
+        "767169840d93751f7200b6a627f9d3d651f5a7756f13392ea86aa8e91510a34a"
+      ],
+      "expected_chunk_ids": [
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906",
+        "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130"
+      ]
+    },
+    "Q089": {
+      "coverage_status": "supported",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "retrieved_chunk_ids": [
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906",
+        "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "767169840d93751f7200b6a627f9d3d651f5a7756f13392ea86aa8e91510a34a"
+      ],
+      "expected_chunk_ids": [
+        "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ]
+    },
+    "Q091": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5706417189553201,
+      "retrieved_chunk_ids": [
+        "a6b3c68590dbbed58e356986db18ebc294758559e9033c8ffab64a7e6c39610f",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3",
+        "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130"
+      ],
+      "expected_chunk_ids": [
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673"
+      ]
+    },
+    "Q092": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "c4a9b267aaa3f67eb46deb3210ff6259d5d633f6c5db14320bb7d39a351fe40c"
+      ],
+      "expected_chunk_ids": [
+        "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859"
+      ]
+    },
+    "Q093": {
+      "coverage_status": "supported",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "retrieved_chunk_ids": [
+        "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202",
+        "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+        "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056"
+      ],
+      "expected_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60"
+      ]
+    },
+    "Q094": {
+      "coverage_status": "supported",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.38685280723454163,
+      "retrieved_chunk_ids": [
+        "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+        "b124d4b8fcbc0e70cf336dc73586f60a01abd8975e22d8e92862b115552c8414",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93"
+      ],
+      "expected_chunk_ids": [
+        "94bfc30ea6b627c70a786eb45745c6ee2326d470575d40150fb79ace4545f301",
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202"
+      ]
+    },
+    "Q095": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "retrieved_chunk_ids": [
+        "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130",
+        "67d16d9eb71fb1e13cd90d2e17a348cf80f04de1a5f04023d8c9cac342bf8c9f",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b"
+      ],
+      "expected_chunk_ids": [
+        "67d16d9eb71fb1e13cd90d2e17a348cf80f04de1a5f04023d8c9cac342bf8c9f"
+      ]
+    },
+    "Q096": {
+      "coverage_status": "supported",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.38685280723454163,
+      "retrieved_chunk_ids": [
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+        "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+        "24b4d0c161b7a86bfdb6362f72b8d8c4220eb55661d00d6de5aa7810afccbd7d",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b"
+      ],
+      "expected_chunk_ids": [
+        "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+        "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0"
+      ]
+    },
+    "Q098": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "retrieved_chunk_ids": [
+        "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334",
+        "99b1ad3493211c70ec4ec6c6675bdcd7aae6f23fb2bb2277d079bf134f58e6fb",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "9dce54917f7ec38e4f537240fc08dd608460f33c5fd8877f85c795ca575701d4",
+        "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827"
+      ],
+      "expected_chunk_ids": [
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15"
+      ]
+    },
+    "Q099": {
+      "coverage_status": "supported",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "retrieved_chunk_ids": [
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202",
+        "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+        "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3"
+      ],
+      "expected_chunk_ids": [
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202"
+      ]
+    }
+  }
+}

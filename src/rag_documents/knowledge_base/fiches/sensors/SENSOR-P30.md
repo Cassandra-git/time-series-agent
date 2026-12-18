@@ -19,5 +19,5 @@ Original table terminology: Total pressure at HPC outlet. Unit: psia. Associated
 
 The supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.
 
-## Sources à contrôler
+## Sources
 - tableau_sensors_un.pdf, page PDF 1, row P30.

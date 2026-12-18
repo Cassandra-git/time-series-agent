@@ -730,19 +730,19 @@ def load_markdown_file(file_path: str) -> list[Document]:
     return documents
 
 
-def test_load_markdown_file(file_path: str):
+# def test_load_markdown_file(file_path: str):
 
-    documents = load_markdown_file(file_path)
+#     documents = load_markdown_file(file_path)
 
-    print(f"Number of documents: {len(documents)}")
+#     print(f"Number of documents: {len(documents)}")
 
-    for doc in documents:
-        print("\n--- CONTENT ---")
-        print(doc.page_content)
+#     for doc in documents:
+#         print("\n--- CONTENT ---")
+#         print(doc.page_content)
 
-        print("\n--- METADATA ---")
-        for key, value in doc.metadata.items():
-            print(f"{key}: {value} | Type: {type(value).__name__}")
+#         print("\n--- METADATA ---")
+#         for key, value in doc.metadata.items():
+#             print(f"{key}: {value} | Type: {type(value).__name__}")
 
 
 def prepare_documents(file_path: str) -> list[Document]:
@@ -951,8 +951,6 @@ def lexical_coverage(query_tokens: list[str],document_freqs: dict[str, int]) -> 
 
 from langchain_core.documents import Document
 
-from src.services.rag import get_vector_store
-from src.services.lexical_retriever import lexical_search
 
 
 def hybrid_search(

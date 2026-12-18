@@ -29,7 +29,7 @@ A turbofan engine uses a ducted fan driven by a gas turbine. The core stream pas
 
 The number of spools and the presence of a gearbox depend on engine architecture. Do not equate turbojet, turbofan, turboprop or automotive turbocharger. The NASA ITB model includes an additional interstage turbine burner, not established for C-MAPSS.
 
-## Sources à contrôler
+## Sources
 - thermodynamic_analysis_turbofan_engine_un.pdf, page PDF 1, Introduction.
 - relation_composants_turboreacteur-10-28.pdf, page PDF 4, §3.1.
 - Turbofan-Engine_un.pdf, page PDF 1, definition.

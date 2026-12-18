@@ -1,3 +1,28 @@
-# Révision 2 — périmètre et contrôle
+# Consolidation — 2026-12-17
 
-48 fiches (42 initiales + 6 relations). Les équations conservées dans EQ-COMP et EQ-TOTAL ont été confrontées aux images des pages PDF 4 de Cihangir et 1–2 du rapport NASA. Les inversions, identités supplémentaires et formules statistiques non directement attestées ont été retirées. Les relations conditionnelles sont distinguées des observations. Les nouvelles sources web sont des extraits ou résumés consultés, pas une lecture intégrale des articles. Les autres fiches initiales restent provisoires; leur contrôle phrase par phrase n'est pas achevé. Les définitions du tableau capteurs restent de provenance incertaine. Ne pas indexer les fichiers administratifs. Aucun test de retrieval réalisé. Les huit domaines futurs ne sont pas développés comme modules distincts.
+69 original fiches; 52 retained. Draft, not independently source-validated.
+
+## Removed
+- REL-DYN-FAN
+- REL-DYN-MARGIN
+- REL-DYN-THROTTLE
+- REL-DYN-WEAR
+
+## Merged / renamed
+- REL-FAN → FAN
+- REL-COMPRESSOR-PRESSURE-TEMPERATURE → EQ-COMP
+- REL-T24-T30 → EQ-COMP
+- REL-TURBINE-MAPS → REL-TURBINE-PERFORMANCE
+- REL-HPT-LPT → REL-TURBINE-PERFORMANCE
+- EQ-CORRECTER-PARAMETERS → EQ-CORRECTED-PARAMETERS
+- REL-CORRECTED-SPEED → EQ-CORRECTED-PARAMETERS
+- REL-SPEED-WORK-TORQUE → EQ-COMP-WORK
+- REL-T24-T50 → REL-LP
+- EQ-TURB-EXPANSION → EQ-TURB
+- REL-INLET-LP → REL-OVERALL-COMPRESSION
+- REL-LP-COMPRESSION → REL-OVERALL-COMPRESSION
+- EQ-BLEED-MIXING → COOL
+- REL-COMB → COMB
+- EQ-COMP-ENERGY → COMB
+
+All fiches have JSON front matter. Source locators retained from supplied archive; no new PDF verification. Reindex in a fresh collection and reannotate benchmark chunk IDs.

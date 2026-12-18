@@ -24,6 +24,26 @@ Lacaille §3 proposes analyzing pressure or temperature curves against shaft spe
 
 Correlation or lag between T24 and T30, or Nc and P30, can arise from common operating conditions or control. Correlation does not establish causal direction. Compare within regimes and account for shared trends and autocorrelation.
 
-## Sources à contrôler
+## Physical relationships and multivariate residuals
+
+Physical relationships between engine variables can support multivariate monitoring.
+
+A reference model may estimate an expected sensor value from related variables and operating conditions.
+
+The difference between the observed value and the expected value defines a residual:
+
+residual = observed_value - expected_value
+
+For example, an expected T30 may be estimated from T24, pressure-related variables, rotational speed and operating conditions.
+
+A persistent residual trend indicates that the observed relationship differs from the reference behavior.
+
+Such a deviation may result from component degradation, changing operating conditions, sensor errors or model limitations.
+
+Correlation and temporal precedence alone do not establish physical causality.
+
+A lag measured in C-MAPSS cycles must not be interpreted directly as a physical propagation delay in seconds.
+
+## Sources
 - RobustMonitoringofTurbofanSensors_deux.pdf, page PDF 1, Abstract.
 - RobustMonitoringofTurbofanSensors_deux.pdf, page PDF 3, §3, Features extraction.
