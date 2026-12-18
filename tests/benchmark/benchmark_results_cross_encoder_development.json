@@ -1,0 +1,3530 @@
+{
+  "experiment": "cross_encoder",
+  "split": "development",
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "device": "cpu",
+  "candidate_k": 30,
+  "top_k": 5,
+  "summary": {
+    "supported": {
+      "recall@5": 0.7857142857142857,
+      "hit@5": 0.9206349206349206,
+      "precision@5": 0.2380952380952381,
+      "mrr@5": 0.6404761904761904,
+      "ndcg@5": 0.6219324980941547,
+      "candidate_recall": 0.9444444444444444,
+      "candidate_count": 43.42857142857143,
+      "latency_ms": 986.3036361583952
+    },
+    "partial": {
+      "recall@5": 0.5555555555555556,
+      "hit@5": 0.6666666666666666,
+      "precision@5": 0.2,
+      "mrr@5": 0.5416666666666666,
+      "ndcg@5": 0.5336845577500913,
+      "candidate_recall": 0.8888888888888888,
+      "candidate_count": 44.666666666666664,
+      "latency_ms": 983.2357628426204
+    },
+    "all_evaluable": {
+      "recall@5": 0.7657004830917874,
+      "hit@5": 0.8985507246376812,
+      "precision@5": 0.23478260869565218,
+      "mrr@5": 0.6318840579710145,
+      "ndcg@5": 0.6142587641511926,
+      "candidate_recall": 0.9396135265700483,
+      "candidate_count": 43.53623188405797,
+      "latency_ms": 986.0368645657192
+    }
+  },
+  "by_category": {
+    "calculations": {
+      "question_count": 10,
+      "metrics": {
+        "recall@5": 0.8,
+        "hit@5": 0.9,
+        "precision@5": 0.2,
+        "mrr@5": 0.6583333333333333,
+        "ndcg@5": 0.6418830450747225,
+        "candidate_recall": 0.95,
+        "candidate_count": 43.4,
+        "latency_ms": 967.0197578030638
+      }
+    },
+    "component_operation": {
+      "question_count": 7,
+      "metrics": {
+        "recall@5": 0.9523809523809523,
+        "hit@5": 1,
+        "precision@5": 0.2285714285714286,
+        "mrr@5": 0.7857142857142857,
+        "ndcg@5": 0.8275115401600226,
+        "candidate_recall": 1.0,
+        "candidate_count": 43.714285714285715,
+        "latency_ms": 1147.4435597192496
+      }
+    },
+    "information_limits": {
+      "question_count": 3,
+      "metrics": {
+        "recall@5": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.26666666666666666,
+        "mrr@5": 0.6666666666666666,
+        "ndcg@5": 0.7606168944595301,
+        "candidate_recall": 1.0,
+        "candidate_count": 43.333333333333336,
+        "latency_ms": 923.1516709939266
+      }
+    },
+    "operating_conditions": {
+      "question_count": 6,
+      "metrics": {
+        "recall@5": 1.0,
+        "hit@5": 1,
+        "precision@5": 0.33333333333333337,
+        "mrr@5": 0.6527777777777778,
+        "ndcg@5": 0.7307551940795189,
+        "candidate_recall": 1.0,
+        "candidate_count": 41.166666666666664,
+        "latency_ms": 908.4538986692982
+      }
+    },
+    "physical_relationships": {
+      "question_count": 18,
+      "metrics": {
+        "recall@5": 0.7407407407407407,
+        "hit@5": 0.8888888888888888,
+        "precision@5": 0.23333333333333334,
+        "mrr@5": 0.6731481481481482,
+        "ndcg@5": 0.6015001441232394,
+        "candidate_recall": 0.8796296296296297,
+        "candidate_count": 41.833333333333336,
+        "latency_ms": 913.1391897196105
+      }
+    },
+    "sensor_definitions": {
+      "question_count": 9,
+      "metrics": {
+        "recall@5": 0.7222222222222222,
+        "hit@5": 0.7777777777777778,
+        "precision@5": 0.2,
+        "mrr@5": 0.29444444444444445,
+        "ndcg@5": 0.4106620082556717,
+        "candidate_recall": 1.0,
+        "candidate_count": 46.666666666666664,
+        "latency_ms": 1152.8016135562211
+      }
+    },
+    "statistical_interpretation": {
+      "question_count": 10,
+      "metrics": {
+        "recall@5": 0.6,
+        "hit@5": 1,
+        "precision@5": 0.26,
+        "mrr@5": 0.7583333333333333,
+        "ndcg@5": 0.5780993631689305,
+        "candidate_recall": 0.9166666666666666,
+        "candidate_count": 44.6,
+        "latency_ms": 940.2928239956964
+      }
+    }
+  },
+  "by_difficulty": {
+    "complex": {
+      "question_count": 19,
+      "metrics": {
+        "recall@5": 0.6929824561403509,
+        "hit@5": 0.9473684210526315,
+        "precision@5": 0.2947368421052632,
+        "mrr@5": 0.8114035087719298,
+        "ndcg@5": 0.6521957247605428,
+        "candidate_recall": 0.8947368421052632,
+        "candidate_count": 43.68421052631579,
+        "latency_ms": 934.3968829948848
+      }
+    },
+    "intermediate": {
+      "question_count": 21,
+      "metrics": {
+        "recall@5": 0.8412698412698413,
+        "hit@5": 0.9523809523809523,
+        "precision@5": 0.20952380952380953,
+        "mrr@5": 0.569047619047619,
+        "ndcg@5": 0.6008428972542597,
+        "candidate_recall": 0.9761904761904762,
+        "candidate_count": 41.42857142857143,
+        "latency_ms": 908.8459720009096
+      }
+    },
+    "simple": {
+      "question_count": 23,
+      "metrics": {
+        "recall@5": 0.8115942028985508,
+        "hit@5": 0.8695652173913043,
+        "precision@5": 0.2173913043478261,
+        "mrr@5": 0.5644927536231884,
+        "ndcg@5": 0.6161881637887818,
+        "candidate_recall": 0.9565217391304348,
+        "candidate_count": 45.04347826086956,
+        "latency_ms": 1099.9053430024778
+      }
+    }
+  },
+  "questions": {
+    "Q001": {
+      "question": "What does T2 measure?",
+      "coverage_status": "supported",
+      "category": "sensor_definitions",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "candidate_recall": 1.0,
+      "candidate_count": 47,
+      "latency_ms": 1031.457690987736,
+      "retrieved_chunk_ids": [
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+        "08f1d341eb55432e0b1f4d9c3e63471cfe7bc437e9a9df9069d033ea844fd608",
+        "45398e49ab4475369b0c18515bf07116bfdede4d3966264ef699b851b9f1ed25",
+        "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+        "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5"
+      ],
+      "expected_chunk_ids": [
+        "45398e49ab4475369b0c18515bf07116bfdede4d3966264ef699b851b9f1ed25"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+          "score": 7.458063125610352
+        },
+        {
+          "chunk_id": "08f1d341eb55432e0b1f4d9c3e63471cfe7bc437e9a9df9069d033ea844fd608",
+          "score": 5.622340202331543
+        },
+        {
+          "chunk_id": "45398e49ab4475369b0c18515bf07116bfdede4d3966264ef699b851b9f1ed25",
+          "score": 5.092499732971191
+        },
+        {
+          "chunk_id": "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+          "score": 3.5976223945617676
+        },
+        {
+          "chunk_id": "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+          "score": 1.9994900226593018
+        }
+      ]
+    },
+    "Q002": {
+      "question": "Where is T24 measured?",
+      "coverage_status": "supported",
+      "category": "sensor_definitions",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 48,
+      "latency_ms": 1318.712770997081,
+      "retrieved_chunk_ids": [
+        "a6347125b39b8b0d3deb37163f01d172d16f898b635bc85af37a7c800f00603f",
+        "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+        "b124d4b8fcbc0e70cf336dc73586f60a01abd8975e22d8e92862b115552c8414",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "1837cf80eafe533126c8d5b6b236a7ec5b54c7fb6033a2df034406c0ea8f828c"
+      ],
+      "expected_chunk_ids": [
+        "a6347125b39b8b0d3deb37163f01d172d16f898b635bc85af37a7c800f00603f"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "a6347125b39b8b0d3deb37163f01d172d16f898b635bc85af37a7c800f00603f",
+          "score": 2.9609522819519043
+        },
+        {
+          "chunk_id": "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+          "score": 2.0869007110595703
+        },
+        {
+          "chunk_id": "b124d4b8fcbc0e70cf336dc73586f60a01abd8975e22d8e92862b115552c8414",
+          "score": 1.3276512622833252
+        },
+        {
+          "chunk_id": "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+          "score": 0.8997799158096313
+        },
+        {
+          "chunk_id": "1837cf80eafe533126c8d5b6b236a7ec5b54c7fb6033a2df034406c0ea8f828c",
+          "score": 0.6355549097061157
+        }
+      ]
+    },
+    "Q003": {
+      "question": "What does T30 represent?",
+      "coverage_status": "supported",
+      "category": "sensor_definitions",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "candidate_recall": 1.0,
+      "candidate_count": 42,
+      "latency_ms": 1083.1705639720894,
+      "retrieved_chunk_ids": [
+        "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+        "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "24b4d0c161b7a86bfdb6362f72b8d8c4220eb55661d00d6de5aa7810afccbd7d"
+      ],
+      "expected_chunk_ids": [
+        "24b4d0c161b7a86bfdb6362f72b8d8c4220eb55661d00d6de5aa7810afccbd7d"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+          "score": 6.325630187988281
+        },
+        {
+          "chunk_id": "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+          "score": 5.311437606811523
+        },
+        {
+          "chunk_id": "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+          "score": 4.263806343078613
+        },
+        {
+          "chunk_id": "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+          "score": 3.8299567699432373
+        },
+        {
+          "chunk_id": "24b4d0c161b7a86bfdb6362f72b8d8c4220eb55661d00d6de5aa7810afccbd7d",
+          "score": 3.8076813220977783
+        }
+      ]
+    },
+    "Q004": {
+      "question": "Where is T50 measured relative to the turbines?",
+      "coverage_status": "supported",
+      "category": "sensor_definitions",
+      "difficulty": "simple",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 47,
+      "latency_ms": 1270.7807030528784,
+      "retrieved_chunk_ids": [
+        "1bc037985254e971c0174b381dcd7f13ca36461a57d05cc2c4a1fe7032bc60d6",
+        "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b"
+      ],
+      "expected_chunk_ids": [
+        "36f1a806cebef49ea2abfdbaf7d4578c72c6f2565a686e8f514e2c253ac5e89e"
+      ],
+      "missing_at_5": [
+        "36f1a806cebef49ea2abfdbaf7d4578c72c6f2565a686e8f514e2c253ac5e89e"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "1bc037985254e971c0174b381dcd7f13ca36461a57d05cc2c4a1fe7032bc60d6",
+          "score": 4.441587448120117
+        },
+        {
+          "chunk_id": "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+          "score": 3.1646008491516113
+        },
+        {
+          "chunk_id": "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+          "score": 2.6629974842071533
+        },
+        {
+          "chunk_id": "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+          "score": 2.4374704360961914
+        },
+        {
+          "chunk_id": "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+          "score": 2.1887285709381104
+        }
+      ]
+    },
+    "Q005": {
+      "question": "What is the difference between Nc and NRc?",
+      "coverage_status": "supported",
+      "category": "sensor_definitions",
+      "difficulty": "simple",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 47,
+      "latency_ms": 1186.3758139661513,
+      "retrieved_chunk_ids": [
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+        "ec48b00f7c14fc2eab42e33792349e92ae73d350ef8cea16c7a4e9ef14354540",
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+        "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10"
+      ],
+      "expected_chunk_ids": [
+        "ed04a8348c6e6473ef7e45b828c8315d18f2cb4537c3bd9bc34b12b13ba0212e",
+        "efa7812b4920688b706518a6f65d9e29394c4669bd8f3a6f885e4a817d7f1ce9"
+      ],
+      "missing_at_5": [
+        "ed04a8348c6e6473ef7e45b828c8315d18f2cb4537c3bd9bc34b12b13ba0212e",
+        "efa7812b4920688b706518a6f65d9e29394c4669bd8f3a6f885e4a817d7f1ce9"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+          "score": 5.13444709777832
+        },
+        {
+          "chunk_id": "ec48b00f7c14fc2eab42e33792349e92ae73d350ef8cea16c7a4e9ef14354540",
+          "score": 0.9081490635871887
+        },
+        {
+          "chunk_id": "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+          "score": 0.20932847261428833
+        },
+        {
+          "chunk_id": "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+          "score": -0.23473602533340454
+        },
+        {
+          "chunk_id": "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+          "score": -1.2768769264221191
+        }
+      ]
+    },
+    "Q006": {
+      "question": "What is the difference between Nf and NRf?",
+      "coverage_status": "supported",
+      "category": "sensor_definitions",
+      "difficulty": "simple",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.23719771276929622,
+      "candidate_recall": 1.0,
+      "candidate_count": 47,
+      "latency_ms": 1215.1699379901402,
+      "retrieved_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+        "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+        "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+        "c4a9b267aaa3f67eb46deb3210ff6259d5d633f6c5db14320bb7d39a351fe40c"
+      ],
+      "expected_chunk_ids": [
+        "89c89e01ed915c47737e83f70f839945dd7a41e5765902c58e384587d0276072",
+        "c4a9b267aaa3f67eb46deb3210ff6259d5d633f6c5db14320bb7d39a351fe40c"
+      ],
+      "missing_at_5": [
+        "89c89e01ed915c47737e83f70f839945dd7a41e5765902c58e384587d0276072"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+          "score": 4.878749847412109
+        },
+        {
+          "chunk_id": "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+          "score": 4.494383811950684
+        },
+        {
+          "chunk_id": "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+          "score": 4.229577541351318
+        },
+        {
+          "chunk_id": "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+          "score": 2.6465256214141846
+        },
+        {
+          "chunk_id": "c4a9b267aaa3f67eb46deb3210ff6259d5d633f6c5db14320bb7d39a351fe40c",
+          "score": 1.5289912223815918
+        }
+      ]
+    },
+    "Q010": {
+      "question": "What does epr represent?",
+      "coverage_status": "partial",
+      "category": "sensor_definitions",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 46,
+      "latency_ms": 1033.2767849904485,
+      "retrieved_chunk_ids": [
+        "570ae532388661018cd22212bb33ae0f37715a352bcb9928aeeb095afaeeb530",
+        "684a4ad1d9aff270dee7db991a037288a41b97062cd88470d5b174bffaa3d61b",
+        "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827",
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e"
+      ],
+      "expected_chunk_ids": [
+        "570ae532388661018cd22212bb33ae0f37715a352bcb9928aeeb095afaeeb530",
+        "684a4ad1d9aff270dee7db991a037288a41b97062cd88470d5b174bffaa3d61b"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "570ae532388661018cd22212bb33ae0f37715a352bcb9928aeeb095afaeeb530",
+          "score": 3.552302360534668
+        },
+        {
+          "chunk_id": "684a4ad1d9aff270dee7db991a037288a41b97062cd88470d5b174bffaa3d61b",
+          "score": 3.304901361465454
+        },
+        {
+          "chunk_id": "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827",
+          "score": -5.761609077453613
+        },
+        {
+          "chunk_id": "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+          "score": -8.227532386779785
+        },
+        {
+          "chunk_id": "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+          "score": -8.397378921508789
+        }
+      ]
+    },
+    "Q011": {
+      "question": "What physical quantity does htBleed represent?",
+      "coverage_status": "supported",
+      "category": "sensor_definitions",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5706417189553201,
+      "candidate_recall": 1.0,
+      "candidate_count": 47,
+      "latency_ms": 1163.7059620115906,
+      "retrieved_chunk_ids": [
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+        "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+        "ae7101b3943c77b47cd203ceddc6c377661b0b354668d9c49488ac54376e7484",
+        "10620d6cfc1ec9435bb653dc34527d5d4e0d961fe18cfc6b039394e2b72c3960",
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e"
+      ],
+      "expected_chunk_ids": [
+        "10620d6cfc1ec9435bb653dc34527d5d4e0d961fe18cfc6b039394e2b72c3960",
+        "ae7101b3943c77b47cd203ceddc6c377661b0b354668d9c49488ac54376e7484"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+          "score": 4.79414176940918
+        },
+        {
+          "chunk_id": "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+          "score": 2.3689708709716797
+        },
+        {
+          "chunk_id": "ae7101b3943c77b47cd203ceddc6c377661b0b354668d9c49488ac54376e7484",
+          "score": 2.2154335975646973
+        },
+        {
+          "chunk_id": "10620d6cfc1ec9435bb653dc34527d5d4e0d961fe18cfc6b039394e2b72c3960",
+          "score": 1.759983777999878
+        },
+        {
+          "chunk_id": "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+          "score": -6.478053092956543
+        }
+      ]
+    },
+    "Q012": {
+      "question": "How does phi differ from farB?",
+      "coverage_status": "supported",
+      "category": "sensor_definitions",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.5012658353418871,
+      "candidate_recall": 1.0,
+      "candidate_count": 49,
+      "latency_ms": 1192.2804639907554,
+      "retrieved_chunk_ids": [
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+        "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75",
+        "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+        "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2",
+        "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44"
+      ],
+      "expected_chunk_ids": [
+        "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2",
+        "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+          "score": 5.480134963989258
+        },
+        {
+          "chunk_id": "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75",
+          "score": 4.709253787994385
+        },
+        {
+          "chunk_id": "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+          "score": 3.7793149948120117
+        },
+        {
+          "chunk_id": "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2",
+          "score": 1.4543412923812866
+        },
+        {
+          "chunk_id": "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44",
+          "score": 0.6251494884490967
+        }
+      ]
+    },
+    "Q013": {
+      "question": "What does BPR quantify?",
+      "coverage_status": "supported",
+      "category": "sensor_definitions",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "candidate_recall": 1.0,
+      "candidate_count": 46,
+      "latency_ms": 913.5606150375679,
+      "retrieved_chunk_ids": [
+        "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "9dce54917f7ec38e4f537240fc08dd608460f33c5fd8877f85c795ca575701d4",
+        "99b1ad3493211c70ec4ec6c6675bdcd7aae6f23fb2bb2277d079bf134f58e6fb",
+        "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334"
+      ],
+      "expected_chunk_ids": [
+        "9dce54917f7ec38e4f537240fc08dd608460f33c5fd8877f85c795ca575701d4"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827",
+          "score": 1.3311156034469604
+        },
+        {
+          "chunk_id": "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+          "score": 1.0254958868026733
+        },
+        {
+          "chunk_id": "9dce54917f7ec38e4f537240fc08dd608460f33c5fd8877f85c795ca575701d4",
+          "score": 0.36443305015563965
+        },
+        {
+          "chunk_id": "99b1ad3493211c70ec4ec6c6675bdcd7aae6f23fb2bb2277d079bf134f58e6fb",
+          "score": -0.9734667539596558
+        },
+        {
+          "chunk_id": "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334",
+          "score": -2.1810379028320312
+        }
+      ]
+    },
+    "Q016": {
+      "question": "Why does a turbofan divide incoming air into two streams?",
+      "coverage_status": "supported",
+      "category": "component_operation",
+      "difficulty": "simple",
+      "recall@5": 0.6666666666666666,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.5307212739772434,
+      "candidate_recall": 1.0,
+      "candidate_count": 39,
+      "latency_ms": 1086.415523022879,
+      "retrieved_chunk_ids": [
+        "99b1ad3493211c70ec4ec6c6675bdcd7aae6f23fb2bb2277d079bf134f58e6fb",
+        "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334",
+        "07299d80aacbafb4268e418f7e30b661136d299d826be935add06f9e5eec7ba2",
+        "ba8c857696ea3c247e0733ef3287d378f2c8117b0e66cde2127f33a7d14fb2bf",
+        "44d414459f187f057d3f5e3f65510b2e1039912c527c0e25b856b40c036a50a7"
+      ],
+      "expected_chunk_ids": [
+        "07299d80aacbafb4268e418f7e30b661136d299d826be935add06f9e5eec7ba2",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334"
+      ],
+      "missing_at_5": [
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "99b1ad3493211c70ec4ec6c6675bdcd7aae6f23fb2bb2277d079bf134f58e6fb",
+          "score": 2.499185085296631
+        },
+        {
+          "chunk_id": "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334",
+          "score": 1.1929619312286377
+        },
+        {
+          "chunk_id": "07299d80aacbafb4268e418f7e30b661136d299d826be935add06f9e5eec7ba2",
+          "score": -0.041727352887392044
+        },
+        {
+          "chunk_id": "ba8c857696ea3c247e0733ef3287d378f2c8117b0e66cde2127f33a7d14fb2bf",
+          "score": -0.9802790880203247
+        },
+        {
+          "chunk_id": "44d414459f187f057d3f5e3f65510b2e1039912c527c0e25b856b40c036a50a7",
+          "score": -1.1217501163482666
+        }
+      ]
+    },
+    "Q017": {
+      "question": "What is the role of the LPC?",
+      "coverage_status": "supported",
+      "category": "component_operation",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 46,
+      "latency_ms": 1192.6011409959756,
+      "retrieved_chunk_ids": [
+        "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "593d711dabdd5ed8b6abed35e23721e54daec1c7185855cb559f582085d961fa",
+        "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb"
+      ],
+      "expected_chunk_ids": [
+        "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+          "score": 1.691218376159668
+        },
+        {
+          "chunk_id": "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+          "score": -0.7628916501998901
+        },
+        {
+          "chunk_id": "593d711dabdd5ed8b6abed35e23721e54daec1c7185855cb559f582085d961fa",
+          "score": -1.842625617980957
+        },
+        {
+          "chunk_id": "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+          "score": -2.294278621673584
+        },
+        {
+          "chunk_id": "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+          "score": -3.0947141647338867
+        }
+      ]
+    },
+    "Q018": {
+      "question": "What is the purpose of the HPC?",
+      "coverage_status": "supported",
+      "category": "component_operation",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "candidate_recall": 1.0,
+      "candidate_count": 45,
+      "latency_ms": 1212.338996003382,
+      "retrieved_chunk_ids": [
+        "8f0f8dd3c0418df808216472464440f52e916e424a56b21700c826849cfa5e16",
+        "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+        "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+        "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+        "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84"
+      ],
+      "expected_chunk_ids": [
+        "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "8f0f8dd3c0418df808216472464440f52e916e424a56b21700c826849cfa5e16",
+          "score": 2.122183084487915
+        },
+        {
+          "chunk_id": "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+          "score": 1.5970828533172607
+        },
+        {
+          "chunk_id": "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+          "score": -0.04806724190711975
+        },
+        {
+          "chunk_id": "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+          "score": -0.23029270768165588
+        },
+        {
+          "chunk_id": "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+          "score": -1.5896070003509521
+        }
+      ]
+    },
+    "Q019": {
+      "question": "How does the combustor add energy to the gas?",
+      "coverage_status": "supported",
+      "category": "component_operation",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 44,
+      "latency_ms": 1205.2261289791204,
+      "retrieved_chunk_ids": [
+        "1f97861a2bc3911627ee2da2f2d29d2338207b4be8f1a01ebae7cd223c758643",
+        "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+        "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+        "1bc037985254e971c0174b381dcd7f13ca36461a57d05cc2c4a1fe7032bc60d6",
+        "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44"
+      ],
+      "expected_chunk_ids": [
+        "1f97861a2bc3911627ee2da2f2d29d2338207b4be8f1a01ebae7cd223c758643"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "1f97861a2bc3911627ee2da2f2d29d2338207b4be8f1a01ebae7cd223c758643",
+          "score": -0.0721060037612915
+        },
+        {
+          "chunk_id": "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+          "score": -1.5209455490112305
+        },
+        {
+          "chunk_id": "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+          "score": -3.357516288757324
+        },
+        {
+          "chunk_id": "1bc037985254e971c0174b381dcd7f13ca36461a57d05cc2c4a1fe7032bc60d6",
+          "score": -4.44966459274292
+        },
+        {
+          "chunk_id": "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44",
+          "score": -4.824784278869629
+        }
+      ]
+    },
+    "Q020": {
+      "question": "What is the role of the HPT?",
+      "coverage_status": "supported",
+      "category": "component_operation",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 46,
+      "latency_ms": 1159.1319449944422,
+      "retrieved_chunk_ids": [
+        "4536bfd4829c08a787bb7670cb6e7fabc5ebfcca615f23b1ad2568d4346dbaff",
+        "8f0f8dd3c0418df808216472464440f52e916e424a56b21700c826849cfa5e16",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+        "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0"
+      ],
+      "expected_chunk_ids": [
+        "4536bfd4829c08a787bb7670cb6e7fabc5ebfcca615f23b1ad2568d4346dbaff"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "4536bfd4829c08a787bb7670cb6e7fabc5ebfcca615f23b1ad2568d4346dbaff",
+          "score": 2.505638837814331
+        },
+        {
+          "chunk_id": "8f0f8dd3c0418df808216472464440f52e916e424a56b21700c826849cfa5e16",
+          "score": 0.5531472563743591
+        },
+        {
+          "chunk_id": "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+          "score": -0.09870664775371552
+        },
+        {
+          "chunk_id": "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+          "score": -0.47832876443862915
+        },
+        {
+          "chunk_id": "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+          "score": -0.9204777479171753
+        }
+      ]
+    },
+    "Q021": {
+      "question": "What is the role of the LPT?",
+      "coverage_status": "supported",
+      "category": "component_operation",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 47,
+      "latency_ms": 1185.49304100452,
+      "retrieved_chunk_ids": [
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+        "593d711dabdd5ed8b6abed35e23721e54daec1c7185855cb559f582085d961fa",
+        "767169840d93751f7200b6a627f9d3d651f5a7756f13392ea86aa8e91510a34a"
+      ],
+      "expected_chunk_ids": [
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+          "score": 2.4732775688171387
+        },
+        {
+          "chunk_id": "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+          "score": -0.1582859754562378
+        },
+        {
+          "chunk_id": "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+          "score": -0.8653923869132996
+        },
+        {
+          "chunk_id": "593d711dabdd5ed8b6abed35e23721e54daec1c7185855cb559f582085d961fa",
+          "score": -2.0823912620544434
+        },
+        {
+          "chunk_id": "767169840d93751f7200b6a627f9d3d651f5a7756f13392ea86aa8e91510a34a",
+          "score": -2.5916504859924316
+        }
+      ]
+    },
+    "Q025": {
+      "question": "Why does a compressor require shaft power?",
+      "coverage_status": "supported",
+      "category": "component_operation",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "candidate_recall": 1.0,
+      "candidate_count": 39,
+      "latency_ms": 990.8981430344284,
+      "retrieved_chunk_ids": [
+        "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+        "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496"
+      ],
+      "expected_chunk_ids": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+          "score": 1.942681074142456
+        },
+        {
+          "chunk_id": "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+          "score": 1.7178606986999512
+        },
+        {
+          "chunk_id": "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+          "score": 0.9763955473899841
+        },
+        {
+          "chunk_id": "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+          "score": 0.7563909888267517
+        },
+        {
+          "chunk_id": "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496",
+          "score": 0.11175987124443054
+        }
+      ]
+    },
+    "Q026": {
+      "question": "Why is T30 generally higher than T24 during compression?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "simple",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "candidate_recall": 1.0,
+      "candidate_count": 43,
+      "latency_ms": 1169.990595022682,
+      "retrieved_chunk_ids": [
+        "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794",
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+        "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+        "08f1d341eb55432e0b1f4d9c3e63471cfe7bc437e9a9df9069d033ea844fd608"
+      ],
+      "expected_chunk_ids": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+        "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74"
+      ],
+      "missing_at_5": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+          "score": 6.056512832641602
+        },
+        {
+          "chunk_id": "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794",
+          "score": 4.586254119873047
+        },
+        {
+          "chunk_id": "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+          "score": 2.6428327560424805
+        },
+        {
+          "chunk_id": "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+          "score": 2.6007182598114014
+        },
+        {
+          "chunk_id": "08f1d341eb55432e0b1f4d9c3e63471cfe7bc437e9a9df9069d033ea844fd608",
+          "score": 2.508880376815796
+        }
+      ]
+    },
+    "Q027": {
+      "question": "Why is T50 generally lower than turbine inlet temperature?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "simple",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "candidate_recall": 0.0,
+      "candidate_count": 42,
+      "latency_ms": 934.0618890128098,
+      "retrieved_chunk_ids": [
+        "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93"
+      ],
+      "expected_chunk_ids": [
+        "e2d15c15c4b20e9d5b172ac2e18b081a22b2f4c0882baade15a64fc0382a67f3"
+      ],
+      "missing_at_5": [
+        "e2d15c15c4b20e9d5b172ac2e18b081a22b2f4c0882baade15a64fc0382a67f3"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+          "score": 4.517796039581299
+        },
+        {
+          "chunk_id": "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+          "score": 4.346188545227051
+        },
+        {
+          "chunk_id": "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+          "score": 3.364767074584961
+        },
+        {
+          "chunk_id": "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+          "score": 2.885362148284912
+        },
+        {
+          "chunk_id": "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+          "score": 2.669630527496338
+        }
+      ]
+    },
+    "Q028": {
+      "question": "How does fan tip velocity change with Nf at fixed geometry?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 44,
+      "latency_ms": 1022.2590590128675,
+      "retrieved_chunk_ids": [
+        "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859"
+      ],
+      "expected_chunk_ids": [
+        "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987",
+          "score": 6.880779266357422
+        },
+        {
+          "chunk_id": "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+          "score": 3.3096137046813965
+        },
+        {
+          "chunk_id": "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+          "score": 0.48298558592796326
+        },
+        {
+          "chunk_id": "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+          "score": 0.46378377079963684
+        },
+        {
+          "chunk_id": "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+          "score": 0.22774678468704224
+        }
+      ]
+    },
+    "Q029": {
+      "question": "How does compressor outlet temperature depend on pressure ratio at fixed inlet state and efficiency?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "candidate_recall": 1.0,
+      "candidate_count": 41,
+      "latency_ms": 1019.2216899595223,
+      "retrieved_chunk_ids": [
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93"
+      ],
+      "expected_chunk_ids": [
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 7.461145401000977
+        },
+        {
+          "chunk_id": "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+          "score": 5.252573490142822
+        },
+        {
+          "chunk_id": "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+          "score": 5.207046985626221
+        },
+        {
+          "chunk_id": "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+          "score": 4.312131881713867
+        },
+        {
+          "chunk_id": "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+          "score": 3.8366122245788574
+        }
+      ]
+    },
+    "Q030": {
+      "question": "How does lower compressor efficiency affect outlet temperature at fixed pressure ratio?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "candidate_recall": 1.0,
+      "candidate_count": 40,
+      "latency_ms": 1083.649748004973,
+      "retrieved_chunk_ids": [
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+        "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93"
+      ],
+      "expected_chunk_ids": [
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 6.521394729614258
+        },
+        {
+          "chunk_id": "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+          "score": 4.699306488037109
+        },
+        {
+          "chunk_id": "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+          "score": 4.504603862762451
+        },
+        {
+          "chunk_id": "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+          "score": 3.0823440551757812
+        },
+        {
+          "chunk_id": "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+          "score": 2.9226367473602295
+        }
+      ]
+    },
+    "Q031": {
+      "question": "How does turbine expansion ratio affect specific work at fixed inlet temperature and efficiency?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 39,
+      "latency_ms": 879.2020059772767,
+      "retrieved_chunk_ids": [
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "767169840d93751f7200b6a627f9d3d651f5a7756f13392ea86aa8e91510a34a",
+        "e2d15c15c4b20e9d5b172ac2e18b081a22b2f4c0882baade15a64fc0382a67f3",
+        "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e"
+      ],
+      "expected_chunk_ids": [
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+          "score": 8.37167739868164
+        },
+        {
+          "chunk_id": "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+          "score": 7.334471702575684
+        },
+        {
+          "chunk_id": "767169840d93751f7200b6a627f9d3d651f5a7756f13392ea86aa8e91510a34a",
+          "score": 6.8835906982421875
+        },
+        {
+          "chunk_id": "e2d15c15c4b20e9d5b172ac2e18b081a22b2f4c0882baade15a64fc0382a67f3",
+          "score": 3.0819568634033203
+        },
+        {
+          "chunk_id": "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+          "score": 2.5635526180267334
+        }
+      ]
+    },
+    "Q032": {
+      "question": "How does increasing T24 affect T30 if HPC pressure ratio and efficiency stay fixed?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "intermediate",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "candidate_recall": 1.0,
+      "candidate_count": 41,
+      "latency_ms": 750.4613189958036,
+      "retrieved_chunk_ids": [
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974"
+      ],
+      "expected_chunk_ids": [
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb"
+      ],
+      "missing_at_5": [
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 6.691226005554199
+        },
+        {
+          "chunk_id": "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+          "score": 6.013660907745361
+        },
+        {
+          "chunk_id": "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+          "score": 5.091794967651367
+        },
+        {
+          "chunk_id": "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+          "score": 4.525847434997559
+        },
+        {
+          "chunk_id": "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+          "score": 4.015172958374023
+        }
+      ]
+    },
+    "Q033": {
+      "question": "Why can P30 change even when P2 is constant?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "intermediate",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "candidate_recall": 0.5,
+      "candidate_count": 45,
+      "latency_ms": 845.8729909616522,
+      "retrieved_chunk_ids": [
+        "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673"
+      ],
+      "expected_chunk_ids": [
+        "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ],
+      "missing_at_5": [
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+          "score": 3.5376882553100586
+        },
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 3.2295610904693604
+        },
+        {
+          "chunk_id": "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+          "score": 2.328218936920166
+        },
+        {
+          "chunk_id": "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+          "score": 2.1745734214782715
+        },
+        {
+          "chunk_id": "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+          "score": 1.3446322679519653
+        }
+      ]
+    },
+    "Q034": {
+      "question": "How does inlet temperature affect corrected speed at fixed actual speed?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "candidate_recall": 1.0,
+      "candidate_count": 39,
+      "latency_ms": 751.9675730145536,
+      "retrieved_chunk_ids": [
+        "ec48b00f7c14fc2eab42e33792349e92ae73d350ef8cea16c7a4e9ef14354540",
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+        "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673"
+      ],
+      "expected_chunk_ids": [
+        "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "ec48b00f7c14fc2eab42e33792349e92ae73d350ef8cea16c7a4e9ef14354540",
+          "score": 6.062771797180176
+        },
+        {
+          "chunk_id": "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+          "score": 5.889499664306641
+        },
+        {
+          "chunk_id": "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67",
+          "score": 4.522363662719727
+        },
+        {
+          "chunk_id": "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+          "score": 2.9857096672058105
+        },
+        {
+          "chunk_id": "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+          "score": 2.5906848907470703
+        }
+      ]
+    },
+    "Q037": {
+      "question": "How does gas velocity affect the difference between total and static temperature?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "candidate_recall": 1.0,
+      "candidate_count": 42,
+      "latency_ms": 1038.7871260172687,
+      "retrieved_chunk_ids": [
+        "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+        "87c04724ee83033100c159febbb8e1e1d2df64dab7d8c01f327159101a54f3dc",
+        "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+        "a29b0639b76598baba64def4b659396e09238455269e985ed33b26a0c0ac3257",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b"
+      ],
+      "expected_chunk_ids": [
+        "a29b0639b76598baba64def4b659396e09238455269e985ed33b26a0c0ac3257"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+          "score": 4.410877227783203
+        },
+        {
+          "chunk_id": "87c04724ee83033100c159febbb8e1e1d2df64dab7d8c01f327159101a54f3dc",
+          "score": 4.028573989868164
+        },
+        {
+          "chunk_id": "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+          "score": 2.0914344787597656
+        },
+        {
+          "chunk_id": "a29b0639b76598baba64def4b659396e09238455269e985ed33b26a0c0ac3257",
+          "score": 1.182334303855896
+        },
+        {
+          "chunk_id": "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+          "score": 0.9866005182266235
+        }
+      ]
+    },
+    "Q039": {
+      "question": "How does mass flow affect shaft power at fixed specific work?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.2,
+      "ndcg@5": 0.38685280723454163,
+      "candidate_recall": 1.0,
+      "candidate_count": 41,
+      "latency_ms": 946.9123859889805,
+      "retrieved_chunk_ids": [
+        "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+        "593d711dabdd5ed8b6abed35e23721e54daec1c7185855cb559f582085d961fa",
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e"
+      ],
+      "expected_chunk_ids": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496",
+          "score": 4.179529666900635
+        },
+        {
+          "chunk_id": "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+          "score": 3.9394211769104004
+        },
+        {
+          "chunk_id": "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+          "score": 3.8222427368164062
+        },
+        {
+          "chunk_id": "593d711dabdd5ed8b6abed35e23721e54daec1c7185855cb559f582085d961fa",
+          "score": 2.7500481605529785
+        },
+        {
+          "chunk_id": "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+          "score": 2.6315319538116455
+        }
+      ]
+    },
+    "Q040": {
+      "question": "How does torque affect shaft acceleration?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "candidate_recall": 1.0,
+      "candidate_count": 38,
+      "latency_ms": 726.6154329990968,
+      "retrieved_chunk_ids": [
+        "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+        "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3",
+        "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6"
+      ],
+      "expected_chunk_ids": [
+        "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+          "score": 1.8680623769760132
+        },
+        {
+          "chunk_id": "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+          "score": 1.595852017402649
+        },
+        {
+          "chunk_id": "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+          "score": 1.594667911529541
+        },
+        {
+          "chunk_id": "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3",
+          "score": -0.2419591248035431
+        },
+        {
+          "chunk_id": "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+          "score": -0.7079947590827942
+        }
+      ]
+    },
+    "Q041": {
+      "question": "How can changes in Nc influence T30 and P30?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "complex",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "candidate_recall": 0.6666666666666666,
+      "candidate_count": 42,
+      "latency_ms": 768.622413976118,
+      "retrieved_chunk_ids": [
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+        "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a"
+      ],
+      "expected_chunk_ids": [
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ],
+      "missing_at_5": [
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+          "score": 4.373000144958496
+        },
+        {
+          "chunk_id": "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+          "score": 3.6643073558807373
+        },
+        {
+          "chunk_id": "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+          "score": 3.576539993286133
+        },
+        {
+          "chunk_id": "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+          "score": 3.5737624168395996
+        },
+        {
+          "chunk_id": "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+          "score": 3.2753326892852783
+        }
+      ]
+    },
+    "Q042": {
+      "question": "How can changes in Nf influence T24?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "complex",
+      "recall@5": 0.6666666666666666,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.7039180890341347,
+      "candidate_recall": 0.6666666666666666,
+      "candidate_count": 46,
+      "latency_ms": 916.9935209793039,
+      "retrieved_chunk_ids": [
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+        "593d711dabdd5ed8b6abed35e23721e54daec1c7185855cb559f582085d961fa"
+      ],
+      "expected_chunk_ids": [
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ],
+      "missing_at_5": [
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+          "score": 6.6885986328125
+        },
+        {
+          "chunk_id": "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+          "score": 2.0013673305511475
+        },
+        {
+          "chunk_id": "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+          "score": 1.813341498374939
+        },
+        {
+          "chunk_id": "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+          "score": -0.18687419593334198
+        },
+        {
+          "chunk_id": "593d711dabdd5ed8b6abed35e23721e54daec1c7185855cb559f582085d961fa",
+          "score": -0.6139885783195496
+        }
+      ]
+    },
+    "Q043": {
+      "question": "How can W31 and W32 influence T50?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "complex",
+      "recall@5": 0.6666666666666666,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.7653606369886217,
+      "candidate_recall": 1.0,
+      "candidate_count": 41,
+      "latency_ms": 831.3166300067678,
+      "retrieved_chunk_ids": [
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a"
+      ],
+      "expected_chunk_ids": [
+        "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b"
+      ],
+      "missing_at_5": [
+        "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+          "score": 5.561288356781006
+        },
+        {
+          "chunk_id": "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+          "score": 5.5220417976379395
+        },
+        {
+          "chunk_id": "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+          "score": 3.5382611751556396
+        },
+        {
+          "chunk_id": "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+          "score": 3.5088748931884766
+        },
+        {
+          "chunk_id": "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+          "score": 2.787046194076538
+        }
+      ]
+    },
+    "Q046": {
+      "question": "Why can P30 and Ps30 change by different proportions?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "complex",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.6,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9060254355346823,
+      "candidate_recall": 1.0,
+      "candidate_count": 44,
+      "latency_ms": 905.0920120207593,
+      "retrieved_chunk_ids": [
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097",
+        "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d"
+      ],
+      "expected_chunk_ids": [
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097",
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+          "score": 5.392406463623047
+        },
+        {
+          "chunk_id": "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+          "score": 4.972426891326904
+        },
+        {
+          "chunk_id": "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+          "score": 4.961353302001953
+        },
+        {
+          "chunk_id": "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097",
+          "score": 3.518559455871582
+        },
+        {
+          "chunk_id": "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+          "score": 2.355419158935547
+        }
+      ]
+    },
+    "Q048": {
+      "question": "Why can turbine corrected flow become insensitive to expansion ratio?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "complex",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "candidate_recall": 1.0,
+      "candidate_count": 43,
+      "latency_ms": 966.820616973564,
+      "retrieved_chunk_ids": [
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "767169840d93751f7200b6a627f9d3d651f5a7756f13392ea86aa8e91510a34a",
+        "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75"
+      ],
+      "expected_chunk_ids": [
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+          "score": 6.900320053100586
+        },
+        {
+          "chunk_id": "767169840d93751f7200b6a627f9d3d651f5a7756f13392ea86aa8e91510a34a",
+          "score": 2.605945110321045
+        },
+        {
+          "chunk_id": "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+          "score": 0.39320629835128784
+        },
+        {
+          "chunk_id": "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+          "score": -0.6709271669387817
+        },
+        {
+          "chunk_id": "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75",
+          "score": -2.2762417793273926
+        }
+      ]
+    },
+    "Q050": {
+      "question": "How can a change in HPC work demand affect LPT inlet conditions?",
+      "coverage_status": "supported",
+      "category": "physical_relationships",
+      "difficulty": "complex",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "candidate_recall": 1.0,
+      "candidate_count": 42,
+      "latency_ms": 878.6584060289897,
+      "retrieved_chunk_ids": [
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb"
+      ],
+      "expected_chunk_ids": [
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0"
+      ],
+      "missing_at_5": [
+        "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+          "score": 2.865593910217285
+        },
+        {
+          "chunk_id": "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+          "score": 2.608323812484741
+        },
+        {
+          "chunk_id": "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+          "score": 1.665313482284546
+        },
+        {
+          "chunk_id": "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+          "score": 1.5422253608703613
+        },
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 0.038446247577667236
+        }
+      ]
+    },
+    "Q051": {
+      "question": "How do I convert a shaft speed in rpm to angular velocity?",
+      "coverage_status": "supported",
+      "category": "calculations",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5,
+      "candidate_recall": 1.0,
+      "candidate_count": 41,
+      "latency_ms": 874.5243780431338,
+      "retrieved_chunk_ids": [
+        "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+        "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496",
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+        "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+        "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987"
+      ],
+      "expected_chunk_ids": [
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+          "score": 5.114507675170898
+        },
+        {
+          "chunk_id": "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496",
+          "score": 3.722423791885376
+        },
+        {
+          "chunk_id": "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+          "score": 1.445526361465454
+        },
+        {
+          "chunk_id": "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+          "score": -2.3300249576568604
+        },
+        {
+          "chunk_id": "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987",
+          "score": -2.8873672485351562
+        }
+      ]
+    },
+    "Q052": {
+      "question": "How can I calculate fan speed tracking error from Nf and Nf_dmd?",
+      "coverage_status": "supported",
+      "category": "calculations",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 45,
+      "latency_ms": 928.5659010056406,
+      "retrieved_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+        "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987"
+      ],
+      "expected_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+          "score": 8.477524757385254
+        },
+        {
+          "chunk_id": "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+          "score": 5.630982398986816
+        },
+        {
+          "chunk_id": "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+          "score": 2.8850393295288086
+        },
+        {
+          "chunk_id": "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+          "score": 1.8024036884307861
+        },
+        {
+          "chunk_id": "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987",
+          "score": 1.5740715265274048
+        }
+      ]
+    },
+    "Q053": {
+      "question": "Can I estimate HPC specific work using T24 and T30?",
+      "coverage_status": "supported",
+      "category": "calculations",
+      "difficulty": "intermediate",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 46,
+      "latency_ms": 1008.1621769932099,
+      "retrieved_chunk_ids": [
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+        "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3"
+      ],
+      "expected_chunk_ids": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0"
+      ],
+      "missing_at_5": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+          "score": 6.238704204559326
+        },
+        {
+          "chunk_id": "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+          "score": 5.902789115905762
+        },
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 4.2421698570251465
+        },
+        {
+          "chunk_id": "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+          "score": 3.6090545654296875
+        },
+        {
+          "chunk_id": "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+          "score": 3.536541223526001
+        }
+      ]
+    },
+    "Q055": {
+      "question": "How can I calculate corrected speed from actual speed and inlet temperature?",
+      "coverage_status": "supported",
+      "category": "calculations",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "candidate_recall": 1.0,
+      "candidate_count": 45,
+      "latency_ms": 1084.6794379758649,
+      "retrieved_chunk_ids": [
+        "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+        "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67",
+        "ec48b00f7c14fc2eab42e33792349e92ae73d350ef8cea16c7a4e9ef14354540",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673"
+      ],
+      "expected_chunk_ids": [
+        "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+          "score": 5.282674789428711
+        },
+        {
+          "chunk_id": "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67",
+          "score": 4.631380081176758
+        },
+        {
+          "chunk_id": "ec48b00f7c14fc2eab42e33792349e92ae73d350ef8cea16c7a4e9ef14354540",
+          "score": 3.97758412361145
+        },
+        {
+          "chunk_id": "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+          "score": 1.4401805400848389
+        },
+        {
+          "chunk_id": "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+          "score": 1.2898292541503906
+        }
+      ]
+    },
+    "Q057": {
+      "question": "Can I estimate fuel flow using phi and Ps30?",
+      "coverage_status": "supported",
+      "category": "calculations",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 45,
+      "latency_ms": 964.6999390097335,
+      "retrieved_chunk_ids": [
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+        "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2",
+        "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+        "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96",
+        "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44"
+      ],
+      "expected_chunk_ids": [
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+          "score": 7.935605525970459
+        },
+        {
+          "chunk_id": "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2",
+          "score": 5.3894805908203125
+        },
+        {
+          "chunk_id": "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+          "score": 5.26011848449707
+        },
+        {
+          "chunk_id": "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96",
+          "score": 2.9258079528808594
+        },
+        {
+          "chunk_id": "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44",
+          "score": 1.3093419075012207
+        }
+      ]
+    },
+    "Q058": {
+      "question": "Can I calculate total turbine cooling flow from W31 and W32?",
+      "coverage_status": "partial",
+      "category": "calculations",
+      "difficulty": "intermediate",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "candidate_recall": 0.3333333333333333,
+      "candidate_count": 44,
+      "latency_ms": 980.6791740120389,
+      "retrieved_chunk_ids": [
+        "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+        "4d612d477e21b58dcb44f7f61ecb809272f645bb820ecb71241d4eb964c82d38",
+        "4536bfd4829c08a787bb7670cb6e7fabc5ebfcca615f23b1ad2568d4346dbaff"
+      ],
+      "expected_chunk_ids": [
+        "7014a637786641becc50cd4e5c0fe7b35d82ade8af957cd37c42ae1c2546dede",
+        "ba8c857696ea3c247e0733ef3287d378f2c8117b0e66cde2127f33a7d14fb2bf",
+        "d4c1ec7e55bec6000a62668ffbb92b3c117dfb1e02c5e63e60a04bd1cdbd15a5"
+      ],
+      "missing_at_5": [
+        "7014a637786641becc50cd4e5c0fe7b35d82ade8af957cd37c42ae1c2546dede",
+        "ba8c857696ea3c247e0733ef3287d378f2c8117b0e66cde2127f33a7d14fb2bf",
+        "d4c1ec7e55bec6000a62668ffbb92b3c117dfb1e02c5e63e60a04bd1cdbd15a5"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+          "score": 5.848419189453125
+        },
+        {
+          "chunk_id": "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+          "score": 5.065608501434326
+        },
+        {
+          "chunk_id": "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+          "score": 4.629611968994141
+        },
+        {
+          "chunk_id": "4d612d477e21b58dcb44f7f61ecb809272f645bb820ecb71241d4eb964c82d38",
+          "score": 2.521294116973877
+        },
+        {
+          "chunk_id": "4536bfd4829c08a787bb7670cb6e7fabc5ebfcca615f23b1ad2568d4346dbaff",
+          "score": 2.252288818359375
+        }
+      ]
+    },
+    "Q059": {
+      "question": "How can I estimate shaft torque if power and rotational speed are known?",
+      "coverage_status": "supported",
+      "category": "calculations",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "candidate_recall": 1.0,
+      "candidate_count": 38,
+      "latency_ms": 750.0474610133097,
+      "retrieved_chunk_ids": [
+        "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+        "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+        "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496",
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10"
+      ],
+      "expected_chunk_ids": [
+        "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+          "score": 5.057949066162109
+        },
+        {
+          "chunk_id": "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+          "score": 3.6834442615509033
+        },
+        {
+          "chunk_id": "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496",
+          "score": 3.4538166522979736
+        },
+        {
+          "chunk_id": "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+          "score": 3.2856545448303223
+        },
+        {
+          "chunk_id": "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+          "score": 3.068354845046997
+        }
+      ]
+    },
+    "Q060": {
+      "question": "How can I calculate density from static pressure and temperature?",
+      "coverage_status": "supported",
+      "category": "calculations",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "candidate_recall": 1.0,
+      "candidate_count": 45,
+      "latency_ms": 1028.5692470497452,
+      "retrieved_chunk_ids": [
+        "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96",
+        "30df5a8b58622528974abe71530a0401efa99ff53c1a30275b53c8cefe38a86b",
+        "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+        "a29b0639b76598baba64def4b659396e09238455269e985ed33b26a0c0ac3257",
+        "83adefc60f92a63ad8bd930ce7df04a7fdc8681774516be3728bcf112edb42b6"
+      ],
+      "expected_chunk_ids": [
+        "30df5a8b58622528974abe71530a0401efa99ff53c1a30275b53c8cefe38a86b"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96",
+          "score": 4.75726318359375
+        },
+        {
+          "chunk_id": "30df5a8b58622528974abe71530a0401efa99ff53c1a30275b53c8cefe38a86b",
+          "score": 3.588376760482788
+        },
+        {
+          "chunk_id": "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+          "score": 2.9775733947753906
+        },
+        {
+          "chunk_id": "a29b0639b76598baba64def4b659396e09238455269e985ed33b26a0c0ac3257",
+          "score": 2.257948398590088
+        },
+        {
+          "chunk_id": "83adefc60f92a63ad8bd930ce7df04a7fdc8681774516be3728bcf112edb42b6",
+          "score": 1.6006178855895996
+        }
+      ]
+    },
+    "Q061": {
+      "question": "Can I calculate HPC isentropic efficiency using the available sensors?",
+      "coverage_status": "supported",
+      "category": "calculations",
+      "difficulty": "complex",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "candidate_recall": 1.0,
+      "candidate_count": 41,
+      "latency_ms": 1081.2997469911352,
+      "retrieved_chunk_ids": [
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+        "638a36f824921d76d461d2fecf8cb88f1d4a84975591957fc605ee47b957dd9c",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74"
+      ],
+      "expected_chunk_ids": [
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb"
+      ],
+      "missing_at_5": [
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 3.5913541316986084
+        },
+        {
+          "chunk_id": "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+          "score": -0.923643171787262
+        },
+        {
+          "chunk_id": "638a36f824921d76d461d2fecf8cb88f1d4a84975591957fc605ee47b957dd9c",
+          "score": -1.1399894952774048
+        },
+        {
+          "chunk_id": "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+          "score": -1.1808929443359375
+        },
+        {
+          "chunk_id": "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+          "score": -3.1709721088409424
+        }
+      ]
+    },
+    "Q062": {
+      "question": "Can I estimate Mach number from P30 and Ps30?",
+      "coverage_status": "supported",
+      "category": "calculations",
+      "difficulty": "complex",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 41,
+      "latency_ms": 922.0440799836069,
+      "retrieved_chunk_ids": [
+        "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+        "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097"
+      ],
+      "expected_chunk_ids": [
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96",
+          "score": 6.695656776428223
+        },
+        {
+          "chunk_id": "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+          "score": 6.402874946594238
+        },
+        {
+          "chunk_id": "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+          "score": 5.748768329620361
+        },
+        {
+          "chunk_id": "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+          "score": 5.562280178070068
+        },
+        {
+          "chunk_id": "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097",
+          "score": 4.249750137329102
+        }
+      ]
+    },
+    "Q063": {
+      "question": "Can I determine airflow from pressure and temperature measurements alone?",
+      "coverage_status": "supported",
+      "category": "calculations",
+      "difficulty": "complex",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "candidate_recall": 0.5,
+      "candidate_count": 47,
+      "latency_ms": 1027.6052099652588,
+      "retrieved_chunk_ids": [
+        "14d707285c3f98bb2fe47f3040430541024a3ab3506fd1efb799d0be617ea93f",
+        "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673"
+      ],
+      "expected_chunk_ids": [
+        "14d707285c3f98bb2fe47f3040430541024a3ab3506fd1efb799d0be617ea93f",
+        "30df5a8b58622528974abe71530a0401efa99ff53c1a30275b53c8cefe38a86b"
+      ],
+      "missing_at_5": [
+        "30df5a8b58622528974abe71530a0401efa99ff53c1a30275b53c8cefe38a86b"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "14d707285c3f98bb2fe47f3040430541024a3ab3506fd1efb799d0be617ea93f",
+          "score": 5.800682544708252
+        },
+        {
+          "chunk_id": "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+          "score": 1.9155941009521484
+        },
+        {
+          "chunk_id": "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+          "score": 1.7664499282836914
+        },
+        {
+          "chunk_id": "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+          "score": 0.8315932154655457
+        },
+        {
+          "chunk_id": "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+          "score": -0.6240798234939575
+        }
+      ]
+    },
+    "Q067": {
+      "question": "Does a nearly constant P15 imply stable fan efficiency?",
+      "coverage_status": "supported",
+      "category": "statistical_interpretation",
+      "difficulty": "intermediate",
+      "recall@5": 0.3333333333333333,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.20210734650054757,
+      "candidate_recall": 1.0,
+      "candidate_count": 43,
+      "latency_ms": 958.8034540065564,
+      "retrieved_chunk_ids": [
+        "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+        "605402721d383718baaaa2d481e688c49cf77aa220323191c37abfc28aca27a5",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5"
+      ],
+      "expected_chunk_ids": [
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "605402721d383718baaaa2d481e688c49cf77aa220323191c37abfc28aca27a5",
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ],
+      "missing_at_5": [
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827",
+          "score": 1.4085676670074463
+        },
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 0.756415605545044
+        },
+        {
+          "chunk_id": "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+          "score": 0.7004640698432922
+        },
+        {
+          "chunk_id": "605402721d383718baaaa2d481e688c49cf77aa220323191c37abfc28aca27a5",
+          "score": 0.20509609580039978
+        },
+        {
+          "chunk_id": "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+          "score": -1.1896244287490845
+        }
+      ]
+    },
+    "Q068": {
+      "question": "Can a larger variance in T50 than T24 identify a faulty turbine?",
+      "coverage_status": "supported",
+      "category": "statistical_interpretation",
+      "difficulty": "intermediate",
+      "recall@5": 0.3333333333333333,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.2960819109658652,
+      "candidate_recall": 1.0,
+      "candidate_count": 43,
+      "latency_ms": 948.8790939794853,
+      "retrieved_chunk_ids": [
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+        "b124d4b8fcbc0e70cf336dc73586f60a01abd8975e22d8e92862b115552c8414",
+        "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+        "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974"
+      ],
+      "expected_chunk_ids": [
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794",
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5"
+      ],
+      "missing_at_5": [
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+          "score": 2.110666513442993
+        },
+        {
+          "chunk_id": "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+          "score": 1.1196019649505615
+        },
+        {
+          "chunk_id": "b124d4b8fcbc0e70cf336dc73586f60a01abd8975e22d8e92862b115552c8414",
+          "score": 0.1691448986530304
+        },
+        {
+          "chunk_id": "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+          "score": -0.16253751516342163
+        },
+        {
+          "chunk_id": "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+          "score": -0.44735610485076904
+        }
+      ]
+    },
+    "Q069": {
+      "question": "Can a boxplot establish that temperature increases over engine life?",
+      "coverage_status": "partial",
+      "category": "statistical_interpretation",
+      "difficulty": "intermediate",
+      "recall@5": 0.0,
+      "hit@5": 0,
+      "precision@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 47,
+      "latency_ms": 1072.440745017957,
+      "retrieved_chunk_ids": [
+        "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+        "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75",
+        "87c04724ee83033100c159febbb8e1e1d2df64dab7d8c01f327159101a54f3dc",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056"
+      ],
+      "expected_chunk_ids": [
+        "027336f118f7617ba3301eba906f6d3f2907e3e98de758e234994107d7e9a80e",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794"
+      ],
+      "missing_at_5": [
+        "027336f118f7617ba3301eba906f6d3f2907e3e98de758e234994107d7e9a80e",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+          "score": -5.679360866546631
+        },
+        {
+          "chunk_id": "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75",
+          "score": -5.789379119873047
+        },
+        {
+          "chunk_id": "87c04724ee83033100c159febbb8e1e1d2df64dab7d8c01f327159101a54f3dc",
+          "score": -6.035696029663086
+        },
+        {
+          "chunk_id": "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+          "score": -6.952424049377441
+        },
+        {
+          "chunk_id": "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+          "score": -7.21693754196167
+        }
+      ]
+    },
+    "Q073": {
+      "question": "Can a pooled correlation across engines establish a within-engine relationship?",
+      "coverage_status": "partial",
+      "category": "statistical_interpretation",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 45,
+      "latency_ms": 999.0725900279358,
+      "retrieved_chunk_ids": [
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+        "a6b3c68590dbbed58e356986db18ebc294758559e9033c8ffab64a7e6c39610f"
+      ],
+      "expected_chunk_ids": [
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+          "score": 0.6050331592559814
+        },
+        {
+          "chunk_id": "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+          "score": -4.641101837158203
+        },
+        {
+          "chunk_id": "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+          "score": -4.893557548522949
+        },
+        {
+          "chunk_id": "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+          "score": -6.022502899169922
+        },
+        {
+          "chunk_id": "a6b3c68590dbbed58e356986db18ebc294758559e9033c8ffab64a7e6c39610f",
+          "score": -7.042909622192383
+        }
+      ]
+    },
+    "Q075": {
+      "question": "Why might T30 increase while P30 decreases?",
+      "coverage_status": "supported",
+      "category": "statistical_interpretation",
+      "difficulty": "complex",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.3065735963827292,
+      "candidate_recall": 0.5,
+      "candidate_count": 46,
+      "latency_ms": 948.1161029543728,
+      "retrieved_chunk_ids": [
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111"
+      ],
+      "expected_chunk_ids": [
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ],
+      "missing_at_5": [
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 5.9023027420043945
+        },
+        {
+          "chunk_id": "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+          "score": 5.024426460266113
+        },
+        {
+          "chunk_id": "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+          "score": 4.522774696350098
+        },
+        {
+          "chunk_id": "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+          "score": 4.445894241333008
+        },
+        {
+          "chunk_id": "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+          "score": 4.250536918640137
+        }
+      ]
+    },
+    "Q077": {
+      "question": "What could explain simultaneous increases in Nc and T30?",
+      "coverage_status": "supported",
+      "category": "statistical_interpretation",
+      "difficulty": "complex",
+      "recall@5": 0.5,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "candidate_recall": 1.0,
+      "candidate_count": 50,
+      "latency_ms": 950.6360579980537,
+      "retrieved_chunk_ids": [
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+        "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794"
+      ],
+      "expected_chunk_ids": [
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+        "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10"
+      ],
+      "missing_at_5": [
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+          "score": 1.7562789916992188
+        },
+        {
+          "chunk_id": "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+          "score": 1.096344232559204
+        },
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 1.0634181499481201
+        },
+        {
+          "chunk_id": "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+          "score": 0.8100001811981201
+        },
+        {
+          "chunk_id": "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794",
+          "score": -0.21620100736618042
+        }
+      ]
+    },
+    "Q078": {
+      "question": "What could explain a positive correlation between T30 and T50?",
+      "coverage_status": "supported",
+      "category": "statistical_interpretation",
+      "difficulty": "complex",
+      "recall@5": 0.6666666666666666,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.6508205185601091,
+      "candidate_recall": 1.0,
+      "candidate_count": 43,
+      "latency_ms": 890.4189930181019,
+      "retrieved_chunk_ids": [
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+        "1bc037985254e971c0174b381dcd7f13ca36461a57d05cc2c4a1fe7032bc60d6",
+        "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c"
+      ],
+      "expected_chunk_ids": [
+        "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3"
+      ],
+      "missing_at_5": [
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+          "score": 7.323103427886963
+        },
+        {
+          "chunk_id": "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+          "score": 4.5020599365234375
+        },
+        {
+          "chunk_id": "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+          "score": 2.744948625564575
+        },
+        {
+          "chunk_id": "1bc037985254e971c0174b381dcd7f13ca36461a57d05cc2c4a1fe7032bc60d6",
+          "score": 2.400331497192383
+        },
+        {
+          "chunk_id": "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+          "score": 2.0206618309020996
+        }
+      ]
+    },
+    "Q079": {
+      "question": "Why might W32 and T50 vary together?",
+      "coverage_status": "supported",
+      "category": "statistical_interpretation",
+      "difficulty": "complex",
+      "recall@5": 0.3333333333333333,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.46927872602275644,
+      "candidate_recall": 1.0,
+      "candidate_count": 44,
+      "latency_ms": 873.4674850129522,
+      "retrieved_chunk_ids": [
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef"
+      ],
+      "expected_chunk_ids": [
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3",
+        "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+        "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b"
+      ],
+      "missing_at_5": [
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3",
+        "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+          "score": 4.977839469909668
+        },
+        {
+          "chunk_id": "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+          "score": 4.377932548522949
+        },
+        {
+          "chunk_id": "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+          "score": 4.1959710121154785
+        },
+        {
+          "chunk_id": "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+          "score": 3.7465686798095703
+        },
+        {
+          "chunk_id": "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+          "score": 2.8855669498443604
+        }
+      ]
+    },
+    "Q081": {
+      "question": "Can a rising T30 minus T24 trend establish declining HPC efficiency?",
+      "coverage_status": "supported",
+      "category": "statistical_interpretation",
+      "difficulty": "complex",
+      "recall@5": 0.3333333333333333,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.2960819109658652,
+      "candidate_recall": 0.6666666666666666,
+      "candidate_count": 41,
+      "latency_ms": 836.1279619857669,
+      "retrieved_chunk_ids": [
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+        "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+        "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5"
+      ],
+      "expected_chunk_ids": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb"
+      ],
+      "missing_at_5": [
+        "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+        "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+          "score": 6.91847038269043
+        },
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 3.6737020015716553
+        },
+        {
+          "chunk_id": "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+          "score": 2.423783302307129
+        },
+        {
+          "chunk_id": "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+          "score": 2.1755924224853516
+        },
+        {
+          "chunk_id": "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+          "score": 2.0698680877685547
+        }
+      ]
+    },
+    "Q082": {
+      "question": "Why might phi increase even if fuel flow is unchanged?",
+      "coverage_status": "supported",
+      "category": "statistical_interpretation",
+      "difficulty": "complex",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 44,
+      "latency_ms": 958.4319509449415,
+      "retrieved_chunk_ids": [
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+        "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75",
+        "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+        "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44",
+        "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2"
+      ],
+      "expected_chunk_ids": [
+        "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+          "score": 6.055850028991699
+        },
+        {
+          "chunk_id": "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75",
+          "score": 3.8178153038024902
+        },
+        {
+          "chunk_id": "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+          "score": 0.10841104388237
+        },
+        {
+          "chunk_id": "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44",
+          "score": -1.9776962995529175
+        },
+        {
+          "chunk_id": "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2",
+          "score": -2.252788543701172
+        }
+      ]
+    },
+    "Q083": {
+      "question": "How should I interpret a growing difference between Nf_dmd and Nf?",
+      "coverage_status": "supported",
+      "category": "statistical_interpretation",
+      "difficulty": "complex",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 47,
+      "latency_ms": 951.056560035795,
+      "retrieved_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+        "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+        "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+        "c4a9b267aaa3f67eb46deb3210ff6259d5d633f6c5db14320bb7d39a351fe40c"
+      ],
+      "expected_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+          "score": 3.2669992446899414
+        },
+        {
+          "chunk_id": "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+          "score": 1.6829102039337158
+        },
+        {
+          "chunk_id": "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+          "score": -1.5742504596710205
+        },
+        {
+          "chunk_id": "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+          "score": -1.9766244888305664
+        },
+        {
+          "chunk_id": "c4a9b267aaa3f67eb46deb3210ff6259d5d633f6c5db14320bb7d39a351fe40c",
+          "score": -2.3556714057922363
+        }
+      ]
+    },
+    "Q084": {
+      "question": "Can a lagged correlation between T24 and T30 establish gas transport delay?",
+      "coverage_status": "supported",
+      "category": "statistical_interpretation",
+      "difficulty": "complex",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.6,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9469024295259745,
+      "candidate_recall": 1.0,
+      "candidate_count": 45,
+      "latency_ms": 1086.990580020938,
+      "retrieved_chunk_ids": [
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+        "1837cf80eafe533126c8d5b6b236a7ec5b54c7fb6033a2df034406c0ea8f828c",
+        "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb"
+      ],
+      "expected_chunk_ids": [
+        "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+        "1837cf80eafe533126c8d5b6b236a7ec5b54c7fb6033a2df034406c0ea8f828c",
+        "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+          "score": 2.9766616821289062
+        },
+        {
+          "chunk_id": "1837cf80eafe533126c8d5b6b236a7ec5b54c7fb6033a2df034406c0ea8f828c",
+          "score": 2.5360658168792725
+        },
+        {
+          "chunk_id": "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+          "score": 1.3812438249588013
+        },
+        {
+          "chunk_id": "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+          "score": -0.21854376792907715
+        },
+        {
+          "chunk_id": "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+          "score": -0.5340747237205505
+        }
+      ]
+    },
+    "Q085": {
+      "question": "What could explain dominant within-engine variability in T50?",
+      "coverage_status": "partial",
+      "category": "statistical_interpretation",
+      "difficulty": "complex",
+      "recall@5": 0.3333333333333333,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.20210734650054757,
+      "candidate_recall": 1.0,
+      "candidate_count": 45,
+      "latency_ms": 884.7443020204082,
+      "retrieved_chunk_ids": [
+        "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+        "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+        "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794",
+        "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74"
+      ],
+      "expected_chunk_ids": [
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+        "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794"
+      ],
+      "missing_at_5": [
+        "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+        "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043"
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+          "score": -0.17528322339057922
+        },
+        {
+          "chunk_id": "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+          "score": -0.1884022057056427
+        },
+        {
+          "chunk_id": "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+          "score": -1.1981533765792847
+        },
+        {
+          "chunk_id": "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794",
+          "score": -2.8229448795318604
+        },
+        {
+          "chunk_id": "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+          "score": -3.000685214996338
+        }
+      ]
+    },
+    "Q088": {
+      "question": "What is compressor surge in the context of a performance map?",
+      "coverage_status": "partial",
+      "category": "operating_conditions",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 41,
+      "latency_ms": 929.2009809869342,
+      "retrieved_chunk_ids": [
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906",
+        "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "67d16d9eb71fb1e13cd90d2e17a348cf80f04de1a5f04023d8c9cac342bf8c9f",
+        "638a36f824921d76d461d2fecf8cb88f1d4a84975591957fc605ee47b957dd9c"
+      ],
+      "expected_chunk_ids": [
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906",
+        "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906",
+          "score": 4.614452362060547
+        },
+        {
+          "chunk_id": "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130",
+          "score": 1.2079076766967773
+        },
+        {
+          "chunk_id": "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+          "score": -0.04016605019569397
+        },
+        {
+          "chunk_id": "67d16d9eb71fb1e13cd90d2e17a348cf80f04de1a5f04023d8c9cac342bf8c9f",
+          "score": -0.3745764195919037
+        },
+        {
+          "chunk_id": "638a36f824921d76d461d2fecf8cb88f1d4a84975591957fc605ee47b957dd9c",
+          "score": -1.7540844678878784
+        }
+      ]
+    },
+    "Q089": {
+      "question": "What is compressor choking in the context of a performance map?",
+      "coverage_status": "supported",
+      "category": "operating_conditions",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "candidate_recall": 1.0,
+      "candidate_count": 44,
+      "latency_ms": 978.2484419993125,
+      "retrieved_chunk_ids": [
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906",
+        "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130",
+        "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5"
+      ],
+      "expected_chunk_ids": [
+        "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906",
+          "score": 3.6654043197631836
+        },
+        {
+          "chunk_id": "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130",
+          "score": 2.5608158111572266
+        },
+        {
+          "chunk_id": "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+          "score": 1.2494274377822876
+        },
+        {
+          "chunk_id": "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+          "score": 0.5485949516296387
+        },
+        {
+          "chunk_id": "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+          "score": -2.7765750885009766
+        }
+      ]
+    },
+    "Q091": {
+      "question": "Does constant inlet temperature and pressure imply constant internal operating conditions?",
+      "coverage_status": "supported",
+      "category": "operating_conditions",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5706417189553201,
+      "candidate_recall": 1.0,
+      "candidate_count": 40,
+      "latency_ms": 937.9978370270692,
+      "retrieved_chunk_ids": [
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "a6b3c68590dbbed58e356986db18ebc294758559e9033c8ffab64a7e6c39610f",
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+        "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb"
+      ],
+      "expected_chunk_ids": [
+        "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3",
+        "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+          "score": 6.446164131164551
+        },
+        {
+          "chunk_id": "a6b3c68590dbbed58e356986db18ebc294758559e9033c8ffab64a7e6c39610f",
+          "score": 6.189517021179199
+        },
+        {
+          "chunk_id": "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3",
+          "score": 6.115077018737793
+        },
+        {
+          "chunk_id": "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+          "score": 5.082971572875977
+        },
+        {
+          "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+          "score": 3.260171890258789
+        }
+      ]
+    },
+    "Q092": {
+      "question": "How does the controller use fan speed demand?",
+      "coverage_status": "supported",
+      "category": "operating_conditions",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 39,
+      "latency_ms": 796.1063699913211,
+      "retrieved_chunk_ids": [
+        "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+        "0ad996ebc08af656d696be2adcaffa9b5778061ab435354a48189fbe6410e9e2",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15"
+      ],
+      "expected_chunk_ids": [
+        "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+          "score": 4.194512367248535
+        },
+        {
+          "chunk_id": "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+          "score": 1.1568987369537354
+        },
+        {
+          "chunk_id": "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+          "score": -0.6302692890167236
+        },
+        {
+          "chunk_id": "0ad996ebc08af656d696be2adcaffa9b5778061ab435354a48189fbe6410e9e2",
+          "score": -1.759212851524353
+        },
+        {
+          "chunk_id": "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+          "score": -2.0075697898864746
+        }
+      ]
+    },
+    "Q093": {
+      "question": "Why does a shaft not immediately reach its demanded speed?",
+      "coverage_status": "supported",
+      "category": "operating_conditions",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 1.0,
+      "ndcg@5": 0.9197207891481876,
+      "candidate_recall": 1.0,
+      "candidate_count": 41,
+      "latency_ms": 778.5282949917018,
+      "retrieved_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+        "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+        "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202"
+      ],
+      "expected_chunk_ids": [
+        "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+        "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+          "score": -0.06839533150196075
+        },
+        {
+          "chunk_id": "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+          "score": -4.787530422210693
+        },
+        {
+          "chunk_id": "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+          "score": -4.852543830871582
+        },
+        {
+          "chunk_id": "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+          "score": -4.888836860656738
+        },
+        {
+          "chunk_id": "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202",
+          "score": -6.121127128601074
+        }
+      ]
+    },
+    "Q094": {
+      "question": "How are the high-pressure and low-pressure spools coupled?",
+      "coverage_status": "supported",
+      "category": "operating_conditions",
+      "difficulty": "complex",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.3333333333333333,
+      "ndcg@5": 0.5437713091520254,
+      "candidate_recall": 1.0,
+      "candidate_count": 41,
+      "latency_ms": 963.3737500407733,
+      "retrieved_chunk_ids": [
+        "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+        "b124d4b8fcbc0e70cf336dc73586f60a01abd8975e22d8e92862b115552c8414",
+        "94bfc30ea6b627c70a786eb45745c6ee2326d470575d40150fb79ace4545f301",
+        "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202"
+      ],
+      "expected_chunk_ids": [
+        "94bfc30ea6b627c70a786eb45745c6ee2326d470575d40150fb79ace4545f301",
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+          "score": 5.3164520263671875
+        },
+        {
+          "chunk_id": "b124d4b8fcbc0e70cf336dc73586f60a01abd8975e22d8e92862b115552c8414",
+          "score": 5.296342849731445
+        },
+        {
+          "chunk_id": "94bfc30ea6b627c70a786eb45745c6ee2326d470575d40150fb79ace4545f301",
+          "score": 3.9467549324035645
+        },
+        {
+          "chunk_id": "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+          "score": 3.702352523803711
+        },
+        {
+          "chunk_id": "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202",
+          "score": 3.4981255531311035
+        }
+      ]
+    },
+    "Q095": {
+      "question": "Why can the same corrected compressor speed correspond to different pressure ratios?",
+      "coverage_status": "supported",
+      "category": "operating_conditions",
+      "difficulty": "complex",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.25,
+      "ndcg@5": 0.43067655807339306,
+      "candidate_recall": 1.0,
+      "candidate_count": 42,
+      "latency_ms": 996.4686979656108,
+      "retrieved_chunk_ids": [
+        "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+        "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130",
+        "67d16d9eb71fb1e13cd90d2e17a348cf80f04de1a5f04023d8c9cac342bf8c9f",
+        "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906"
+      ],
+      "expected_chunk_ids": [
+        "67d16d9eb71fb1e13cd90d2e17a348cf80f04de1a5f04023d8c9cac342bf8c9f"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+          "score": 4.997469425201416
+        },
+        {
+          "chunk_id": "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+          "score": 4.739585876464844
+        },
+        {
+          "chunk_id": "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130",
+          "score": 3.830981492996216
+        },
+        {
+          "chunk_id": "67d16d9eb71fb1e13cd90d2e17a348cf80f04de1a5f04023d8c9cac342bf8c9f",
+          "score": 3.737058162689209
+        },
+        {
+          "chunk_id": "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906",
+          "score": 3.4363889694213867
+        }
+      ]
+    },
+    "Q096": {
+      "question": "Can T30 be interpreted as flame temperature?",
+      "coverage_status": "supported",
+      "category": "information_limits",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.4,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6509209298071326,
+      "candidate_recall": 1.0,
+      "candidate_count": 47,
+      "latency_ms": 1092.1510139596649,
+      "retrieved_chunk_ids": [
+        "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+        "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+        "24b4d0c161b7a86bfdb6362f72b8d8c4220eb55661d00d6de5aa7810afccbd7d",
+        "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+        "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5"
+      ],
+      "expected_chunk_ids": [
+        "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+        "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+          "score": 4.6077117919921875
+        },
+        {
+          "chunk_id": "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+          "score": 4.297397136688232
+        },
+        {
+          "chunk_id": "24b4d0c161b7a86bfdb6362f72b8d8c4220eb55661d00d6de5aa7810afccbd7d",
+          "score": 3.102015972137451
+        },
+        {
+          "chunk_id": "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+          "score": 2.1686105728149414
+        },
+        {
+          "chunk_id": "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+          "score": 0.8721357583999634
+        }
+      ]
+    },
+    "Q098": {
+      "question": "Can Nf alone determine bypass ratio?",
+      "coverage_status": "supported",
+      "category": "information_limits",
+      "difficulty": "simple",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 0.5,
+      "ndcg@5": 0.6309297535714575,
+      "candidate_recall": 1.0,
+      "candidate_count": 43,
+      "latency_ms": 881.6003139945678,
+      "retrieved_chunk_ids": [
+        "9dce54917f7ec38e4f537240fc08dd608460f33c5fd8877f85c795ca575701d4",
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+        "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334",
+        "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+        "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827"
+      ],
+      "expected_chunk_ids": [
+        "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "9dce54917f7ec38e4f537240fc08dd608460f33c5fd8877f85c795ca575701d4",
+          "score": 4.274290084838867
+        },
+        {
+          "chunk_id": "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+          "score": 4.221928596496582
+        },
+        {
+          "chunk_id": "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334",
+          "score": 2.9402356147766113
+        },
+        {
+          "chunk_id": "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+          "score": -0.8347070217132568
+        },
+        {
+          "chunk_id": "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827",
+          "score": -1.1253217458724976
+        }
+      ]
+    },
+    "Q099": {
+      "question": "Can engine cycle numbers be treated as elapsed seconds for shaft acceleration?",
+      "coverage_status": "supported",
+      "category": "information_limits",
+      "difficulty": "intermediate",
+      "recall@5": 1.0,
+      "hit@5": 1,
+      "precision@5": 0.2,
+      "mrr@5": 1.0,
+      "ndcg@5": 1.0,
+      "candidate_recall": 1.0,
+      "candidate_count": 40,
+      "latency_ms": 795.7036850275472,
+      "retrieved_chunk_ids": [
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202",
+        "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+        "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+        "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+        "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef"
+      ],
+      "expected_chunk_ids": [
+        "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202"
+      ],
+      "missing_at_5": [],
+      "reranking_scores": [
+        {
+          "chunk_id": "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202",
+          "score": -0.7303736209869385
+        },
+        {
+          "chunk_id": "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+          "score": -3.7173850536346436
+        },
+        {
+          "chunk_id": "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+          "score": -5.515606880187988
+        },
+        {
+          "chunk_id": "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+          "score": -7.48378849029541
+        },
+        {
+          "chunk_id": "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+          "score": -7.798462867736816
+        }
+      ]
+    }
+  }
+}

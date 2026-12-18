@@ -10,6 +10,9 @@ from collections import Counter
 from pathlib import Path
 from statistics import mean
 from time import perf_counter
+import json
+import math
+from sentence_transformers import CrossEncoder
 
 from src.services.rag import (
     get_vector_store,
@@ -19,6 +22,24 @@ from src.services.rag import (
     enrich_query
 )
 
+
+MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+TOP_K = 5
+CANDIDATE_K = 30
+CANDIDATE_DEPTHS = (5, 10, 15, 20, 30)
+
+RRF_C = 10
+
+CE_METRICS = (
+    "recall@5",
+    "hit@5",
+    "precision@5",
+    "mrr@5",
+    "ndcg@5",
+    "candidate_recall",
+    "candidate_count",
+)
 ROOT = Path(__file__).resolve().parent
 
 METHODS = ("vector", "lexical", "hybrid")
@@ -755,10 +776,885 @@ def test_rrf_benchmark(c:int=10):
 
     return output
 
+import json
+import math
+
+from pathlib import Path
+from statistics import mean
+from time import perf_counter
+
+from sentence_transformers import CrossEncoder
+
+
+ROOT = Path(__file__).resolve().parent
+
+MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+TOP_K = 5
+CANDIDATE_K = 30
+
+METRICS = (
+    "recall@5",
+    "hit@5",
+    "precision@5",
+    "mrr@5",
+    "ndcg@5",
+    "candidate_recall",
+    "candidate_count",
+    "latency_ms",
+)
+
+
+def load_indexed_chunks() -> dict[str, str]:
+
+    with open(
+        ROOT / "indexed_chunks.json",
+        "r",
+        encoding="utf-8"
+    ) as f:
+        data = json.load(f)
+
+    return {
+        chunk["chunk_id"]: chunk["content"]
+        for chunk in data
+    }
+
+
+def cross_encoder_reranking(
+    question: str,
+    vectors_ids: list[str],
+    lexical_ids: list[str],
+    indexed_chunks: dict[str, str],
+    model: CrossEncoder,
+    k: int = 5,
+) -> list[tuple[str, float]]:
+
+    # Union et déduplication des candidats
+    candidate_ids = list(
+        dict.fromkeys(vectors_ids + lexical_ids)
+    )
+
+    if not candidate_ids:
+        return []
+
+    # Construction des paires question-passage
+    pairs = [
+        (question, indexed_chunks[chunk_id])
+        for chunk_id in candidate_ids
+    ]
+
+    # Calcul des scores de pertinence
+    scores = model.predict(
+        pairs,
+        batch_size=16,
+        show_progress_bar=False,
+    )
+
+    # Association des identifiants et des scores
+    ranked_chunks = [
+        (chunk_id, float(score))
+        for chunk_id, score in zip(
+            candidate_ids,
+            scores,
+            strict=True
+        )
+    ]
+
+    # Classement décroissant
+    ranked_chunks.sort(
+        key=lambda item: item[1],
+        reverse=True
+    )
+
+    return ranked_chunks[:k]
+
+
+def evaluate_ids(
+    chunks: list[str],
+    expected: set[str],
+) -> dict:
+
+    if not expected:
+        raise ValueError("No expected chunks")
+
+    chunks = chunks[:TOP_K]
+
+    hits = [
+        int(chunk_id in expected)
+        for chunk_id in chunks
+    ]
+
+    recall = sum(hits) / len(expected)
+
+    precision = sum(hits) / TOP_K
+
+    hit = int(any(hits))
+
+    mrr = next(
+        (
+            1 / (i + 1)
+            for i, value in enumerate(hits)
+            if value
+        ),
+        0.0
+    )
+
+    dcg = sum(
+        value / math.log2(i + 2)
+        for i, value in enumerate(hits)
+    )
+
+    idcg = sum(
+        1 / math.log2(i + 2)
+        for i in range(
+            min(TOP_K, len(expected))
+        )
+    )
+
+    return {
+        "recall@5": recall,
+        "hit@5": hit,
+        "precision@5": precision,
+        "mrr@5": mrr,
+        "ndcg@5": dcg / idcg if idcg else 0.0,
+    }
+
+
+def summarize_results(rows: list[dict]) -> dict:
+
+    if not rows:
+        return {}
+
+    return {
+        metric: mean(
+            row[metric] for row in rows
+        )
+        for metric in METRICS
+    }
+
+
+def test_cross_encoder_benchmark():
+
+    results = {}
+
+    # Chargement des contenus des chunks
+    indexed_chunks = load_indexed_chunks()
+
+    # Chargement des résultats de E3.1
+    with open(
+        ROOT / "benchmark_results_candidate_depth_recall30_development.json",
+        "r",
+        encoding="utf-8"
+    ) as f:
+        data = json.load(f)
+
+    # Chargement unique du modèle
+    print(f"Loading model: {MODEL_NAME}")
+
+    model = CrossEncoder(
+        MODEL_NAME,
+        device="cpu",
+        max_length=512,
+    )
+
+    # Warm-up du modèle avant les mesures
+    model.predict(
+        [("What is a compressor?",
+          "A compressor increases air pressure.")],
+        show_progress_bar=False,
+    )
+
+    for i, row in enumerate(
+        data["questions"],
+        start=1
+    ):
+
+        question = row["question"]
+
+        vector_ids = row["methods"]["vector"][
+            "retrieved_chunk_ids"
+        ][:CANDIDATE_K]
+
+        lexical_ids = row["methods"]["lexical"][
+            "retrieved_chunk_ids"
+        ][:CANDIDATE_K]
+
+        expected = set(row["expected_chunk_ids"])
+
+        if not expected:
+            continue
+
+        candidate_ids = (
+            set(vector_ids) | set(lexical_ids)
+        )
+
+        candidate_recall = (
+            len(candidate_ids & expected)
+            / len(expected)
+        )
+
+        # Reranking et mesure de la latence
+        start = perf_counter()
+
+        ranked_chunks = cross_encoder_reranking(
+            question=question,
+            vectors_ids=vector_ids,
+            lexical_ids=lexical_ids,
+            indexed_chunks=indexed_chunks,
+            model=model,
+            k=TOP_K,
+        )
+
+        latency_ms = (
+            perf_counter() - start
+        ) * 1000
+
+        retrieved_ids = [
+            chunk_id
+            for chunk_id, score in ranked_chunks
+        ]
+
+        metrics = evaluate_ids(
+            chunks=retrieved_ids,
+            expected=expected,
+        )
+
+        results[row["id"]] = {
+            "question": question,
+            "coverage_status": row["coverage_status"],
+            "category": row["category"],
+            "difficulty": row["difficulty"],
+            **metrics,
+            "candidate_recall": candidate_recall,
+            "candidate_count": len(candidate_ids),
+            "latency_ms": latency_ms,
+            "retrieved_chunk_ids": retrieved_ids,
+            "expected_chunk_ids": sorted(expected),
+            "missing_at_5": sorted(
+                expected - set(retrieved_ids)
+            ),
+            "reranking_scores": [
+                {
+                    "chunk_id": chunk_id,
+                    "score": score,
+                }
+                for chunk_id, score in ranked_chunks
+            ],
+        }
+
+        print(
+            f"[{i}/{len(data['questions'])}] "
+            f"{row['id']} | "
+            f"Recall@5: {metrics['recall@5']:.2%} | "
+            f"Candidates: {len(candidate_ids)} | "
+            f"Latency: {latency_ms:.2f} ms"
+        )
+
+    supported_results = [
+        row for row in results.values()
+        if row["coverage_status"] == "supported"
+    ]
+
+    partial_results = [
+        row for row in results.values()
+        if row["coverage_status"] == "partial"
+    ]
+
+    groups = {
+        "supported": supported_results,
+        "partial": partial_results,
+        "all_evaluable": list(results.values()),
+    }
+
+    summary = {
+        group: summarize_results(rows)
+        for group, rows in groups.items()
+    }
+
+    # Résultats par catégorie
+    categories = sorted({
+        row["category"]
+        for row in supported_results
+    })
+
+    by_category = {}
+
+    for category in categories:
+
+        rows = [
+            row for row in supported_results
+            if row["category"] == category
+        ]
+
+        by_category[category] = {
+            "question_count": len(rows),
+            "metrics": summarize_results(rows),
+        }
+
+    # Résultats par difficulté
+    difficulties = sorted({
+        row["difficulty"]
+        for row in supported_results
+    })
+
+    by_difficulty = {}
+
+    for difficulty in difficulties:
+
+        rows = [
+            row for row in supported_results
+            if row["difficulty"] == difficulty
+        ]
+
+        by_difficulty[difficulty] = {
+            "question_count": len(rows),
+            "metrics": summarize_results(rows),
+        }
+
+    # Affichage des résultats globaux
+    for group, values in summary.items():
+
+        print(f"\n--- {group.upper()} ---")
+
+        for metric, value in values.items():
+
+            if metric == "latency_ms":
+                print(f"{metric}: {value:.2f} ms")
+
+            elif metric == "candidate_count":
+                print(f"{metric}: {value:.2f}")
+
+            else:
+                print(f"{metric}: {value:.2%}")
+
+    output = {
+        "experiment": "cross_encoder",
+        "split": data["split"],
+        "model": MODEL_NAME,
+        "device": "cpu",
+        "candidate_k": CANDIDATE_K,
+        "top_k": TOP_K,
+        "summary": summary,
+        "by_category": by_category,
+        "by_difficulty": by_difficulty,
+        "questions": results,
+    }
+
+    output_path = (
+        ROOT / "benchmark_results_cross_encoder_development.json"
+    )
+
+    with open(
+        output_path,
+        "w",
+        encoding="utf-8"
+    ) as f:
+
+        json.dump(
+            output,
+            f,
+            indent=2,
+            ensure_ascii=False
+        )
+
+    print(f"\nResults saved to: {output_path}")
+
+    return output
+
+
+def compute_cross_encoder_scores(
+    question: str,
+    candidate_ids: list[str],
+    indexed_chunks: dict[str, str],
+    model: CrossEncoder,
+) -> dict[str, float]:
+
+    if not candidate_ids:
+        return {}
+
+    pairs = [
+        (question, indexed_chunks[chunk_id])
+        for chunk_id in candidate_ids
+    ]
+
+    scores = model.predict(
+        pairs,
+        batch_size=16,
+        show_progress_bar=False,
+    )
+
+    return {
+        chunk_id: float(score)
+        for chunk_id, score in zip(
+            candidate_ids,
+            scores,
+            strict=True,
+        )
+    }
+
+
+def generate_cross_encoder_cache():
+
+    indexed_chunks = load_indexed_chunks()
+
+    input_path = (
+        ROOT
+        / "benchmark_results_candidate_depth_recall30_development.json"
+    )
+
+    with open(input_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    model = CrossEncoder(
+        MODEL_NAME,
+        device="cpu",
+        max_length=512,
+    )
+
+    # Warm-up
+    model.predict(
+        [
+            (
+                "What is a compressor?",
+                "A compressor increases air pressure.",
+            )
+        ],
+        show_progress_bar=False,
+    )
+
+    results = {}
+
+    for i, row in enumerate(data["questions"], start=1):
+
+        expected = set(row["expected_chunk_ids"])
+
+        if not expected:
+            continue
+
+        vector_ids = row["methods"]["vector"][
+            "retrieved_chunk_ids"
+        ][:CANDIDATE_K]
+
+        lexical_ids = row["methods"]["lexical"][
+            "retrieved_chunk_ids"
+        ][:CANDIDATE_K]
+
+        candidate_ids = list(
+            dict.fromkeys(vector_ids + lexical_ids)
+        )
+
+        start = perf_counter()
+
+        scores = compute_cross_encoder_scores(
+            question=row["question"],
+            candidate_ids=candidate_ids,
+            indexed_chunks=indexed_chunks,
+            model=model,
+        )
+
+        latency_ms = (perf_counter() - start) * 1000
+
+        results[row["id"]] = {
+            "question": row["question"],
+            "coverage_status": row["coverage_status"],
+            "category": row["category"],
+            "difficulty": row["difficulty"],
+            "expected_chunk_ids": sorted(expected),
+            "vector_ids": vector_ids,
+            "lexical_ids": lexical_ids,
+            "candidate_ids": candidate_ids,
+            "candidate_count": len(candidate_ids),
+            "cross_encoder_scores": scores,
+            "inference_latency_ms": latency_ms,
+        }
+
+        print(
+            f"[{i}/{len(data['questions'])}] "
+            f"{row['id']} | "
+            f"Candidates: {len(candidate_ids)} | "
+            f"Latency: {latency_ms:.2f} ms"
+        )
+
+    output = {
+        "experiment": "cross_encoder_cache",
+        "split": data["split"],
+        "model": MODEL_NAME,
+        "device": "cpu",
+        "candidate_k": CANDIDATE_K,
+        "questions": results,
+    }
+
+    output_path = (
+        ROOT / "cross_encoder_scores_development.json"
+    )
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(
+            output,
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+
+    print(f"\nScores saved to: {output_path}")
+
+    return output
+
+
+def rerank_from_scores(
+    candidate_ids: list[str],
+    scores: dict[str, float],
+    k: int = 5,
+) -> list[str]:
+
+    ranked_ids = sorted(
+        candidate_ids,
+        key=lambda chunk_id: scores[chunk_id],
+        reverse=True,
+    )
+
+    return ranked_ids[:k]
+
+
+def evaluate_configuration(
+    candidate_ids: list[str],
+    expected: set[str],
+    scores: dict[str, float],
+) -> dict:
+
+    candidate_recall = (
+        len(set(candidate_ids) & expected)
+        / len(expected)
+    )
+
+    before_ids = candidate_ids[:TOP_K]
+
+    after_ids = rerank_from_scores(
+        candidate_ids=candidate_ids,
+        scores=scores,
+        k=TOP_K,
+    )
+
+    before_metrics = evaluate_ids(
+        chunks=before_ids,
+        expected=expected,
+    )
+
+    after_metrics = evaluate_ids(
+        chunks=after_ids,
+        expected=expected,
+    )
+
+    common_metrics = {
+        "candidate_recall": candidate_recall,
+        "candidate_count": len(candidate_ids),
+    }
+
+    return {
+        "before_reranking": {
+            **before_metrics,
+            **common_metrics,
+            "retrieved_chunk_ids": before_ids,
+        },
+        "after_reranking": {
+            **after_metrics,
+            **common_metrics,
+            "retrieved_chunk_ids": after_ids,
+        },
+        "recall_gain": (
+            after_metrics["recall@5"]
+            - before_metrics["recall@5"]
+        ),
+    }
+
+
+def evaluate_cross_encoder_depths():
+
+    input_path = (
+        ROOT / "cross_encoder_scores_development.json"
+    )
+
+    with open(input_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    results = {}
+
+    for question_id, row in data["questions"].items():
+
+        expected = set(row["expected_chunk_ids"])
+
+        scores = row["cross_encoder_scores"]
+
+        vector_ids = row["vector_ids"]
+        lexical_ids = row["lexical_ids"]
+
+        rrf_ids = reciprocal_rank_fusion(
+            vectors_ids=vector_ids,
+            lexical_ids=lexical_ids,
+            c=RRF_C,
+        )
+
+        retrievers = {
+            "vector": vector_ids,
+            "lexical": lexical_ids,
+            "rrf": rrf_ids,
+        }
+
+        configurations = {}
+
+        for method, ranked_ids in retrievers.items():
+
+            configurations[method] = {}
+
+            for depth in CANDIDATE_DEPTHS:
+
+                candidate_ids = ranked_ids[:depth]
+
+                if len(candidate_ids) != depth:
+                    raise ValueError(
+                        f"{question_id}: "
+                        f"{method} returned "
+                        f"{len(candidate_ids)} candidates "
+                        f"instead of {depth}"
+                    )
+
+                configurations[method][str(depth)] = (
+                    evaluate_configuration(
+                        candidate_ids=candidate_ids,
+                        expected=expected,
+                        scores=scores,
+                    )
+                )
+
+        # Reference: full union
+        # RRF ordering before cross-encoder
+        configurations["union"] = {
+            "full": evaluate_configuration(
+                candidate_ids=rrf_ids,
+                expected=expected,
+                scores=scores,
+            )
+        }
+
+        results[question_id] = {
+            "question": row["question"],
+            "coverage_status": row["coverage_status"],
+            "category": row["category"],
+            "difficulty": row["difficulty"],
+            "configurations": configurations,
+        }
+
+    return results
+
+
+
+def summarize_ce_configurations(
+    rows: list[dict],
+) -> dict:
+
+    if not rows:
+        return {}
+
+    summary = {}
+
+    configurations = rows[0]["configurations"]
+
+    for method, depths in configurations.items():
+
+        summary[method] = {}
+
+        for depth in depths:
+
+            summary[method][depth] = {}
+
+            for stage in (
+                "before_reranking",
+                "after_reranking",
+            ):
+
+                summary[method][depth][stage] = {
+                    metric: mean(
+                        row["configurations"]
+                        [method][depth][stage][metric]
+                        for row in rows
+                    )
+                    for metric in CE_METRICS
+                }
+
+            summary[method][depth]["recall_gain"] = mean(
+                row["configurations"]
+                [method][depth]["recall_gain"]
+                for row in rows
+            )
+
+    return summary
+
+
+
+def print_ce_depth_summary(
+    title: str,
+    summary: dict,
+):
+
+    print(f"\n{'=' * 100}")
+    print(title)
+    print("=" * 100)
+
+    print(
+        f"{'Method':<10}"
+        f"{'K':>6}"
+        f"{'Cand. R':>10}"
+        f"{'Before':>10}"
+        f"{'Recall@5':>10}"
+        f"{'Hit@5':>10}"
+        f"{'Prec@5':>10}"
+        f"{'MRR@5':>10}"
+        f"{'nDCG@5':>10}"
+        f"{'Gain':>10}"
+    )
+
+    for method, depths in summary.items():
+
+        for depth, values in depths.items():
+
+            before = values["before_reranking"]
+            after = values["after_reranking"]
+
+            gain = values["recall_gain"] * 100
+
+            print(
+                f"{method:<10}"
+                f"{depth:>6}"
+                f"{after['candidate_recall']:>10.2%}"
+                f"{before['recall@5']:>10.2%}"
+                f"{after['recall@5']:>10.2%}"
+                f"{after['hit@5']:>10.2%}"
+                f"{after['precision@5']:>10.2%}"
+                f"{after['mrr@5']:>10.2%}"
+                f"{after['ndcg@5']:>10.2%}"
+                f"{gain:>+9.2f}"
+            )
+
+
+
+def test_cross_encoder_depth_benchmark():
+
+    results = evaluate_cross_encoder_depths()
+
+    supported_results = [
+        row
+        for row in results.values()
+        if row["coverage_status"] == "supported"
+    ]
+
+    partial_results = [
+        row
+        for row in results.values()
+        if row["coverage_status"] == "partial"
+    ]
+
+    groups = {
+        "supported": supported_results,
+        "partial": partial_results,
+        "all_evaluable": list(results.values()),
+    }
+
+    summary = {
+        group: summarize_ce_configurations(rows)
+        for group, rows in groups.items()
+    }
+
+    by_category = {}
+
+    categories = sorted({
+        row["category"]
+        for row in supported_results
+    })
+
+    for category in categories:
+
+        rows = [
+            row
+            for row in supported_results
+            if row["category"] == category
+        ]
+
+        by_category[category] = {
+            "question_count": len(rows),
+            "metrics": summarize_ce_configurations(rows),
+        }
+
+    by_difficulty = {}
+
+    difficulties = sorted({
+        row["difficulty"]
+        for row in supported_results
+    })
+
+    for difficulty in difficulties:
+
+        rows = [
+            row
+            for row in supported_results
+            if row["difficulty"] == difficulty
+        ]
+
+        by_difficulty[difficulty] = {
+            "question_count": len(rows),
+            "metrics": summarize_ce_configurations(rows),
+        }
+
+    for group, values in summary.items():
+
+        print_ce_depth_summary(
+            title=group.upper(),
+            summary=values,
+        )
+
+    output = {
+        "experiment": "cross_encoder_depth",
+        "split": "development",
+        "model": MODEL_NAME,
+        "candidate_depths": list(CANDIDATE_DEPTHS),
+        "rrf_c": RRF_C,
+        "top_k": TOP_K,
+        "summary": summary,
+        "by_category": by_category,
+        "by_difficulty": by_difficulty,
+        "questions": results,
+    }
+
+    output_path = (
+        ROOT
+        / "benchmark_results_cross_encoder_depth_development.json"
+    )
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(
+            output,
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+
+    print(f"\nResults saved to: {output_path}")
+
+    return output
+
 
 if __name__ == "__main__":
 
-    test_rrf_benchmark()
+    #generate_cross_encoder_cache()
+
+    test_cross_encoder_depth_benchmark()
+
+# if __name__ == "__main__":
+#     test_cross_encoder_benchmark()
+
+
+# if __name__ == "__main__":
+
+#     test_rrf_benchmark()
             
    
 
