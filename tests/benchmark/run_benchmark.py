@@ -32,6 +32,9 @@ CANDIDATE_DEPTHS = (5, 10, 15, 20, 30)
 ALPHAS = (0.10, 0.25, 0.50, 0.70, 0.80)
 
 RRF_C = 10
+RRF_C_VALUES = (1, 5, 10, 20, 30, 60)
+
+
 
 CE_METRICS = (
     "recall@5",
@@ -42,6 +45,8 @@ CE_METRICS = (
     "candidate_recall",
     "candidate_count",
 )
+
+
 
 
 ROOT = Path(__file__).resolve().parent
@@ -1905,8 +1910,336 @@ def test_weighted_rrf_benchmark() -> None:
     print(f"\nResults saved to {output_path}")
 
 
+def evaluate_rrf_grid() -> dict:
+
+    path = ROOT / "cross_encoder_scores_development.json"
+
+    with path.open(encoding="utf-8") as f:
+        data = json.load(f)
+
+    results = {}
+
+    for question_id, row in data["questions"].items():
+
+        expected = set(row["expected_chunk_ids"])
+
+        if not expected:
+            continue
+
+        vector_ids = row["vector_ids"][:30]
+        lexical_ids = row["lexical_ids"][:30]
+
+        candidates = set(vector_ids) | set(lexical_ids)
+
+        candidate_recall = (
+            len(candidates & expected) / len(expected)
+        )
+
+        configurations = {}
+
+        for c in RRF_C_VALUES:
+
+            configurations[str(c)] = {}
+
+            for alpha in ALPHAS:
+
+                ranked_ids = weighted_reciprocal_rank_fusion(
+                    vectors_ids=vector_ids,
+                    lexical_ids=lexical_ids,
+                    alpha=alpha,
+                    c=c,
+                )
+
+                if set(ranked_ids) != candidates:
+                    raise ValueError(
+                        f"Candidate pool changed for {question_id}"
+                    )
+
+                retrieved_ids = ranked_ids[:5]
+
+                metrics = evaluate_ids(
+                    retrieved_ids,
+                    expected,
+                )
+
+                configurations[str(c)][str(alpha)] = {
+                    **metrics,
+                    "candidate_recall": candidate_recall,
+                    "candidate_count": len(candidates),
+                    "retrieved_chunk_ids": retrieved_ids,
+                    "missing_at_5": sorted(
+                        expected - set(retrieved_ids)
+                    ),
+                }
+
+        results[question_id] = {
+            "question": row["question"],
+            "coverage_status": row["coverage_status"],
+            "category": row["category"],
+            "difficulty": row["difficulty"],
+            "expected_chunk_ids": sorted(expected),
+            "configurations": configurations,
+        }
+
+    return results
+
+
+def summarize_rrf_grid(rows: list[dict]) -> dict:
+
+    if not rows:
+        return {}
+
+    summary = {}
+
+    for c in RRF_C_VALUES:
+
+        c_key = str(c)
+
+        summary[c_key] = {}
+
+        for alpha in ALPHAS:
+
+            alpha_key = str(alpha)
+
+            summary[c_key][alpha_key] = {
+                metric: mean(
+                    row["configurations"][c_key][alpha_key][metric]
+                    for row in rows
+                )
+                for metric in CE_METRICS
+            }
+
+    return summary
+
+
+def rank_rrf_configurations(summary: dict) -> list[dict]:
+
+    configurations = []
+
+    for c_key, alpha_results in summary.items():
+
+        for alpha_key, metrics in alpha_results.items():
+
+            configurations.append({
+                "c": int(c_key),
+                "alpha": float(alpha_key),
+                **metrics,
+            })
+
+    return sorted(
+        configurations,
+        key=lambda row: (
+            row["recall@5"],
+            row["ndcg@5"],
+            row["mrr@5"],
+        ),
+        reverse=True,
+    )
+
+
+def print_rrf_grid(
+    title: str,
+    rows: list[dict],
+    summary: dict,
+) -> None:
+
+    print(f"\n{title}")
+    print(f"Questions: {len(rows)}")
+
+    if not summary:
+        return
+
+    print("\nRECALL@5 GRID\n")
+
+    print(
+        f"{'c / alpha':>12}"
+        + "".join(
+            f"{alpha:>12.0%}"
+            for alpha in ALPHAS
+        )
+    )
+
+    for c in RRF_C_VALUES:
+
+        print(
+            f"{c:>12}"
+            + "".join(
+                f"{summary[str(c)][str(alpha)]['recall@5']:>12.2%}"
+                for alpha in ALPHAS
+            )
+        )
+
+    ranked = rank_rrf_configurations(summary)
+
+    baseline = summary["10"]["0.5"]["recall@5"]
+
+    print("\nRANKED CONFIGURATIONS\n")
+
+    print(
+        f"{'Rank':>5}"
+        f"{'c':>5}"
+        f"{'Alpha':>8}"
+        f"{'Cand.R':>10}"
+        f"{'Recall@5':>12}"
+        f"{'Hit@5':>10}"
+        f"{'Prec@5':>10}"
+        f"{'MRR@5':>10}"
+        f"{'nDCG@5':>10}"
+        f"{'Gain (pp)':>12}"
+    )
+
+    for i, row in enumerate(ranked, start=1):
+
+        gain = (
+            row["recall@5"] - baseline
+        ) * 100
+
+        print(
+            f"{i:>5}"
+            f"{row['c']:>5}"
+            f"{row['alpha']:>8.0%}"
+            f"{row['candidate_recall']:>10.2%}"
+            f"{row['recall@5']:>12.2%}"
+            f"{row['hit@5']:>10.2%}"
+            f"{row['precision@5']:>10.2%}"
+            f"{row['mrr@5']:>10.2%}"
+            f"{row['ndcg@5']:>10.2%}"
+            f"{gain:>+12.2f}"
+        )
+
+    best = ranked[0]
+
+    print("\nBEST CONFIGURATION")
+
+    print(f"c: {best['c']}")
+    print(f"Alpha: {best['alpha']:.0%}")
+    print(f"Recall@5: {best['recall@5']:.2%}")
+
+
+def compute_rrf_grid_oracle(rows: list[dict]) -> float:
+
+    if not rows:
+        return 0.0
+
+    return mean(
+        max(
+            row["configurations"][str(c)][str(alpha)]["recall@5"]
+            for c in RRF_C_VALUES
+            for alpha in ALPHAS
+        )
+        for row in rows
+    )
+
+def test_rrf_grid_benchmark() -> None:
+
+    results = evaluate_rrf_grid()
+
+    rows = list(results.values())
+
+    supported = [
+        row for row in rows
+        if row["coverage_status"] == "supported"
+    ]
+
+    partial = [
+        row for row in rows
+        if row["coverage_status"] == "partial"
+    ]
+
+    groups = {
+        "supported": supported,
+        "partial": partial,
+        "all_evaluable": rows,
+    }
+
+    summaries = {}
+    rankings = {}
+    oracle_recalls = {}
+
+    for name, group in groups.items():
+
+        summary = summarize_rrf_grid(group)
+
+        summaries[name] = summary
+
+        rankings[name] = rank_rrf_configurations(summary)
+
+        oracle_recalls[name] = compute_rrf_grid_oracle(group)
+
+        print_rrf_grid(
+            name.upper(),
+            group,
+            summary,
+        )
+
+        print(
+            f"Oracle recall@5: "
+            f"{oracle_recalls[name]:.2%}"
+        )
+
+    categories = sorted({
+        row["category"] for row in supported
+    })
+
+    difficulties = sorted({
+        row["difficulty"] for row in supported
+    })
+
+    by_category = {
+        category: summarize_rrf_grid([
+            row for row in supported
+            if row["category"] == category
+        ])
+        for category in categories
+    }
+
+    by_difficulty = {
+        difficulty: summarize_rrf_grid([
+            row for row in supported
+            if row["difficulty"] == difficulty
+        ])
+        for difficulty in difficulties
+    }
+
+    output = {
+        "experiment": "weighted_rrf_grid",
+        "split": "development",
+        "c_values": list(RRF_C_VALUES),
+        "alphas": list(ALPHAS),
+        "candidate_k": 30,
+        "top_k": 5,
+        "configuration_count": (
+            len(RRF_C_VALUES) * len(ALPHAS)
+        ),
+        "summary": summaries,
+        "rankings": rankings,
+        "oracle_recalls": oracle_recalls,
+        "by_category": by_category,
+        "by_difficulty": by_difficulty,
+        "questions": results,
+    }
+
+    output_path = (
+        ROOT / "benchmark_results_rrf_grid_development.json"
+    )
+
+    with output_path.open("w", encoding="utf-8") as f:
+        json.dump(
+            output,
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+
+    print(f"\nResults saved to {output_path}")
+
+
 if __name__ == "__main__":
-    test_weighted_rrf_benchmark()
+    test_rrf_grid_benchmark()
+
+
+# if __name__ == "__main__":
+#     test_weighted_rrf_benchmark()
 
 # if __name__ == "__main__":
 
