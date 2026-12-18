@@ -2233,9 +2233,754 @@ def test_rrf_grid_benchmark() -> None:
 
     print(f"\nResults saved to {output_path}")
 
+def load_indexed_chunks() -> dict:
+
+    path = ROOT / "indexed_chunks.json"
+
+    with path.open(encoding="utf-8") as f:
+        chunks = json.load(f)
+
+    return {
+        chunk["chunk_id"]: {
+            "content": chunk["content"],
+            "metadata": chunk.get("metadata", {}),
+        }
+        for chunk in chunks
+    }
+
+def compute_rrf_scores(
+    vector_ids: list[str],
+    lexical_ids: list[str],
+    c: int = 10,
+) -> dict[str, float]:
+
+    scores = {}
+
+    for ids in (vector_ids, lexical_ids):
+
+        for rank, chunk_id in enumerate(ids, start=1):
+
+            scores[chunk_id] = (
+                scores.get(chunk_id, 0.0)
+                + 1 / (c + rank)
+            )
+
+    return scores
+
+def build_rank_mapping(
+    ranked_ids: list[str],
+) -> dict[str, int]:
+
+    return {
+        chunk_id: rank
+        for rank, chunk_id in enumerate(
+            ranked_ids,
+            start=1,
+        )
+    }
+
+def build_chunk_profile(
+    chunk_id: str,
+    expected: set[str],
+    indexed_chunks: dict,
+    vector_ranks: dict,
+    lexical_ranks: dict,
+    rrf_ranks: dict,
+    ce_ranks: dict,
+    rrf_scores: dict,
+    ce_scores: dict,
+) -> dict:
+
+    chunk = indexed_chunks[chunk_id]
+
+    return {
+        "chunk_id": chunk_id,
+
+        "is_expected": chunk_id in expected,
+
+        "title": chunk["metadata"].get("title"),
+
+        "content": chunk["content"],
+
+        "metadata": chunk["metadata"],
+
+        "ranks": {
+            "vector": vector_ranks.get(chunk_id),
+            "bm25": lexical_ranks.get(chunk_id),
+            "rrf": rrf_ranks.get(chunk_id),
+            "cross_encoder": ce_ranks.get(chunk_id),
+        },
+
+        "scores": {
+            "rrf": rrf_scores.get(chunk_id),
+            "cross_encoder": ce_scores.get(chunk_id),
+        },
+
+        "retrieved_by": {
+            "vector": chunk_id in vector_ranks,
+            "bm25": chunk_id in lexical_ranks,
+        },
+    }
+
+def analyze_ranking_errors(
+    ranked_ids: list[str],
+    scores: dict[str, float],
+    expected: set[str],
+    candidates: set[str],
+    profiles: dict,
+    top_k: int = 5,
+) -> dict:
+
+    selected_ids = ranked_ids[:top_k]
+
+    selected = set(selected_ids)
+
+    available_expected = expected & candidates
+
+    missed_expected = available_expected - selected
+
+    unavailable_expected = expected - candidates
+
+    cutoff_score = (
+        scores[selected_ids[-1]]
+        if selected_ids
+        else None
+    )
+
+    missed_profiles = []
+
+    for chunk_id in sorted(missed_expected):
+
+        profile = profiles[chunk_id]
+
+        missed_profiles.append({
+            **profile,
+
+            "score_gap_to_top_k": (
+                cutoff_score - scores[chunk_id]
+                if cutoff_score is not None
+                else None
+            ),
+        })
+
+    return {
+        "recall@5": (
+            len(selected & expected) / len(expected)
+        ),
+
+        "candidate_recall": (
+            len(available_expected) / len(expected)
+        ),
+
+        "ranking_loss": (
+            len(missed_expected) / len(expected)
+        ),
+
+        "expected_count": len(expected),
+
+        "expected_in_union_count": len(
+            available_expected
+        ),
+
+        "expected_in_top5_count": len(
+            selected & expected
+        ),
+
+        "ranking_error_count": len(
+            missed_expected
+        ),
+
+        "retrieval_error_count": len(
+            unavailable_expected
+        ),
+
+        "cutoff_score": cutoff_score,
+
+        "missed_expected_chunks": missed_profiles,
+
+        "unavailable_expected_chunk_ids": sorted(
+            unavailable_expected
+        ),
+
+        "top5_chunks": [
+            profiles[chunk_id]
+            for chunk_id in selected_ids
+        ],
+
+        "non_annotated_top5_chunks": [
+            profiles[chunk_id]
+            for chunk_id in selected_ids
+            if chunk_id not in expected
+        ],
+    }
+
+def evaluate_ranking_errors() -> dict:
+
+    path = ROOT / "cross_encoder_scores_development.json"
+
+    with path.open(encoding="utf-8") as f:
+        data = json.load(f)
+
+    indexed_chunks = load_indexed_chunks()
+
+    results = {}
+
+    for question_id, row in data["questions"].items():
+
+        expected = set(row["expected_chunk_ids"])
+
+        if not expected:
+            continue
+
+        vector_ids = row["vector_ids"][:CANDIDATE_K]
+
+        lexical_ids = row["lexical_ids"][:CANDIDATE_K]
+
+        candidate_ids = list(
+            dict.fromkeys(vector_ids + lexical_ids)
+        )
+
+        candidates = set(candidate_ids)
+
+        ce_scores = row["cross_encoder_scores"]
+
+        # Vérification de l'intégrité des données
+
+        if candidates != set(row["candidate_ids"]):
+            raise ValueError(
+                f"Candidate pool mismatch: {question_id}"
+            )
+
+        if candidates != set(ce_scores):
+            raise ValueError(
+                f"Cross-encoder scores mismatch: "
+                f"{question_id}"
+            )
+
+        missing_chunks = (
+            candidates | expected
+        ) - set(indexed_chunks)
+
+        if missing_chunks:
+            raise ValueError(
+                f"Unknown chunks for {question_id}: "
+                f"{missing_chunks}"
+            )
+
+        # Reconstruction du classement RRF
+
+        rrf_scores = compute_rrf_scores(
+            vector_ids,
+            lexical_ids,
+            c=RRF_C,
+        )
+
+        rrf_ids = sorted(
+            rrf_scores,
+            key=rrf_scores.get,
+            reverse=True,
+        )
+
+        # Reconstruction du classement cross-encoder
+
+        ce_ids = sorted(
+            candidate_ids,
+            key=ce_scores.get,
+            reverse=True,
+        )
+
+        # Construction des mappings de rangs
+
+        vector_ranks = build_rank_mapping(vector_ids)
+
+        lexical_ranks = build_rank_mapping(lexical_ids)
+
+        rrf_ranks = build_rank_mapping(rrf_ids)
+
+        ce_ranks = build_rank_mapping(ce_ids)
+
+        # Profil complet de chaque candidat
+
+        profiles = {
+            chunk_id: build_chunk_profile(
+                chunk_id=chunk_id,
+                expected=expected,
+                indexed_chunks=indexed_chunks,
+                vector_ranks=vector_ranks,
+                lexical_ranks=lexical_ranks,
+                rrf_ranks=rrf_ranks,
+                ce_ranks=ce_ranks,
+                rrf_scores=rrf_scores,
+                ce_scores=ce_scores,
+            )
+            for chunk_id in candidate_ids
+        }
+
+        # Analyse des deux méthodes
+
+        rrf_analysis = analyze_ranking_errors(
+            ranked_ids=rrf_ids,
+            scores=rrf_scores,
+            expected=expected,
+            candidates=candidates,
+            profiles=profiles,
+            top_k=TOP_K,
+        )
+
+        ce_analysis = analyze_ranking_errors(
+            ranked_ids=ce_ids,
+            scores=ce_scores,
+            expected=expected,
+            candidates=candidates,
+            profiles=profiles,
+            top_k=TOP_K,
+        )
+
+        # Comparaison des erreurs
+
+        rrf_missed = {
+            chunk["chunk_id"]
+            for chunk in rrf_analysis[
+                "missed_expected_chunks"
+            ]
+        }
+
+        ce_missed = {
+            chunk["chunk_id"]
+            for chunk in ce_analysis[
+                "missed_expected_chunks"
+            ]
+        }
+
+        results[question_id] = {
+            "question": row["question"],
+
+            "coverage_status": row["coverage_status"],
+
+            "category": row["category"],
+
+            "difficulty": row["difficulty"],
+
+            "candidate_count": len(candidates),
+
+            "expected_chunk_ids": sorted(expected),
+
+            "expected_chunks": [
+                profiles[chunk_id]
+                if chunk_id in candidates
+                else {
+                    "chunk_id": chunk_id,
+                    "is_expected": True,
+                    "present_in_union": False,
+                    **indexed_chunks[chunk_id],
+                }
+                for chunk_id in sorted(expected)
+            ],
+
+            "rrf": rrf_analysis,
+
+            "cross_encoder": ce_analysis,
+
+            "comparison": {
+                "missed_by_both": sorted(
+                    rrf_missed & ce_missed
+                ),
+
+                "recovered_by_cross_encoder": sorted(
+                    rrf_missed - ce_missed
+                ),
+
+                "recovered_by_rrf": sorted(
+                    ce_missed - rrf_missed
+                ),
+            },
+
+            "candidate_profiles": [
+                profiles[chunk_id]
+                for chunk_id in candidate_ids
+            ],
+        }
+
+    return results
+
+
+def summarize_ranking_errors(
+    rows: list[dict],
+    method: str,
+) -> dict:
+
+    if not rows:
+        return {}
+
+    missed_chunks = [
+        chunk
+        for row in rows
+        for chunk in row[method][
+            "missed_expected_chunks"
+        ]
+    ]
+
+    retrieval_origins = Counter()
+
+    for chunk in missed_chunks:
+
+        vector = chunk["retrieved_by"]["vector"]
+
+        bm25 = chunk["retrieved_by"]["bm25"]
+
+        if vector and bm25:
+            retrieval_origins["both"] += 1
+
+        elif vector:
+            retrieval_origins["vector_only"] += 1
+
+        elif bm25:
+            retrieval_origins["bm25_only"] += 1
+
+    mean_ranks = {}
+
+    for ranking in (
+        "vector",
+        "bm25",
+        "rrf",
+        "cross_encoder",
+    ):
+
+        ranks = [
+            chunk["ranks"][ranking]
+            for chunk in missed_chunks
+            if chunk["ranks"][ranking] is not None
+        ]
+
+        mean_ranks[ranking] = (
+            mean(ranks) if ranks else None
+        )
+
+    score_gaps = [
+        chunk["score_gap_to_top_k"]
+        for chunk in missed_chunks
+        if chunk["score_gap_to_top_k"] is not None
+    ]
+
+    return {
+        "question_count": len(rows),
+
+        "mean_candidate_count": mean(
+            row["candidate_count"]
+            for row in rows
+        ),
+
+        "candidate_recall": mean(
+            row[method]["candidate_recall"]
+            for row in rows
+        ),
+
+        "recall@5": mean(
+            row[method]["recall@5"]
+            for row in rows
+        ),
+
+        "ranking_loss": mean(
+            row[method]["ranking_loss"]
+            for row in rows
+        ),
+
+        "questions_with_ranking_errors": sum(
+            row[method]["ranking_error_count"] > 0
+            for row in rows
+        ),
+
+        "questions_with_retrieval_errors": sum(
+            row[method]["retrieval_error_count"] > 0
+            for row in rows
+        ),
+
+        "total_missed_expected_chunks": len(
+            missed_chunks
+        ),
+
+        "missed_chunk_retrieval_origins": dict(
+            retrieval_origins
+        ),
+
+        "mean_ranks_of_missed_chunks": mean_ranks,
+
+        "mean_score_gap_to_top5": (
+            mean(score_gaps)
+            if score_gaps
+            else None
+        ),
+    }
+
+
+def generate_ranking_error_report(
+    results: dict,
+) -> None:
+
+    lines = [
+        "# Ranking error analysis",
+        "",
+        "Development split — Supported questions",
+        "",
+    ]
+
+    for question_id, row in results.items():
+
+        if row["coverage_status"] != "supported":
+            continue
+
+        if not (
+            row["rrf"]["ranking_error_count"]
+            or row["cross_encoder"]["ranking_error_count"]
+        ):
+            continue
+
+        lines.extend([
+            "---",
+            "",
+            f"## {question_id} — {row['question']}",
+            "",
+            f"Category: {row['category']}",
+            f"Difficulty: {row['difficulty']}",
+            f"Candidates: {row['candidate_count']}",
+            "",
+        ])
+
+        for method in ("rrf", "cross_encoder"):
+
+            analysis = row[method]
+
+            if not analysis["ranking_error_count"]:
+                continue
+
+            lines.extend([
+                f"### {method.upper()}",
+                "",
+                f"Recall@5: {analysis['recall@5']:.2%}",
+                (
+                    f"Candidate recall: "
+                    f"{analysis['candidate_recall']:.2%}"
+                ),
+                "",
+                "#### Expected chunks missed",
+                "",
+            ])
+
+            for chunk in analysis[
+                "missed_expected_chunks"
+            ]:
+
+                lines.extend([
+                    f"**{chunk['title']}**",
+                    "",
+                    f"Chunk ID: {chunk['chunk_id']}",
+                    "",
+                    f"Ranks: {chunk['ranks']}",
+                    "",
+                    f"Scores: {chunk['scores']}",
+                    "",
+                    (
+                        f"Gap to top 5: "
+                        f"{chunk['score_gap_to_top_k']}"
+                    ),
+                    "",
+                    chunk["content"],
+                    "",
+                ])
+
+            lines.extend([
+                "#### Retrieved top 5",
+                "",
+            ])
+
+            for rank, chunk in enumerate(
+                analysis["top5_chunks"],
+                start=1,
+            ):
+
+                status = (
+                    "EXPECTED"
+                    if chunk["is_expected"]
+                    else "NON-ANNOTATED"
+                )
+
+                lines.extend([
+                    (
+                        f"**Rank {rank} — "
+                        f"{chunk['title']} — {status}**"
+                    ),
+                    "",
+                    f"Chunk ID: {chunk['chunk_id']}",
+                    "",
+                    f"Ranks: {chunk['ranks']}",
+                    "",
+                    f"Scores: {chunk['scores']}",
+                    "",
+                    chunk["content"],
+                    "",
+                ])
+
+    output_path = (
+        ROOT / "ranking_error_report_development.md"
+    )
+
+    output_path.write_text(
+        "\n".join(lines),
+        encoding="utf-8",
+    )
+
+    print(f"Report saved to {output_path}")
+
+
+
+def test_ranking_error_analysis() -> None:
+
+    results = evaluate_ranking_errors()
+
+    rows = list(results.values())
+
+    supported = [
+        row for row in rows
+        if row["coverage_status"] == "supported"
+    ]
+
+    partial = [
+        row for row in rows
+        if row["coverage_status"] == "partial"
+    ]
+
+    methods = ("rrf", "cross_encoder")
+
+    groups = {
+        "supported": supported,
+        "partial": partial,
+        "all_evaluable": rows,
+    }
+
+    summaries = {
+        name: {
+            method: summarize_ranking_errors(
+                group,
+                method,
+            )
+            for method in methods
+        }
+        for name, group in groups.items()
+    }
+
+    categories = sorted({
+        row["category"] for row in supported
+    })
+
+    difficulties = sorted({
+        row["difficulty"] for row in supported
+    })
+
+    by_category = {
+        category: {
+            method: summarize_ranking_errors(
+                [
+                    row for row in supported
+                    if row["category"] == category
+                ],
+                method,
+            )
+            for method in methods
+        }
+        for category in categories
+    }
+
+    by_difficulty = {
+        difficulty: {
+            method: summarize_ranking_errors(
+                [
+                    row for row in supported
+                    if row["difficulty"] == difficulty
+                ],
+                method,
+            )
+            for method in methods
+        }
+        for difficulty in difficulties
+    }
+
+    comparison = {
+        key: sum(
+            len(row["comparison"][key])
+            for row in supported
+        )
+        for key in (
+            "missed_by_both",
+            "recovered_by_cross_encoder",
+            "recovered_by_rrf",
+        )
+    }
+
+    output = {
+        "experiment": "ranking_error_analysis",
+
+        "split": "development",
+
+        "candidate_k": CANDIDATE_K,
+
+        "top_k": TOP_K,
+
+        "rrf_c": RRF_C,
+
+        "summary": summaries,
+
+        "comparison": comparison,
+
+        "by_category": by_category,
+
+        "by_difficulty": by_difficulty,
+
+        "questions": results,
+    }
+
+    output_path = (
+        ROOT
+        / "benchmark_results_ranking_errors_development.json"
+    )
+
+    with output_path.open("w", encoding="utf-8") as f:
+
+        json.dump(
+            output,
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+
+    print("\nSUPPORTED QUESTIONS\n")
+
+    print(
+        json.dumps(
+            summaries["supported"],
+            indent=2,
+        )
+    )
+
+    print("\nCOMPARISON\n")
+
+    print(
+        json.dumps(
+            comparison,
+            indent=2,
+        )
+    )
+
+    print(f"\nResults saved to {output_path}")
+
+    generate_ranking_error_report(results)
+
 
 if __name__ == "__main__":
-    test_rrf_grid_benchmark()
+    test_ranking_error_analysis()
+
+
+# if __name__ == "__main__":
+#     test_rrf_grid_benchmark()
 
 
 # if __name__ == "__main__":
