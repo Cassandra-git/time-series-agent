@@ -29,6 +29,8 @@ TOP_K = 5
 CANDIDATE_K = 30
 CANDIDATE_DEPTHS = (5, 10, 15, 20, 30)
 
+ALPHAS = (0.10, 0.25, 0.50, 0.70, 0.80)
+
 RRF_C = 10
 
 CE_METRICS = (
@@ -40,26 +42,28 @@ CE_METRICS = (
     "candidate_recall",
     "candidate_count",
 )
+
+
 ROOT = Path(__file__).resolve().parent
 
 METHODS = ("vector", "lexical", "hybrid")
 
-METRICS = (
-    "recall@1",
-    "recall@3",
-    "recall@5",
-    "recall@10",
-    "recall@15",
-    "recall@20",
-    "recall@30",
-    "recall_final",
-    "precision@5",
-    "hit@5",
-    "mrr@5",
-    "ndcg@5",
-    "documents",
-    "latency_ms",
-)
+# METRICS = (
+#     "recall@1",
+#     "recall@3",
+#     "recall@5",
+#     "recall@10",
+#     "recall@15",
+#     "recall@20",
+#     "recall@30",
+#     "recall_final",
+#     "precision@5",
+#     "hit@5",
+#     "mrr@5",
+#     "ndcg@5",
+#     "documents",
+#     "latency_ms",
+# )
 
 
 def evaluate(documents, expected):
@@ -1642,11 +1646,273 @@ def test_cross_encoder_depth_benchmark():
     return output
 
 
+def weighted_reciprocal_rank_fusion(
+    vectors_ids: list[str],
+    lexical_ids: list[str],
+    alpha: float = 0.5,
+    c: int = 10,
+) -> list[str]:
+
+    if not 0 <= alpha <= 1:
+        raise ValueError("Alpha must be between 0 and 1")
+
+    if c <= 0:
+        raise ValueError("c must be positive")
+
+    scores = {}
+
+    for i, chunk_id in enumerate(vectors_ids):
+        scores[chunk_id] = (
+            scores.get(chunk_id, 0)
+            + (1 - alpha) / (c + i + 1)
+        )
+
+    for i, chunk_id in enumerate(lexical_ids):
+        scores[chunk_id] = (
+            scores.get(chunk_id, 0)
+            + alpha / (c + i + 1)
+        )
+
+    return sorted(
+        scores,
+        key=scores.get,
+        reverse=True,
+    )
+
+
+def evaluate_weighted_rrf() -> dict:
+
+    path = ROOT / "cross_encoder_scores_development.json"
+
+    with path.open(encoding="utf-8") as f:
+        data = json.load(f)
+
+    results = {}
+
+    for question_id, row in data["questions"].items():
+
+        expected = set(row["expected_chunk_ids"])
+
+        if not expected:
+            continue
+
+        vector_ids = row["vector_ids"][:CANDIDATE_K]
+        lexical_ids = row["lexical_ids"][:CANDIDATE_K]
+
+        candidates = set(vector_ids) | set(lexical_ids)
+
+        candidate_recall = (
+            len(candidates & expected) / len(expected)
+        )
+
+        configurations = {}
+
+        for alpha in ALPHAS:
+
+            ranked_ids = weighted_reciprocal_rank_fusion(
+                vectors_ids=vector_ids,
+                lexical_ids=lexical_ids,
+                alpha=alpha,
+                c=RRF_C,
+            )
+
+            # Vérification de la conservation des candidats
+            if set(ranked_ids) != candidates:
+                raise ValueError(
+                    f"Candidate pool changed for {question_id}"
+                )
+
+            retrieved_ids = ranked_ids[:TOP_K]
+
+            metrics = evaluate_ids(
+                retrieved_ids,
+                expected,
+            )
+
+            configurations[str(alpha)] = {
+                **metrics,
+                "candidate_recall": candidate_recall,
+                "candidate_count": len(candidates),
+                "retrieved_chunk_ids": retrieved_ids,
+                "missing_at_5": sorted(
+                    expected - set(retrieved_ids)
+                ),
+            }
+
+        results[question_id] = {
+            "question": row["question"],
+            "coverage_status": row["coverage_status"],
+            "category": row["category"],
+            "difficulty": row["difficulty"],
+            "expected_chunk_ids": sorted(expected),
+            "configurations": configurations,
+        }
+
+    return results
+
+
+def summarize_weighted_rrf(rows: list[dict]) -> dict:
+
+    if not rows:
+        return {}
+
+    summary = {}
+
+    for alpha in ALPHAS:
+
+        key = str(alpha)
+
+        summary[key] = {
+            metric: mean(
+                row["configurations"][key][metric]
+                for row in rows
+            )
+            for metric in CE_METRICS
+        }
+
+    return summary
+
+
+def print_weighted_rrf_summary(
+    title: str,
+    rows: list[dict],
+    summary: dict,
+) -> None:
+
+    print(f"\n{title}")
+    print(f"Questions: {len(rows)}")
+
+    if not summary:
+        return
+
+    baseline = summary["0.5"]["recall@5"]
+
+    print(
+        f"{'Alpha':>7}"
+        f"{'Cand.R':>10}"
+        f"{'Recall@5':>12}"
+        f"{'Hit@5':>10}"
+        f"{'Prec@5':>10}"
+        f"{'MRR@5':>10}"
+        f"{'nDCG@5':>10}"
+        f"{'Gain (pp)':>12}"
+    )
+
+    for alpha in ALPHAS:
+
+        metrics = summary[str(alpha)]
+
+        gain = (
+            metrics["recall@5"] - baseline
+        ) * 100
+
+        print(
+            f"{alpha:>7.2f}"
+            f"{metrics['candidate_recall']:>10.2%}"
+            f"{metrics['recall@5']:>12.2%}"
+            f"{metrics['hit@5']:>10.2%}"
+            f"{metrics['precision@5']:>10.2%}"
+            f"{metrics['mrr@5']:>10.2%}"
+            f"{metrics['ndcg@5']:>10.2%}"
+            f"{gain:>+12.2f}"
+        )
+
+def test_weighted_rrf_benchmark() -> None:
+
+    results = evaluate_weighted_rrf()
+
+    rows = list(results.values())
+
+    supported = [
+        row for row in rows
+        if row["coverage_status"] == "supported"
+    ]
+
+    partial = [
+        row for row in rows
+        if row["coverage_status"] == "partial"
+    ]
+
+    groups = {
+        "supported": supported,
+        "partial": partial,
+        "all_evaluable": rows,
+    }
+
+    summaries = {}
+
+    for name, group in groups.items():
+
+        summary = summarize_weighted_rrf(group)
+
+        summaries[name] = summary
+
+        print_weighted_rrf_summary(
+            name.upper(),
+            group,
+            summary,
+        )
+
+    categories = sorted({
+        row["category"] for row in supported
+    })
+
+    difficulties = sorted({
+        row["difficulty"] for row in supported
+    })
+
+    by_category = {
+        category: summarize_weighted_rrf([
+            row for row in supported
+            if row["category"] == category
+        ])
+        for category in categories
+    }
+
+    by_difficulty = {
+        difficulty: summarize_weighted_rrf([
+            row for row in supported
+            if row["difficulty"] == difficulty
+        ])
+        for difficulty in difficulties
+    }
+
+    output = {
+        "experiment": "weighted_rrf",
+        "split": "development",
+        "c": RRF_C,
+        "alphas": list(ALPHAS),
+        "candidate_k": CANDIDATE_K,
+        "top_k": TOP_K,
+        "summary": summaries,
+        "by_category": by_category,
+        "by_difficulty": by_difficulty,
+        "questions": results,
+    }
+
+    output_path = (
+        ROOT / "benchmark_results_weighted_rrf_development.json"
+    )
+
+    with output_path.open("w", encoding="utf-8") as f:
+        json.dump(
+            output,
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+
+    print(f"\nResults saved to {output_path}")
+
+
 if __name__ == "__main__":
+    test_weighted_rrf_benchmark()
 
-    #generate_cross_encoder_cache()
+# if __name__ == "__main__":
 
-    test_cross_encoder_depth_benchmark()
+#     #generate_cross_encoder_cache()
+
+#     test_cross_encoder_depth_benchmark()
 
 # if __name__ == "__main__":
 #     test_cross_encoder_benchmark()
