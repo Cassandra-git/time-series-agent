@@ -20,6 +20,7 @@ from langgraph.types import Command, interrupt
 from services.data_loader import SUPPORTED_FORMATS, convert_to_parquet
 from services.data_loader import inspect_dataset as audit_dataset
 from tools import analysis_tools
+from tools.analytics_tools import analyze_trend, compare_periods, detect_anomalies
 from tools.visualisation_tools import (
     plot_boxplot_tool,
     plot_correlation_heatmap_tool,
@@ -210,6 +211,9 @@ def make_agent_tools(processed_dir: str) -> list:
         clean_dataset,
         describe_column,
         describe_period,
+        detect_anomalies,
+        analyze_trend,
+        compare_periods,
         plot_time_series,
         plot_histogram,
         plot_boxplot,
