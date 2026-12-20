@@ -7,13 +7,28 @@ from contextlib import closing
 from pathlib import Path
 from uuid import uuid4
 from httpx import ConnectError, TimeoutException
+from langgraph.checkpoint.sqlite import SqliteSaver
 
 from agent.builder import AgentSession, build_agent
 from agent.config import Settings
 
 HISTORY_DB = Path(__file__).resolve().parents[1] / "runtime" / "ui_history.sqlite3"
 
+CHECKPOINT_DB = HISTORY_DB.with_name("agent_checkpoints.sqlite3")
+
 SAMPLE_DATASET = HISTORY_DB.parent.parent / "datasets" / "sample" / "ASE4.csv"
+
+@st.cache_resource
+def get_checkpointer():
+    CHECKPOINT_DB.parent.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(
+        CHECKPOINT_DB,
+        timeout=5.0,
+        check_same_thread=False,
+    )
+    checkpointer = SqliteSaver(connection)
+    checkpointer.setup()
+    return checkpointer
 
 
 def get_agent_session(conversation_id):
@@ -22,10 +37,11 @@ def get_agent_session(conversation_id):
     if conversation_id not in sessions:
         settings = Settings.from_env()
         session = AgentSession(
-            build_agent(settings),
+            build_agent(settings, checkpointer=get_checkpointer()),
             settings,
             thread_id=conversation_id,
         )
+
         source_path = next(
             (
                 message["path"]
@@ -34,7 +50,11 @@ def get_agent_session(conversation_id):
             ),
             str(SAMPLE_DATASET),
         )
-        session.load_dataset(source_path)
+
+        state = session.state
+        if not state.get("dataset_path") or state.get("source_path") != source_path:
+            session.load_dataset(source_path)
+
         sessions[conversation_id] = session
 
     return sessions[conversation_id]
@@ -80,6 +100,7 @@ def save_conversation(conversation_id, messages):
         )
 
 def delete_conversation(conversation_id):
+    get_checkpointer().delete_thread(conversation_id)
     with closing(sqlite3.connect(HISTORY_DB)) as connection, connection:
         connection.execute(
             "DELETE FROM conversations WHERE id = ?",
