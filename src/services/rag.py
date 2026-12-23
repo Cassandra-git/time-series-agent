@@ -1,4 +1,9 @@
-"""PDF indexing and retrieval for the C-MAPSS project."""
+"""C-MAPSS knowledge base: sensor metadata, indexing and retrieval.
+
+Build the persistent Chroma index from Markdown fiches; retrieve candidates
+with vector similarity and BM25, then fuse ranks using RRF. Return Documents
+without invoking a conversational LLM. Legacy helpers are retained for tests.
+"""
 
 import hashlib
 from pathlib import Path
@@ -10,9 +15,10 @@ import numpy as np
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-from langchain_ollama import OllamaEmbeddings, ChatOllama
+from langchain_ollama import OllamaEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from rank_bm25 import BM25Okapi
+
 
 from docling.document_converter import (
     DocumentConverter,
@@ -23,6 +29,8 @@ from docling.datamodel.pipeline_options import (
     PdfPipelineOptions,
     TableFormerMode
 )
+from functools import lru_cache
+from collections.abc import Callable
 
 from agent.config import Settings
 
@@ -335,10 +343,10 @@ SENSORS = {
 }
 
 
-
+# --- Optional historical PDF extraction ---
 
 def create_pdf_converter() -> DocumentConverter:
-
+    """Configure the optional legacy Docling PDF extractor; not used by Markdown indexing."""
     pipeline_options = PdfPipelineOptions()
 
     pipeline_options.artifacts_path = Path(settings.docling_artifacts_path)
@@ -350,7 +358,6 @@ def create_pdf_converter() -> DocumentConverter:
         TableFormerMode.ACCURATE
     )
 
-    
 
     pipeline_options.do_formula_enrichment = False
     pipeline_options.do_code_enrichment = False
@@ -369,12 +376,11 @@ def create_pdf_converter() -> DocumentConverter:
     )
 
 
- 
-
 pdf_converter = None
 
 
 def get_pdf_converter() -> DocumentConverter:
+    """Reuse the optional PDF converter instead of rebuilding it for each file."""
     global pdf_converter
 
     if pdf_converter is None:
@@ -383,7 +389,7 @@ def get_pdf_converter() -> DocumentConverter:
     return pdf_converter
 
 def load_pdf_file(file_path: str) -> list[Document]:
-
+    """Extract one Document per nonempty PDF page with zero-based page metadata (legacy)."""
     print("Début de la conversion Docling...", flush=True)
     result = get_pdf_converter().convert(file_path)
     print("Conversion Docling terminée.", flush=True)
@@ -412,17 +418,12 @@ def load_pdf_file(file_path: str) -> list[Document]:
             )
 
     return documents
-    
 
 
-# def prepare_documents(file_path: str) -> list[Document]:
-
-#     return load_pdf_file(file_path)
-
-
+# --- Vector store and collection maintenance ---
 
 def get_vector_store():
-    """Open the same persistent Chroma collection for indexing and searching."""
+    """Open the persistent Chroma collection shared by indexing and retrieval."""
     return Chroma(
         collection_name=settings.chroma_collection_name,
         persist_directory=settings.chroma_db_path,
@@ -431,109 +432,33 @@ def get_vector_store():
 
 
 def clear_collection(confirm=False):
-    """ Remove only the RAG collection, after explicit confirmation."""
+    """Delete only the configured RAG collection after explicit confirmation."""
     if not confirm:
         raise ValueError("Pass confirm=True to delete the collection.")
     client = chromadb.PersistentClient(path=settings.chroma_db_path)
     if settings.chroma_collection_name in [item.name for item in client.list_collections()]:
         client.delete_collection(settings.chroma_collection_name)
+        build_bm25_index.cache_clear()
         print("Collection deleted:", settings.chroma_collection_name)
     else:
         print("Collection does not exist.")
 
 
-
 def document_id(doc):
-    """Make a repeatable ID so re-indexing does not create duplicate chunks."""
+    """Compute the legacy content-and-metadata hash; active indexing uses path, rank and text."""
     text = f"{doc.metadata}|{doc.page_content}"
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def get_retriever(k: int = settings.rag_top_k):
+    """Expose vector-only retrieval for baseline tests and debugging."""
+    return get_vector_store().as_retriever(search_kwargs={"k": k})
 
-# def create_embeddings(
-#     folder_path: str = settings.rag_documents_path
-# ) -> None:
 
-#     vector_store = get_vector_store()
-
-#     splitter = RecursiveCharacterTextSplitter(
-#         chunk_size=settings.rag_chunk_size,
-#         chunk_overlap=settings.rag_chunk_overlap
-#     )
-
-#     pdf_files = sorted(Path(folder_path).rglob("*.pdf"))
-
-#     if not pdf_files:
-#         print("Aucun PDF trouvé.")
-#         return
-
-#     for pdf_path in pdf_files:
-
-#         print(f"\nIndexation : {pdf_path.name}", flush=True)
-
-#         print("Début de l'extraction...", flush=True)
-#         documents = load_pdf_file(str(pdf_path))
-#         print("Extraction terminée.", flush=True)
-
-#         if not documents:
-#             print("Aucun contenu extrait.")
-#             continue
-
-#         print("Début du chunking...", flush=True)
-#         chunks = splitter.split_documents(documents)
-#         print("Chunking terminé.", flush=True)
-
-#         if not chunks:
-#             print("Aucun chunk généré.")
-#             continue
-
-        
-#         relative_path = pdf_path.relative_to(
-#             Path(folder_path)
-#         ).as_posix()
-
-#         ids = [
-#             hashlib.sha256(
-#                 f"{relative_path}:{i}:{chunk.page_content}".encode("utf-8")
-#             ).hexdigest()
-#             for i, chunk in enumerate(chunks)
-#         ]
-
-        
-#         existing_ids = set(
-#             vector_store.get(ids=ids, include=[])["ids"]
-#         )
-
-#         pending = [
-#             (chunk, chunk_id)
-#             for chunk, chunk_id in zip(chunks, ids)
-#             if chunk_id not in existing_ids
-#         ]
-
-#         print(f"Nombre de chunks : {len(chunks)}")
-#         print(f"Déjà indexés : {len(existing_ids)}")
-#         print(f"Restant à indexer : {len(pending)}")
-
-       
-#         for i in range(0, len(pending), 10):
-
-#             batch = pending[i:i + 10]
-
-#             vector_store.add_documents(
-#                 documents=[chunk for chunk, _ in batch],
-#                 ids=[chunk_id for _, chunk_id in batch]
-#             )
-
-#             print(
-#                 f"Progression : "
-#                 f"{min(i + 10, len(pending))}/{len(pending)}"
-#             )
-
-#         print(f"Indexation terminée : {pdf_path.name}")
-
+# --- Documented sensor metadata access ---
 
 def enrich_query(question: str) -> str:
-    """Enrich a question with documented C-MAPSS metadata."""
+    """Append known sensor definitions, locations and physical concepts without calling an LLM."""
 
     sensor_informations = []
 
@@ -573,59 +498,13 @@ def enrich_query(question: str) -> str:
         + "\n".join(sensor_informations)
     )
 
-def get_retriever(k: int = settings.rag_top_k):
-    """Return the five most similar chunks by default, without calling Qwen."""
-    return get_vector_store().as_retriever(search_kwargs={"k": k})
-
-
-
-# def test_retrieval(question, k=settings.rag_top_k):
-#     """Print retrieved chunks and distances to evaluate retrieval without an LLM"""
-#     results = get_vector_store().similarity_search_with_score(question, k=k)
-#     for rank, (doc, distance) in enumerate(results, start=1):
-#         source = Path(doc.metadata.get("source", "")).name
-#         page = doc.metadata.get("page", 0) + 1
-#         print(f"\n{rank}. {source} | page {page} | "
-#               f"{doc.metadata.get('type')} | distance {distance:.4f}")
-#         print(f"Chunk length: {len(doc.page_content)}")
-#         print(doc.page_content)
-#     return [doc for doc, _ in results]
-
-
-
-def answer_with_rag(question, file_name=None):
-    """Optionally generate a sourced explanation using Qwen and retrieved documents"""
-    documents = get_retriever().invoke(question)
-    if file_name:
-        documents = [doc for doc in documents
-                     if Path(doc.metadata.get("source", "")).name == Path(file_name).name]
-    if not documents:
-        return "Aucun passage documentaire trouvé."
-
-    context = "\n\n".join(
-        f"Source: {Path(doc.metadata['source']).name}, "
-        f"page: {doc.metadata['page'] + 1}, type: {doc.metadata['type']}\n"
-        f"{doc.page_content}"
-        for doc in documents
-    )
-    prompt = (
-        "Tu es un assistant spécialisé dans les moteurs turbofans et C-MAPSS. "
-        "Utilise les documents fournis, cite leurs sources et pages, "
-        "précise les hypothèses et ne confonds pas observation et causalité. "
-        "Si les sources ne suffisent pas, dis-le.\n\n"
-        f"Documents:\n{context}\n\nQuestion: {question}"
-    )
-    llm = ChatOllama(
-    model=settings.ollama_model,
-    base_url=settings.ollama_host
-)
-    return str(llm.invoke(prompt).content)
-
 def normalize_sensor_name(name: str) -> str:
+    """Normalize a sensor identifier for case-insensitive lookup."""
     return name.strip().casefold()
 
 
 def get_sensor_definitions(sensors: list[str]) -> dict:
+    """Return documented metadata for recognized sensor identifiers; omit unknown ones."""
     return_dict={}
     for sensor in sensors:
         for key in SENSORS:
@@ -636,59 +515,10 @@ def get_sensor_definitions(sensors: list[str]) -> dict:
     return return_dict
 
 
-def rewrite_query(question: str) -> str:
-    """Rewrite an enriched question into a technical search query."""
-
-    llm = ChatOllama(
-        model=settings.ollama_model,
-        base_url=settings.ollama_host,
-        temperature=0,
-        reasoning=False,
-        num_ctx=settings.num_ctx
-    )
-
-    prompt = f"""
-You are a technical search query reformulation assistant
-specialized in turbofan engines and C-MAPSS data.
-
-Your task is to reformulate the provided question into a
-precise scientific search query for a vector database.
-
-Rules:
-- Always write the search query in English.
-- Replace sensor identifiers with their full physical definitions
-  when these definitions are provided.
-- Use relevant physical quantities, components and concepts
-  from the provided metadata.
-- Preserve the original meaning of the question.
-- Do not invent sensor definitions or physical relationships.
-- Do not introduce unsupported causal assumptions.
-- Do not answer the question.
-- Return only the reformulated search query.
-
-Example:
-
-Input:
-What is the difference between P30 and Ps30?
-Physical context:
-P30: High pressure compressor outlet total pressure.
-Ps30: High pressure compressor outlet static pressure.
-
-Output:
-Difference between total pressure and static pressure
-at the high-pressure compressor outlet of a turbofan engine.
-
-Question to reformulate:
-{question}
-"""
-
-    response = llm.invoke(prompt)
-
-    return response.content.strip()
-
+# --- Markdown indexing ---
 
 def load_markdown_file(file_path: str) -> list[Document]:
-
+    """Load one fiche, preserve scalar front matter and exclude the trailing source section from searchable text."""
     documents = []
     metadata = {}
     content_lines = []
@@ -730,23 +560,8 @@ def load_markdown_file(file_path: str) -> list[Document]:
     return documents
 
 
-# def test_load_markdown_file(file_path: str):
-
-#     documents = load_markdown_file(file_path)
-
-#     print(f"Number of documents: {len(documents)}")
-
-#     for doc in documents:
-#         print("\n--- CONTENT ---")
-#         print(doc.page_content)
-
-#         print("\n--- METADATA ---")
-#         for key, value in doc.metadata.items():
-#             print(f"{key}: {value} | Type: {type(value).__name__}")
-
-
 def prepare_documents(file_path: str) -> list[Document]:
-
+    """Load a Markdown fiche through the current indexing entry point."""
     return load_markdown_file(file_path)
 
 
@@ -755,7 +570,7 @@ def create_embeddings(
         Path(settings.rag_documents_path) / "knowledge_base"
     )
 ) -> None:
-
+    """Split fiches, prepend titles and index only missing stable chunk IDs in Chroma."""
     vector_store = get_vector_store()
 
     splitter = RecursiveCharacterTextSplitter(
@@ -846,10 +661,14 @@ def create_embeddings(
 
         print(f"Indexation terminée : {file.name}")
 
+    # The lexical index must reflect all newly indexed chunks.
+    build_bm25_index.cache_clear()
 
-import re
+
+# --- BM25 lexical retrieval ---
 
 def tokenize(text: str) -> list[str]:
+    """Tokenize BM25 input while preserving known sensor identifiers."""
     lexical_list = []
     sensors = {sensor.lower() for sensor in SENSORS}
 
@@ -870,23 +689,18 @@ def tokenize(text: str) -> list[str]:
     return lexical_list
 
 
-
-import numpy as np
-from rank_bm25 import BM25Okapi
-from langchain_core.documents import Document
-
-
+@lru_cache(maxsize=1)
 def build_bm25_index():
-    """Build the lexical index from the ChromaDB corpus."""
+    """Cache BM25 and its aligned Chroma IDs, texts and metadata until reindexing."""
 
     data = get_vector_store().get(
         include=["documents", "metadatas"]
     )
 
-    corpus = []
-
-    for passage in data["documents"]:
-        corpus.append(tokenize(passage))
+    corpus = [
+        tokenize(passage)
+        for passage in data["documents"]
+    ]
 
     if not corpus or not any(corpus):
         raise ValueError("The lexical corpus is empty.")
@@ -902,7 +716,7 @@ def lexical_search(
     bm25,
     data
 ) -> list[tuple[Document, float, float]]:
-    """Retrieve the k most relevant lexical passages."""
+    """Return up to k lexical Documents with BM25 score and query-token coverage."""
 
     passages_concerned = []
 
@@ -924,7 +738,6 @@ def lexical_search(
             metadata=data["metadatas"][p]
         )
 
-        
 
         passages_concerned.append(
             (document, float(scores[p]), coverage)
@@ -936,8 +749,8 @@ def lexical_search(
     return passages_concerned
 
 
-def lexical_coverage(query_tokens: list[str],document_freqs: dict[str, int]) -> float:
-
+def lexical_coverage(query_tokens: list[str], document_freqs: dict[str, int]) -> float:
+    """Return the percentage of distinct query tokens present in a document."""
     set_q = set(query_tokens)
     set_doc_freq = set(document_freqs)
 
@@ -949,16 +762,14 @@ def lexical_coverage(query_tokens: list[str],document_freqs: dict[str, int]) -> 
     return (count / len(set_q)) * 100
 
 
-from langchain_core.documents import Document
-
-
+# --- Historical hybrid baseline (benchmark only) ---
 
 def hybrid_search(
     question: str,
     bm25,
     data
 ) -> list[Document]:
-    """Retrieve passages using vector search and conditional lexical enrichment."""
+    """Legacy hybrid baseline: three vector candidates plus conditional lexical enrichment."""
 
     selected_documents = []
     selected_ids = set()
@@ -1008,3 +819,153 @@ def hybrid_search(
             lexical_count += 1
 
     return selected_documents
+
+
+# --- Production hybrid retrieval: vector + BM25 + RRF ---
+
+def reciprocal_rank_fusion(vectors_ids: list[str],lexical_ids: list[str],c: int = 10) -> list[str]:
+    """Fuse ranked chunk IDs by summing 1/(c + rank) across the two retrieval lists."""
+    if c <= 0:
+        raise ValueError("c must be strictly positive")
+
+    scores: dict[str, float] = {}
+
+    for ranked_ids in (vectors_ids, lexical_ids):
+        for rank, chunk_id in enumerate(ranked_ids, start=1):
+            scores[chunk_id] = (
+                scores.get(chunk_id, 0.0)
+                + 1 / (c + rank)
+            )
+
+    return sorted(
+        scores,
+        key=scores.__getitem__,
+        reverse=True,
+    )
+
+
+def get_chunk_id(document: Document) -> str:
+    """Return a Chroma chunk identifier or fail on an unidentifiable document."""
+    if document.id is None:
+        raise ValueError("Document has no chunk identifier")
+
+    return document.id
+
+CANDIDATE_K = 30
+MAX_RAG_TOP_K = 5
+RRF_C = 10
+
+
+def retrieve_scientific_knowledge(question: str,top_k: int = 5) -> list[Document]:
+    """Rank the union of 30 vector and 30 BM25 candidates by RRF (c=10); return at most five Documents."""
+    question = question.strip()
+
+    if not question:
+        return []
+
+    if top_k <= 0:
+        raise ValueError("top_k must be strictly positive")
+
+    top_k = min(top_k, MAX_RAG_TOP_K)
+
+    # 1. Retrieve the lexical index and corpus
+    bm25, data = build_bm25_index()
+
+    # 2. Retrieve lexical candidates
+    lexical_passages = lexical_search(
+        question=question,
+        k=CANDIDATE_K,
+        bm25=bm25,
+        data=data,
+    )
+
+    # 3. Retrieve vector candidates
+    vectorial_passages = (
+        get_vector_store()
+        .similarity_search_with_score(
+            question,
+            k=CANDIDATE_K,
+        )
+    )
+
+    # 4. Extract documents
+    vectorial_docs = [
+        doc for doc, _ in vectorial_passages
+    ]
+
+    lexical_docs = [
+        doc for doc, _, _ in lexical_passages
+    ]
+
+    # 5. Extract ranked identifiers
+    vectors_ids = [
+        get_chunk_id(doc)
+        for doc in vectorial_docs
+    ]
+
+    lexical_ids = [
+        get_chunk_id(doc)
+        for doc in lexical_docs
+    ]
+
+    # 6. Build the candidate union
+    documents_by_id = {
+        get_chunk_id(doc): doc
+        for doc in vectorial_docs + lexical_docs
+    }
+
+    # 7. Rank candidates using RRF
+    ranked_ids = reciprocal_rank_fusion(
+        vectors_ids=vectors_ids,
+        lexical_ids=lexical_ids,
+        c=RRF_C,
+    )
+
+    # 8. Return the best five documents
+    return [
+        documents_by_id[chunk_id]
+        for chunk_id in ranked_ids[:top_k]
+    ]
+
+
+# --- Legacy document/token-budget experiments (not used by AgentSession) ---
+
+def deduplicate_documents(documents: list[Document]) -> list[Document]:
+    """Keep the first occurrence of each chunk ID in a list of Documents."""
+    unique_documents: dict[str, Document] = {}
+
+    for document in documents:
+        chunk_id = get_chunk_id(document)
+
+        if chunk_id not in unique_documents:
+            unique_documents[chunk_id] = document
+
+    return list(unique_documents.values())
+
+
+def format_scientific_context(documents: list[Document]) -> str:
+    """Render full Documents for the older token-budget experiments; not used by the agent."""
+    sections = []
+
+    for document in documents:
+
+        metadata = document.metadata
+
+        chunk_id = get_chunk_id(document)
+        title = metadata.get("title", "Unknown")
+        path = metadata.get("relative_path", "Unknown")
+        sources = metadata.get("sources", "Not available")
+
+        section = (
+            f"Chunk ID: {chunk_id}\n"
+            f"Title: {title}\n"
+            f"Document path: {path}\n"
+            f"Sources: {sources}\n"
+            f"Content:\n{document.page_content}"
+        )
+
+        sections.append(section)
+
+    return "\n\n---\n\n".join(sections)
+
+

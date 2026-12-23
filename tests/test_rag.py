@@ -670,61 +670,61 @@ def test_indexation_idempotence():
     print("\nTest réussi.")
 
 
-def test_retrieval(question, k=settings.rag_top_k):
-    """Evaluate knowledge base retrieval without an LLM."""
+# def test_retrieval(question, k=settings.rag_top_k):
+#     """Evaluate knowledge base retrieval without an LLM."""
 
-    print("\n" + "=" * 80)
-    print(f"Question : {question}")
-    print(f"Top K : {k}")
-    print("=" * 80)
+#     print("\n" + "=" * 80)
+#     print(f"Question : {question}")
+#     print(f"Top K : {k}")
+#     print("=" * 80)
 
-    results = get_vector_store().similarity_search_with_score(
-        question, k=k
-    )
+#     results = get_vector_store().similarity_search_with_score(
+#         question, k=k
+#     )
 
-    for rank, (doc, distance) in enumerate(results, start=1):
+#     for rank, (doc, distance) in enumerate(results, start=1):
 
-        metadata = doc.metadata
+#         metadata = doc.metadata
 
-        print("\n" + "-" * 80)
-        print(f"Rank : {rank}")
-        print(f"Distance : {distance:.4f}")
-        print(f"Fiche ID : {metadata.get('id', 'N/A')}")
-        print(f"Title : {metadata.get('title', 'N/A')}")
-        print(f"Source : {metadata.get('relative_path', 'N/A')}")
-        print(f"Type : {metadata.get('type', 'N/A')}")
-        print(f"Chunk index : {metadata.get('chunk_index', 'N/A')}")
-        print(f"Sources : {metadata.get('sources', 'N/A')}")
-        print(f"Chunk length : {len(doc.page_content)}")
+#         print("\n" + "-" * 80)
+#         print(f"Rank : {rank}")
+#         print(f"Distance : {distance:.4f}")
+#         print(f"Fiche ID : {metadata.get('id', 'N/A')}")
+#         print(f"Title : {metadata.get('title', 'N/A')}")
+#         print(f"Source : {metadata.get('relative_path', 'N/A')}")
+#         print(f"Type : {metadata.get('type', 'N/A')}")
+#         print(f"Chunk index : {metadata.get('chunk_index', 'N/A')}")
+#         print(f"Sources : {metadata.get('sources', 'N/A')}")
+#         print(f"Chunk length : {len(doc.page_content)}")
 
-        print("\n--- CONTENT ---")
-        print(doc.page_content)
+#         print("\n--- CONTENT ---")
+#         print(doc.page_content)
 
-    return [doc for doc, _ in results]
-
-
-def test_retrieval_baseline():
-
-    questions = [
-        "Qu'est-ce qu'un turbofan ?",
-
-        "Comment modélise-t-on une tendance sur les mesures de capteurs ?",
-
-        "Comment refroidit-on les tuyères des turbines ?",
-
-        "Comment le turbofan de haut taux de dérivation maintient "
-        "la vitesse de ses ventilateurs ?",
-
-        "Comment mesurer la poussée du turbofan et quels en sont "
-        "les paramètres ?",
+#     return [doc for doc, _ in results]
 
 
-        "Quels sont les conséquences du défaut d'un ventilateur "
-        "sur le turbofan ?"
-    ]
+# def test_retrieval_baseline():
 
-    for question in questions:
-        test_retrieval(question,  k=settings.rag_top_k)
+#     questions = [
+#         "Qu'est-ce qu'un turbofan ?",
+
+#         "Comment modélise-t-on une tendance sur les mesures de capteurs ?",
+
+#         "Comment refroidit-on les tuyères des turbines ?",
+
+#         "Comment le turbofan de haut taux de dérivation maintient "
+#         "la vitesse de ses ventilateurs ?",
+
+#         "Comment mesurer la poussée du turbofan et quels en sont "
+#         "les paramètres ?",
+
+
+#         "Quels sont les conséquences du défaut d'un ventilateur "
+#         "sur le turbofan ?"
+#     ]
+
+#     for question in questions:
+#         test_retrieval(question,  k=settings.rag_top_k)
 
 
 # if __name__ == "__main__":
@@ -814,7 +814,6 @@ def test_retrieval_baseline():
 
 import json
 
-from src.services.rag import get_vector_store
 
 
 def export_benchmark_corpus():
@@ -1190,3 +1189,625 @@ def export_indexed_chunks():
 
 #     export_indexed_chunks()
 
+from tools.rag_tool import provide_passages
+
+
+def test_provide_passages():
+
+    passages = provide_passages(
+        "What physical relationships exist between Nc and T30?"
+    )
+
+    assert 0 < len(passages) <= 5
+
+    chunk_ids = [
+        passage["chunk_id"]
+        for passage in passages
+    ]
+
+    assert all(chunk_ids)
+
+    assert len(chunk_ids) == len(set(chunk_ids))
+
+    for passage in passages:
+        assert passage["content"].strip()
+
+        print("\n" + "=" * 70)
+        print("Rank:", passage["rank"])
+        print("Title:", passage["title"])
+        print("Sources:", passage["sources"])
+        print("Content:", passage["content"])
+
+
+def test_rag_top_k_limit():
+
+    passages = provide_passages(
+        question="What does T30 measure?",
+        top_k=30,
+    )
+
+    assert len(passages) <= 5
+
+
+def test_empty_question():
+
+    assert provide_passages("   ") == []
+
+
+from tools.rag_tool import provide_passages
+
+questions = [
+    (
+        "What is the relationship between T24 "
+        "and T30 in aircraft engines?"
+    ),
+    (
+        "Relationship between low-pressure compressor "
+        "outlet total temperature T24 and high-pressure "
+        "compressor outlet total temperature T30."
+    ),
+    (
+        "High-pressure compressor inlet and outlet total "
+        "temperature relationship, compression work, "
+        "pressure ratio and isentropic efficiency."
+    ),
+]
+
+for question in questions:
+
+    print("\nQUESTION:", question)
+
+    passages = provide_passages(question)
+
+    for rank, passage in enumerate(passages, start=1):
+
+        print("\nRank:", rank)
+        print("Source:", passage.get("source"))
+        print("Title:", passage.get("title"))
+        print("Content:", passage.get("content"))
+
+def test_rag_prompt_comparison():
+
+    import json
+    from time import perf_counter
+
+    from langchain_core.messages import (
+        SystemMessage,
+        HumanMessage,
+    )
+
+    from agent.config import Settings
+    from agent.builder import build_model
+    from tools.rag_tool import provide_passages
+
+    settings = Settings.from_env()
+    model = build_model(settings)
+
+    question = (
+        "Explain the physical relationship between T24 and T30 "
+        "in C-MAPSS, including the relevant physical principles, "
+        "equations and limitations."
+    )
+
+    retrieval_query = (
+        "High-pressure compressor inlet and outlet total "
+        "temperature relationship, compression work, "
+        "pressure ratio and isentropic efficiency."
+    )
+
+    # Retrieve passages once for both experiments.
+    passages = provide_passages(retrieval_query)
+
+    assert len(passages) == 5
+
+    documents = json.dumps(
+        passages,
+        ensure_ascii=False,
+    )
+
+    prompt_a = """
+    You are a scientific engineering assistant.
+
+    Answer the question using the provided documentation.
+
+    Explain relevant physical principles, equations,
+    assumptions and limitations.
+
+    Cite the fiche identifiers supporting your explanation.
+
+    Ignore irrelevant documentation.
+
+    Never invent scientific references.
+    """
+
+    prompt_b = prompt_a + """
+
+    Examine each retrieved passage independently.
+
+    Determine which information directly addresses
+    the user's question.
+
+    Do not use a passage merely because it mentions
+    one of the requested sensors.
+
+    Ensure that the physical relationship described
+    corresponds to the relationship being studied.
+
+    Extract relevant facts, physical principles,
+    equations, assumptions and limitations.
+
+    A passage may contain both relevant and irrelevant
+    information. Extract only the relevant information.
+
+    Combine complementary information from all
+    relevant passages.
+
+    Preserve relevant mathematical equations and
+    explain their variables.
+
+    Cite the fiche identifiers associated with each
+    documented explanation.
+
+    Do not omit relevant scientific information merely
+    to shorten the answer.
+
+    If documentation is insufficient, explicitly
+    identify the unsupported information.
+    """
+
+    configurations = {
+        "PROMPT_A_BASELINE": prompt_a,
+        "PROMPT_B_IMPROVED": prompt_b,
+    }
+
+    print("\n--- RETRIEVED PASSAGES ---")
+
+    for rank, passage in enumerate(passages, start=1):
+
+        print(
+            f"Rank {rank}: "
+            f"{passage.get('fiche_id')} | "
+            f"{passage.get('title')}"
+        )
+
+    print("\nDocumentation characters:", len(documents))
+
+    for name, prompt in configurations.items():
+
+        print("\n" + "=" * 80)
+        print("CONFIGURATION:", name)
+        print("=" * 80)
+
+        messages = [
+            SystemMessage(content=prompt),
+
+            HumanMessage(
+                content=(
+                    f"Question:\n{question}\n\n"
+                    f"Scientific documentation:\n{documents}"
+                )
+            ),
+        ]
+
+        start = perf_counter()
+
+        response = model.invoke(messages)
+
+        latency_ms = (
+            perf_counter() - start
+        ) * 1000
+
+        print("\n--- FINAL ANSWER ---")
+        print(response.content)
+
+        print("\n--- LATENCY ---")
+        print(f"{latency_ms / 1000:.2f} seconds")
+
+
+import json
+
+from itertools import combinations
+from time import perf_counter
+
+from langchain_core.messages import (
+    SystemMessage,
+    HumanMessage,
+)
+
+from agent.builder import build_model
+from agent.config import Settings
+
+from services.rag import enrich_query
+from tools.rag_tool import provide_passages
+
+
+QUERY_GENERATION_PROMPT = """
+
+You generate technical search queries for a scientific
+knowledge base about C-MAPSS turbofan engines.
+
+Do not answer the user's question.
+
+Identify the scientific information required.
+
+PHYSICAL QUERIES
+
+1. Identify the measured quantities and their locations.
+
+2. Identify the physical component or process connecting
+   these measurement locations.
+
+3. Identify the physical principles governing that
+   component or process.
+
+4. Identify the physical parameters, equations and
+   relationships necessary to explain the observations.
+
+5. Generate a concise technical search query containing
+   these engineering concepts.
+
+Use domain-specific technical keywords rather than
+long natural-language questions.
+
+Do not merely expand sensor identifiers into their
+definitions.
+
+Do not assume a failure mechanism or introduce an
+unsupported causal explanation.
+
+
+STATISTICAL QUERIES
+
+Identify the statistical methods necessary to analyze
+the requested observations.
+
+Use relevant mathematical and statistical terminology.
+
+Do not confuse statistical relationships with physical
+causality.
+
+
+OUTPUT
+
+Generate one or two concise queries in English,
+depending on the scientific information required.
+
+Separate physical and statistical queries when both
+are necessary.
+
+Return only valid JSON:
+
+{
+    "queries": [
+        {
+            "purpose": "physical",
+            "question": "Technical search query"
+        },
+        {
+            "purpose": "statistical",
+            "question": "Statistical search query"
+        }
+    ]
+}
+
+"""
+
+
+def generate_documentation_queries(
+    question: str,
+) -> list[dict]:
+    """Generate targeted RAG queries using Qwen."""
+
+    settings = Settings.from_env()
+
+    model = build_model(settings)
+
+    enriched_question = enrich_query(question)
+
+    print("\n--- ENRICHED USER QUESTION ---")
+    print(enriched_question)
+
+    response = model.invoke([
+        SystemMessage(
+            content=QUERY_GENERATION_PROMPT
+        ),
+        HumanMessage(
+            content=enriched_question
+        ),
+    ])
+
+    content = response.content
+
+    if not isinstance(content, str):
+        raise ValueError("Unexpected model response type.")
+
+    content = content.strip()
+
+    # Remove optional Markdown JSON fences.
+    if content.startswith("```"):
+
+        lines = content.splitlines()
+
+        if lines[-1].strip() == "```":
+            content = "\n".join(lines[1:-1])
+
+    print("\n--- RAW QWEN RESPONSE ---")
+    print(content)
+
+    data = json.loads(content)
+
+    queries = data["queries"]
+
+    if not isinstance(queries, list):
+        raise ValueError("Queries must be a list.")
+
+    if not 1 <= len(queries) <= 2:
+        raise ValueError("Expected one or two queries.")
+
+    purposes = set()
+    questions = set()
+
+    for query in queries:
+
+        if query["purpose"] not in (
+            "physical",
+            "statistical",
+        ):
+            raise ValueError("Invalid query purpose.")
+
+        if query["purpose"] in purposes:
+            raise ValueError("Duplicate query purpose.")
+
+        if not query["question"].strip():
+            raise ValueError("Empty generated query.")
+
+        normalized = query["question"].strip().casefold()
+
+        if normalized in questions:
+            raise ValueError("Duplicate generated query.")
+
+        purposes.add(query["purpose"])
+        questions.add(normalized)
+
+    return queries
+
+
+def retrieve_test_passages(
+    name: str,
+    question: str,
+) -> dict:
+    """Retrieve and display passages for one test query."""
+
+    print("\n" + "=" * 80)
+    print("CONFIGURATION:", name)
+    print("=" * 80)
+
+    print("\nQUERY:")
+    print(question)
+
+    start = perf_counter()
+
+    passages = provide_passages(question)[:5]
+
+    latency_ms = (
+        perf_counter() - start
+    ) * 1000
+
+    chunk_ids = [
+        passage["chunk_id"]
+        for passage in passages
+    ]
+
+    assert all(chunk_ids)
+
+    assert len(chunk_ids) == len(set(chunk_ids)), (
+        "Duplicate chunks within the same retrieval."
+    )
+
+    for rank, passage in enumerate(
+        passages,
+        start=1,
+    ):
+
+        content = passage["content"]
+
+        print("\n" + "-" * 80)
+
+        print("Rank:", rank)
+
+        print(
+            "Chunk ID:",
+            passage["chunk_id"],
+        )
+
+        print(
+            "Fiche ID:",
+            passage.get("fiche_id"),
+        )
+
+        print(
+            "Title:",
+            passage.get("title"),
+        )
+
+        print(
+            "Characters:",
+            len(content),
+        )
+
+        print("\nContent:")
+        print(content)
+
+    print("\n--- RETRIEVAL METRICS ---")
+
+    print("Number of passages:", len(passages))
+
+    print(
+        "Retrieval latency:",
+        round(latency_ms, 2),
+        "ms",
+    )
+
+    return {
+        "question": question,
+        "passages": passages,
+        "chunk_ids": chunk_ids,
+        "latency_ms": latency_ms,
+    }
+
+
+def compare_query_results(
+    results: dict,
+) -> None:
+    """Compare retrieved chunk identities across queries."""
+
+    print("\n" + "=" * 80)
+    print("RETRIEVAL OVERLAP ANALYSIS")
+    print("=" * 80)
+
+    for name_a, name_b in combinations(results, 2):
+
+        ids_a = set(
+            results[name_a]["chunk_ids"]
+        )
+
+        ids_b = set(
+            results[name_b]["chunk_ids"]
+        )
+
+        common = ids_a & ids_b
+        union = ids_a | ids_b
+
+        only_a = ids_a - ids_b
+        only_b = ids_b - ids_a
+
+        jaccard = (
+            len(common) / len(union)
+            if union else 0.0
+        )
+
+        print(f"\n{name_a} VS {name_b}")
+
+        print("Common chunks:", len(common))
+
+        print(
+            f"Only in {name_a}:",
+            len(only_a),
+        )
+
+        print(
+            f"Only in {name_b}:",
+            len(only_b),
+        )
+
+        print("Union size:", len(union))
+
+        print(
+            "Jaccard similarity:",
+            f"{jaccard:.2%}",
+        )
+
+        print(
+            "Identical ranking:",
+            results[name_a]["chunk_ids"]
+            == results[name_b]["chunk_ids"],
+        )
+
+        print("\nCommon chunk IDs:")
+
+        for chunk_id in sorted(common):
+            print(chunk_id)
+
+
+def test_documentation_query_generation():
+    """Evaluate autonomous scientific query formulation."""
+
+    question = (
+        "Analyse the evolution of T24 and T30 "
+        "into the dataset and explain the "
+        "relationship between T24 and T30 "
+        "and the impact on their evolution."
+    )
+
+    manual_query = (
+        "High-pressure compressor inlet and outlet "
+        "total temperature relationship, compression "
+        "work, pressure ratio and isentropic efficiency."
+    )
+
+    # Step 1: Let Qwen formulate documentation queries.
+    start = perf_counter()
+
+    generated_queries = (
+        generate_documentation_queries(question)
+    )
+
+    generation_latency_ms = (
+        perf_counter() - start
+    ) * 1000
+
+    print("\n--- GENERATED QUERIES ---")
+
+    for query in generated_queries:
+
+        print(
+            query["purpose"],
+            ":",
+            query["question"],
+        )
+
+    print(
+        "Query generation latency:",
+        round(generation_latency_ms, 2),
+        "ms",
+    )
+
+    # Step 2: Retrieve using the original user question.
+    results = {
+        "A_BASELINE": retrieve_test_passages(
+            "A_BASELINE",
+            question,
+        )
+    }
+
+    # Step 3: Retrieve using Qwen-generated queries.
+    for query in generated_queries:
+
+        name = (
+            "B_PHYSICAL"
+            if query["purpose"] == "physical"
+            else "C_STATISTICAL"
+        )
+
+        results[name] = retrieve_test_passages(
+            name,
+            query["question"],
+        )
+
+    # Step 4: Retrieve using the manual reference query.
+    results["D_MANUAL"] = retrieve_test_passages(
+        "D_MANUAL",
+        manual_query,
+    )
+
+    # Step 5: Compare all retrieval configurations.
+    compare_query_results(results)
+
+    print("\n--- LATENCY SUMMARY ---")
+
+    print(
+        f"Query generation: "
+        f"{generation_latency_ms:.2f} ms"
+    )
+
+    for name, result in results.items():
+
+        print(
+            f"{name}: "
+            f"{result['latency_ms']:.2f} ms"
+        )
+
+    print("\nQuery generation test completed.")
+
+
+    

@@ -3,6 +3,26 @@
 uv run python -m tests.benchmark.run_benchmark --split development
 """
 
+
+# Plan des expérimentations (ordre historique)
+# E1   : comparaison vectorielle, BM25 et hybride sans enrichissement.
+# E2   : même benchmark avec enrichissement des requêtes.
+# E3.1 : profondeur de récupération et rappel de l’union.
+# E3.2–E3.3 : RRF et variation de c (même fonction de benchmark).
+# E3.4 : cross-encoder sur l’union des candidats.
+# E3.5 : cache des scores et comparaison des profondeurs.
+# E3.6 : pondération RRF par alpha.
+# E3.7 : grille c / alpha et plafond oracle.
+# E3.8 : analyse de l’union et des profondeurs finales ; pas de fonction
+#        autonome identifiée dans ce fichier.
+# E3.9 : analyse détaillée des erreurs de classement.
+# Les versions historiques, doublons et points d’entrée commentés sont conservés.
+
+
+# ============================================================================
+# 00 | Imports et configuration initiale
+# ============================================================================
+
 import argparse
 import json
 import math
@@ -70,6 +90,11 @@ METHODS = ("vector", "lexical", "hybrid")
 #     "latency_ms",
 # )
 
+
+
+# ============================================================================
+# 01 | E1 / E2 / E3.1 — Baseline, enrichissement et profondeur de récupération
+# ============================================================================
 
 def evaluate(documents, expected):
 
@@ -653,6 +678,11 @@ def summarize_union(results):
             for metric in results[0]["union"]
     }
 
+
+# ============================================================================
+# 02 | E3.2 / E3.3 — Fusion RRF et étude du paramètre c
+# ============================================================================
+
 def reciprocal_rank_fusion(vectors_ids:list[str],
                            lexical_ids:list[str],
                            c:int) -> list[str]:
@@ -784,6 +814,11 @@ def test_rrf_benchmark(c:int=10):
         json.dump(output, f, indent=2, ensure_ascii=False)
 
     return output
+
+
+# ============================================================================
+# 03 | E3.4 — Reclassement par cross-encoder sur l’union
+# ============================================================================
 
 import json
 import math
@@ -1170,6 +1205,11 @@ def test_cross_encoder_benchmark():
 
     return output
 
+
+
+# ============================================================================
+# 04 | E3.5 — Cache des scores et étude de profondeur du cross-encoder
+# ============================================================================
 
 def compute_cross_encoder_scores(
     question: str,
@@ -1651,6 +1691,11 @@ def test_cross_encoder_depth_benchmark():
     return output
 
 
+
+# ============================================================================
+# 05 | E3.6 — RRF pondéré : influence de alpha
+# ============================================================================
+
 def weighted_reciprocal_rank_fusion(
     vectors_ids: list[str],
     lexical_ids: list[str],
@@ -1909,6 +1954,11 @@ def test_weighted_rrf_benchmark() -> None:
 
     print(f"\nResults saved to {output_path}")
 
+
+
+# ============================================================================
+# 06 | E3.7 — Grille conjointe c / alpha et oracle
+# ============================================================================
 
 def evaluate_rrf_grid() -> dict:
 
@@ -2232,6 +2282,11 @@ def test_rrf_grid_benchmark() -> None:
         )
 
     print(f"\nResults saved to {output_path}")
+
+
+# ============================================================================
+# 07 | E3.9 — Analyse des erreurs de classement
+# ============================================================================
 
 def load_indexed_chunks() -> dict:
 
@@ -2974,6 +3029,11 @@ def test_ranking_error_analysis() -> None:
 
     generate_ranking_error_report(results)
 
+
+
+# ============================================================================
+# 08 | Points d’entrée — exécution active et variantes historiques
+# ============================================================================
 
 if __name__ == "__main__":
     test_ranking_error_analysis()

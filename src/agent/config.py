@@ -38,6 +38,12 @@ class Settings:
     rag_chunk_overlap: int = 150
     rag_top_k: int = 20
 
+    rag_enabled: bool = True 
+    rag_max_queries: int = 4
+    rag_max_documents: int = 10
+    rag_max_context_chars: int = 10000
+
+
     @classmethod
     def from_env(cls) -> "Settings":
         host = os.getenv("OLLAMA_HOST", cls.ollama_host).strip().rstrip("/")

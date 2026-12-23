@@ -1,5 +1,8 @@
 """Tools given to the conversational agent.
 
+The managed RAG tool delegates its search and budget to rag_tool.py.
+Only this module handles injected state, tool-call IDs and graph updates.
+
 Every tool reads the active dataset from the agent state (InjectedState), so
 the model never types a file path except in load_dataset. The tools are thin
 wrappers: the work is done by services/ and by the existing tool modules.
@@ -12,16 +15,17 @@ import json
 from pathlib import Path
 from typing import Annotated
 
-from langchain_core.messages import ToolMessage
+
+from langchain_core.messages import ToolMessage, AIMessage
 from langchain_core.tools import InjectedToolCallId, tool
 from langgraph.prebuilt import InjectedState
 from langgraph.types import Command, interrupt
 
 from src.services.data_loader import SUPPORTED_FORMATS, convert_to_parquet
 from src.services.data_loader import inspect_dataset as audit_dataset
+
 from tools import analysis_tools
-from tools import rag_tool
-from src.services.rag import get_sensor_definitions
+
 from tools.visualisation_tools import (
     plot_boxplot_tool,
     plot_correlation_heatmap_tool,
@@ -30,7 +34,8 @@ from tools.visualisation_tools import (
     plot_time_series_tool,
 )
 
-from tools.rag_tool import store_embeddings
+from tools.rag_tool import execute_rag_search
+from services.rag import get_sensor_definitions
 
 State = Annotated[dict, InjectedState]
 CallId = Annotated[str, InjectedToolCallId]
@@ -208,55 +213,22 @@ def make_agent_tools(processed_dir: str) -> list:
         return plot_correlation_heatmap_tool.func(_dataset(state), columns, time_col, start_date, end_date)
 
     @tool
-    def create_embeddings() -> dict:
-        """stores embedding in chroma db and returns a dict with the status of the operation.
-        This action is only made once
-        """
-        return store_embeddings()
-
-    
-    @tool
-    def provide_passages(question: str) -> list[dict]:
-        """
-        Retrieve relevant scientific and technical documentation
-        using hybrid semantic and lexical search.
-
-        Use this tool to interpret time-series analysis results
-        and understand turbofan physical behaviour.
-
-        When the question involves C-MAPSS sensors, first call
-        get_sensors_definitions to retrieve their documented metadata.
-
-        Submit a precise technical question in English.
-        Preserve the original C-MAPSS sensor names.
-
-        Sensor definitions are automatically added to the search query.
-
-        Do not introduce unsupported physical relationships
-        or assume a cause that has not been established.
-
-        Retrieved passages provide scientific evidence but do not
-        necessarily establish the cause of an observed behaviour.
-        """
-        return rag_tool.provide_passages(question)
-        
-    @tool
     def get_sensors_definitions(sensors: list[str]) -> dict:
         """
-        Retrieve documented C-MAPSS sensor metadata, including
-        definitions, associated components, locations, units,
-        physical concepts and scientific references.
+        Retrieve documented C-MAPSS sensor definitions,
+        units, measurement locations, components and sources.
 
-        Use this tool before interpreting sensor measurements
-        or performing a technical documentation search involving
-        C-MAPSS sensor names.
+        Use this tool automatically before interpreting
+        C-MAPSS sensor measurements.
 
-        Args:
-            sensors: List of C-MAPSS sensor names.
+        Retrieve all sensors involved in the analysis
+        in a single call when possible.
 
-        
+        This tool returns documented metadata directly,
+        without semantic or lexical search.
         """
-        return get_sensor_definitions(sensors)
+
+        return get_sensor_definitions(sensors)  
 
 
     
@@ -272,7 +244,76 @@ def make_agent_tools(processed_dir: str) -> list:
         plot_boxplot,
         plot_scatter,
         plot_correlation_heatmap,
-        # create_embeddings,
-        # provide_passages,
-        # get_sensors_definitions
+        get_sensors_definitions
     ]
+
+
+# --- Managed RAG tool (LangGraph adapter) ---
+
+def is_primary_rag_call(
+    state: dict,
+    call_id: str,
+) -> bool:
+
+    """Allow only the first RAG call in a model tool-call batch to write shared RAG state."""
+    for message in reversed(state.get("messages", [])):
+
+        if not isinstance(message, AIMessage):
+            continue
+
+        rag_calls = [
+            call
+            for call in message.tool_calls
+            if call["name"] == "provide_passages"
+        ]
+
+        if any(call["id"] == call_id for call in rag_calls):
+            return rag_calls[0]["id"] == call_id
+
+    return False
+
+
+def make_rag_tool(top_k: int = 5,max_queries: int = 4,max_documents: int = 10,max_context_chars: int = 10_000):
+    """Expose one budgeted provide_passages tool to the conversational graph."""
+
+    @tool
+    def provide_passages(
+        question: str,
+        state: State,
+        call_id: CallId,
+    ) -> Command:
+        """Retrieve additional scientific evidence for one focused English query.
+
+        Use only when specific information is missing from the current evidence.
+        New evidence identifiers and status are returned; the full passages are
+        available in the next model context. Do not retry rejected searches.
+        """
+        # ToolNode may run calls from the same model response in parallel.
+        # Only one RAG call may write the accumulated state in this round.
+        if not is_primary_rag_call(state, call_id):
+            result = {
+                "status": "rejected",
+                "reason": "Only one documentation query is allowed per tool round.",
+                "number_of_new_passages": 0,
+                "new_evidence_ids": [],
+            }
+            update = {}
+        else:
+            result, update = execute_rag_search(
+                question=question,
+                state=state,
+                top_k=top_k,
+                max_queries=max_queries,
+                max_documents=max_documents,
+                max_context_chars=max_context_chars,
+            )
+
+        # A ToolMessage closes the tool call; Command also saves original evidence.
+        message = ToolMessage(
+            content=json.dumps(result, ensure_ascii=False, default=str),
+            name="provide_passages",
+            tool_call_id=call_id,
+        )
+        return Command(update={**update, "messages": [message]})
+
+    return provide_passages

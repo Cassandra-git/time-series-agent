@@ -1,7 +1,7 @@
 """Command-line interface of the time series agent.
 
-    uv run python main.py --dataset datasets/sample/train_FD001_csv
-    uv run python main.py --dataset datasets/sample/train_FD001.csv "What's the mean of T4 ?"
+    uv run python main.py --dataset datasets/sample/data
+    uv run python main.py --dataset datasets/sample/data.csv "What's the mean of T4 ?"
 
 Without a question, starts a multi-turn conversation (type "exit" to quit).
 """
@@ -17,9 +17,36 @@ from agent.graph import answer_interrupt_in_terminal
 
 def run_turn(session: AgentSession, question: str, trace: list | None) -> Turn:
     turn = session.send(question)
+    from langchain_core.messages import ToolMessage
+
+    for message in session.state["messages"]:
+
+        if (
+            isinstance(message, ToolMessage)
+            and message.name == "provide_passages"
+        ):
+
+            print("\n--- RAG TOOL MESSAGE ---")
+            print(message.content)
+            print("Characters:", len(message.content))
+
+
+    print("\n--- FINAL ANSWER ---")
+    print(turn.answer)
+
+    print("\n--- TOOL CALLS ---")
+    print(turn.tool_calls)
+
+    print("\n--- RAG METRICS ---")
+    print(turn.rag_metrics)
+
+    print("\n--- TOTAL LATENCY ---")
+    print(turn.latency_ms)
     calls = list(turn.tool_calls)
     print("Tools called:", calls)
     figures = list(turn.figures)
+    display_scientific_evidence(turn)
+    
     while turn.question:  # the cleaning workflow asks the user in the terminal
         turn = session.resume(answer_interrupt_in_terminal(turn.question))
         calls += turn.tool_calls
@@ -31,8 +58,80 @@ def run_turn(session: AgentSession, question: str, trace: list | None) -> Turn:
         print(f"  [graphique] {figure}")
     if trace is not None:
         trace.append({"question": question, "tool_calls": calls, "figures": figures, "answer": turn.answer})
+
+    
+
+   
+
     return turn
 
+
+def display_scientific_evidence(turn) -> None:
+    """Display original scientific passages and their
+    bibliographic references."""
+
+    if not turn.scientific_passages:
+        return
+
+    print("\n" + "=" * 70)
+    print("SCIENTIFIC DOCUMENTATION")
+    print("=" * 70)
+
+    for passage in turn.scientific_passages:
+
+        print(
+            f"\n[{passage['evidence_id']}] "
+            f"{passage.get('title', '')}"
+        )
+
+        print(f"Fiche: {passage.get('fiche_id')}")
+
+        print("\n" + passage["content"])
+
+        sources = passage.get("sources")
+
+        if isinstance(sources, str):
+            try:
+                sources = json.loads(sources)
+            except ValueError:
+                sources = [sources]
+
+        if isinstance(sources, dict):
+            sources = [sources]
+
+        if sources:
+
+            print("\nReferences:")
+
+            for source in sources:
+
+                if isinstance(source, dict):
+
+                    reference = (
+                        source.get("reference")
+                        or source.get("document")
+                        or "Unknown reference"
+                    )
+
+                    details = []
+
+                    if source.get("pdf_page") is not None:
+                        details.append(
+                            f"PDF page {source['pdf_page']}"
+                        )
+
+                    if source.get("locator"):
+                        details.append(source["locator"])
+
+                    if details:
+                        reference += " — " + ", ".join(details)
+
+                    print(f"- {reference}")
+
+                else:
+                    print(f"- {source}")
+
+        print("\n" + "-" * 70)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Time series analysis agent (Qwen + Ollama).")
@@ -43,6 +142,8 @@ def main() -> None:
 
     settings = Settings.from_env()
     session = AgentSession(build_agent(settings), settings)
+
+    
     if args.dataset:
         session.load_dataset(args.dataset)
     print(f"Modèle : {settings.ollama_model} @ {settings.ollama_host}")
@@ -51,6 +152,7 @@ def main() -> None:
     try:
         if args.question:
             run_turn(session, args.question, trace)
+            
         else:
             print("Posez vos questions (exit pour quitter).")
             while True:
@@ -62,9 +164,11 @@ def main() -> None:
                     break
                 if question:
                     run_turn(session, question, trace)
+
     finally:
         if args.trace:
             args.trace.write_text(json.dumps(trace, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
 
 
 if __name__ == "__main__":
