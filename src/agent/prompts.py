@@ -209,6 +209,17 @@ Requirements:
   intermediate tool calls.
 
 
+  # Contenu existant du prompt
+
+- Distinguish the exact physical relationship requested
+  by the user from other relationships involving
+  the same sensors.
+
+- Reject passages describing unrelated sensor pairs
+  unless they provide a necessary physical principle.
+
+- When the documentation explicitly establishes that
+  a physical interpretation is invalid, explain why.
 
 
 """

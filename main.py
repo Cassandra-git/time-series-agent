@@ -16,7 +16,26 @@ from agent.graph import answer_interrupt_in_terminal
 
 
 def run_turn(session: AgentSession, question: str, trace: list | None) -> Turn:
-    turn = session.send(question)
+    from langgraph.errors import GraphRecursionError
+
+    try:
+        turn = session.send(question)
+
+    except GraphRecursionError:
+
+        print("\n--- LAST GRAPH MESSAGES ---")
+
+        for message in session.state.get("messages", [])[-12:]:
+
+            print("\nType:", type(message).__name__)
+
+            if getattr(message, "tool_calls", None):
+                print("Tool calls:", message.tool_calls)
+
+            else:
+                print("Content:", str(message.content)[:500])
+
+        raise
     from langchain_core.messages import ToolMessage
 
     for message in session.state["messages"]:
@@ -34,11 +53,6 @@ def run_turn(session: AgentSession, question: str, trace: list | None) -> Turn:
     print("\n--- FINAL ANSWER ---")
     print(turn.answer)
 
-    print("\n--- TOOL CALLS ---")
-    print(turn.tool_calls)
-
-    print("\n--- RAG METRICS ---")
-    print(turn.rag_metrics)
 
     print("\n--- TOTAL LATENCY ---")
     print(turn.latency_ms)
@@ -46,7 +60,7 @@ def run_turn(session: AgentSession, question: str, trace: list | None) -> Turn:
     print("Tools called:", calls)
     figures = list(turn.figures)
     display_scientific_evidence(turn)
-    
+
     while turn.question:  # the cleaning workflow asks the user in the terminal
         turn = session.resume(answer_interrupt_in_terminal(turn.question))
         calls += turn.tool_calls
