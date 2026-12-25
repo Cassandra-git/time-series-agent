@@ -1,0 +1,3 @@
+# Turbofan knowledge base — consolidated draft
+
+Index only fiches/**/*.md. JSON front matter contains id, title, scope, validation_status and sources. Sources may use document/page/locator or a bibliographic reference string; original page conventions retained. Exclude ## Sources from embedding. Use a fresh experimental collection, preserve baseline, regenerate chunk IDs and benchmark annotations. All fiches require human scientific validation. See REVISION.md and audit_corpus.md. sources.json is the historical source registry, not an exhaustive list of newer references. No maintenance diagnosis or universal degradation trends.

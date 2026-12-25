@@ -1,0 +1,23 @@
+---
+{
+  "id": "SENSOR-P2",
+  "title": "P2 — Pressure at fan inlet",
+  "scope": "C-MAPSS candidate metadata; provenance to verify",
+  "validation_status": "draft",
+  "sources": [
+    {
+      "document": "tableau_sensors_un.pdf",
+      "pdf_page": 1,
+      "locator": "row P2"
+    }
+  ]
+}
+---
+# P2 — Pressure at fan inlet
+
+Original table terminology: Pressure at fan inlet. Unit: psia. Associated knowledge: FAN. Interpretation: total/static unspecified in table.
+
+The supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.
+
+## Sources
+- tableau_sensors_un.pdf, page PDF 1, row P2.

@@ -55,7 +55,7 @@ def csv_path(tmp_path) -> Path:
 @pytest.fixture
 def make_session(tmp_path, monkeypatch):
     monkeypatch.setenv("TS_AGENT_OUTPUT_DIR", str(tmp_path / "figures"))
-    settings = Settings(processed_dir=str(tmp_path / "processed"))
+    settings = Settings(processed_dir=str(tmp_path / "processed"), rag_enabled=False)  # no Ollama in tests
 
     def make(*responses) -> tuple[AgentSession, ScriptedModel]:
         model = ScriptedModel(responses=list(responses), seen=[])
