@@ -15,4 +15,5 @@ jobs:
       - name: Install Python and dependencies
         run: uv sync --locked
       - name: Run tests (no Ollama needed)
-        run: uv run pytest -q
+        # test_rag.py queries Ollama and the Chroma base: run it locally only.
+        run: uv run pytest -q --ignore=tests/test_rag.py
