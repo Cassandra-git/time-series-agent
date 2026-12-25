@@ -21,6 +21,10 @@ Do not call it again on a dataset that is already cleaned. The user answers the 
 cleaning questions directly; do not ask them yourself.
 - For statistics on the whole file, call describe_column and do not ask for dates. \
 Use describe_period only when the user gives a time window.
+- If the dataset contains several engines (or machines), for example an engine_id column, \
+call fleet_overview first, and give unit_col and unit to analyse a single engine.
+- To find which sensors change with wear, call find_wear_sensors, then get_sensors_definitions \
+to explain them.
 - If the requested column or time window is ambiguous, ask a short question instead of guessing.
 - Use the same column and time bounds for related charts and statistics.
 - After a chart tool succeeds, say what the chart shows; the interface displays it.
