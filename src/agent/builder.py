@@ -2,9 +2,10 @@
 
     session = AgentSession(build_agent())
     session.load_dataset("datasets/sample/ASE4.csv")
-    turn = session.send("Trace ASE_NO2 sur toute la période")
-    while turn.question:                    # cleaning workflow asks the user
+    turn = session.start_cleaning()         # the cleaning questions come first
+    while turn.question:
         turn = session.resume(answer_to(turn.question))
+    turn = session.send("Plot ASE_NO2 over the whole period")
     print(turn.answer, turn.figures)
 
 The same AgentSession is meant to back the CLI (main.py) and, later, the
@@ -15,7 +16,7 @@ import json
 import uuid
 from dataclasses import dataclass, field
 
-from langchain_core.messages import SystemMessage, ToolMessage
+from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langchain_core.language_models import BaseChatModel
 from langchain_ollama import ChatOllama
 from langgraph.checkpoint.memory import InMemorySaver
@@ -111,6 +112,18 @@ class AgentSession:
         payload = {**self._pending, "messages": [("user", text)]}
         self._pending = {}
         return self._run(payload)
+
+    def start_cleaning(self) -> Turn:
+        """Start the cleaning workflow right after a dataset is loaded.
+
+        We add a message where the agent calls clean_dataset, so the workflow
+        starts without waiting for the model to decide it.
+        """
+        call = {"name": "clean_dataset", "args": {}, "id": f"clean_{uuid.uuid4().hex[:8]}"}
+        update = {**self._pending, "messages": [AIMessage(content="", tool_calls=[call])]}
+        self._pending = {}
+        self.agent.update_state(self.config, update, as_node="agent")
+        return self._run(None)
 
     def resume(self, answer) -> Turn:
         """Answer the question the agent is paused on."""

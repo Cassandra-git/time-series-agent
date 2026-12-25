@@ -181,3 +181,26 @@ def test_cleaning_questions_reach_the_user_and_the_cleaned_file_becomes_active(m
     cleaned = pl.read_parquet(state["dataset_path"])
     assert cleaned["temperature"].null_count() == 0
     assert csv_path.read_bytes() == source
+
+
+def test_cleaning_starts_by_itself_after_loading(make_session, csv_path):
+    session, model = make_session(AIMessage(content="The data is cleaned."))
+    session.load_dataset(str(csv_path))
+
+    turn = session.start_cleaning()
+    assert turn.question["type"] == "completeness_requirement"
+    while turn.question:
+        kind = turn.question["type"]
+        if kind == "completeness_requirement":
+            answer = "no"
+        elif kind == "cleaning_clarification":
+            answer = {"question_1": "mesure", "question_2": "inconnus", "question_3": ""}
+        else:
+            answer = {"approved_ids": [], "extra_recommendations": []}
+        turn = session.resume(answer)
+
+    assert turn.answer == "The data is cleaned."
+    assert session.state["cleaned"] is True
+    # The model is called only once, after the cleaning, to sum it up.
+    assert len(model.seen) == 1
+    assert "answer in English" in model.seen[0][0].content

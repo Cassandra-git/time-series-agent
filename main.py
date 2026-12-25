@@ -1,9 +1,10 @@
 """Command-line interface of the time series agent.
 
     uv run python main.py --dataset datasets/sample/ASE4.csv
-    uv run python main.py --dataset datasets/sample/ASE4.csv "Quelle est la moyenne de ASE_T ?"
+    uv run python main.py --dataset datasets/sample/ASE4.csv "What is the mean of ASE_T?"
 
-Without a question, starts a multi-turn conversation (type "exit" to quit).
+With --dataset, the cleaning questions are asked first. Without a question,
+starts a multi-turn conversation (type "exit" to quit).
 """
 
 import argparse
@@ -15,22 +16,26 @@ from agent.config import Settings
 from agent.graph import answer_interrupt_in_terminal
 
 
-def run_turn(session: AgentSession, question: str, trace: list | None) -> Turn:
-    turn = session.send(question)
+def finish_turn(session: AgentSession, turn: Turn, question: str, trace: list | None) -> Turn:
+    """Answer the cleaning questions in the terminal, then print the result."""
     calls = list(turn.tool_calls)
     figures = list(turn.figures)
-    while turn.question:  # the cleaning workflow asks the user in the terminal
+    while turn.question:
         turn = session.resume(answer_interrupt_in_terminal(turn.question))
         calls += turn.tool_calls
         figures += turn.figures
     for call in calls:
-        print(f"  [outil] {call['tool']}({json.dumps(call['arguments'], ensure_ascii=False)})")
+        print(f"  [tool] {call['tool']}({json.dumps(call['arguments'], ensure_ascii=False)})")
     print(f"\n{turn.answer}")
     for figure in figures:
-        print(f"  [graphique] {figure}")
+        print(f"  [chart] {figure}")
     if trace is not None:
         trace.append({"question": question, "tool_calls": calls, "figures": figures, "answer": turn.answer})
     return turn
+
+
+def run_turn(session: AgentSession, question: str, trace: list | None) -> Turn:
+    return finish_turn(session, session.send(question), question, trace)
 
 
 def main() -> None:
@@ -44,14 +49,16 @@ def main() -> None:
     session = AgentSession(build_agent(settings), settings)
     if args.dataset:
         session.load_dataset(args.dataset)
-    print(f"Modèle : {settings.ollama_model} @ {settings.ollama_host}")
+    print(f"Model: {settings.ollama_model} @ {settings.ollama_host}")
 
     trace = [] if args.trace else None
     try:
+        if args.dataset:
+            finish_turn(session, session.start_cleaning(), "(cleaning after loading the dataset)", trace)
         if args.question:
             run_turn(session, args.question, trace)
         else:
-            print("Posez vos questions (exit pour quitter).")
+            print("Ask your questions (type exit to quit).")
             while True:
                 try:
                     question = input("\n> ").strip()
