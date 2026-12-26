@@ -15,8 +15,9 @@ COPY pyproject.toml uv.lock .python-version ./
 COPY src/ ./src/
 COPY main.py ./
 
-# Installer les dépendances et le projet
-RUN uv sync --locked
+# Installer les dépendances et le projet non présents 
+RUN --mount=type=cache,target=/root/.cache/uv \
+    UV_LINK_MODE=copy uv sync --locked
 
 # Utiliser l'environnement virtuel
 ENV PATH="/app/.venv/bin:$PATH"

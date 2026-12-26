@@ -6,10 +6,20 @@ services:
       dockerfile: Dockerfile
 
     environment:
-    #fourni par docker pour contacter un service sur la machine hôte depuis le conteneur docker
       OLLAMA_HOST: ${OLLAMA_HOST_DOCKER:-http://host.docker.internal:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
-      
+      OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-mxbai-embed-large}
+
+      DOCLING_ARTIFACTS_PATH: /models/docling
+      RAG_DOCUMENTS_PATH: /app/src/rag_documents
+      CHROMA_DB_PATH: /app/chroma_langchain_db
+
+      HF_HUB_OFFLINE: "1"
+
+    volumes:
+      - ${DOCLING_MODELS_PATH:-${HOME}/.cache/docling/models}:/models/docling:ro
+      - ./src/rag_documents:/app/src/rag_documents:ro
+      - ./chroma_langchain_db:/app/chroma_langchain_db
 
     stdin_open: true
     tty: true

@@ -1,0 +1,1682 @@
+[
+  {
+    "chunk_id": "07299d80aacbafb4268e418f7e30b661136d299d826be935add06f9e5eec7ba2",
+    "content": "Title: Turbofan architecture — turboréacteur double flux\n\n# Turbofan architecture — turboréacteur double flux\n\nA turbofan engine uses a ducted fan driven by a gas turbine. The core stream passes through compression, combustion and turbine expansion; the bypass stream avoids the hot core. In a separate-flow turbofan, cold-stream thrust and hot-stream thrust contribute to total thrust. Mixed-flow configurations combine streams before exhaust.\n\nThe number of spools and the presence of a gearbox depend on engine architecture. Do not equate turbojet, turbofan, turboprop or automotive turbocharger. The NASA ITB model includes an additional interstage turbine burner, not established for C-MAPSS.",
+    "metadata": {
+      "title": "Turbofan architecture — turboréacteur double flux",
+      "type": "markdown",
+      "chunk_index": 0,
+      "sources": "[{\"document\": \"thermodynamic_analysis_turbofan_engine_un.pdf\", \"pdf_page\": 1, \"locator\": \"Introduction\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 4, \"locator\": \"§3.1\"}, {\"document\": \"Turbofan-Engine_un.pdf\", \"pdf_page\": 1, \"locator\": \"definition\"}]",
+      "scope": "turbofan",
+      "source": "src/rag_documents/knowledge_base/fiches/components/ARCH.md",
+      "validation_status": "draft",
+      "id": "ARCH",
+      "relative_path": "fiches/components/ARCH.md"
+    }
+  },
+  {
+    "chunk_id": "1f97861a2bc3911627ee2da2f2d29d2338207b4be8f1a01ebae7cd223c758643",
+    "content": "Title: Combustion, fuel-air ratio and energy balance\n\n# Combustion, fuel-air ratio and energy balance\n\nThe main combustion chamber converts chemical fuel energy into an increase in the total enthalpy of the working fluid.\n\nFor a simplified steady-flow combustor without additional bleed or cooling streams:\n\nmass_flow_air × ht_in + eta_b × mass_flow_fuel × LHV\n= (mass_flow_air + mass_flow_fuel) × ht_out\n\nwhere eta_b is the combustion efficiency and LHV is the lower heating value of the fuel.\n\nDefining the fuel-to-air mass ratio as:\n\nf = mass_flow_fuel/mass_flow_air\n\nthe energy balance becomes:\n\nht_in + eta_b × f × LHV = (1 + f) × ht_out\n\nUsing a constant-specific-heat approximation:\n\ncp_air × Tt_in + eta_b × f × LHV\n= (1 + f) × cp_gas × Tt_out",
+    "metadata": {
+      "chunk_index": 0,
+      "relative_path": "fiches/components/COMB.md",
+      "title": "Combustion, fuel-air ratio and energy balance",
+      "scope": "turbofan",
+      "type": "markdown",
+      "id": "COMB",
+      "sources": "[{\"document\": \"Effects_of_air_to_fuel_ratio_on_parameters_of_combustor_used_for_gas_turbine.pdf\", \"pdf_page\": 10, \"locator\": \"§4.3, Fig.14–15\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.4\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"sensor table\"}, {\"document\": \"Effects_of_air_to_fuel_ratio_on_parameters_of_combustor_used_for_gas_turbine.pdf\", \"pdf_page\": 10, \"locator\": \"§4.3 Fig.14\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"farB, Phi, Ps30, T30, T50\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.1.3, PDF pp. 43–44.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, p. 22.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 7: Combustion Systems, pp. 1–3.\"}]",
+      "source": "src/rag_documents/knowledge_base/fiches/components/COMB.md",
+      "validation_status": "draft"
+    }
+  },
+  {
+    "chunk_id": "d52effab2d863c452ddcf9bfd92f72c59f98f39c2e6e4e56b915a7b81ad43c5e",
+    "content": "Title: Combustion, fuel-air ratio and energy balance\n\nUsing a constant-specific-heat approximation:\n\ncp_air × Tt_in + eta_b × f × LHV\n= (1 + f) × cp_gas × Tt_out\n\nAt fixed inlet temperature, gas properties and combustion efficiency, increasing fuel-to-air ratio generally increases combustor outlet total temperature within the normal operating range.\n\nT30 represents the HPC outlet total temperature and can approximate the combustor inlet total temperature when intervening effects are negligible.\n\nP30 represents the HPC outlet total pressure. Real combustion produces a total pressure loss, whereas the ideal Brayton cycle assumes constant-pressure heat addition.",
+    "metadata": {
+      "sources": "[{\"document\": \"Effects_of_air_to_fuel_ratio_on_parameters_of_combustor_used_for_gas_turbine.pdf\", \"pdf_page\": 10, \"locator\": \"§4.3, Fig.14–15\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.4\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"sensor table\"}, {\"document\": \"Effects_of_air_to_fuel_ratio_on_parameters_of_combustor_used_for_gas_turbine.pdf\", \"pdf_page\": 10, \"locator\": \"§4.3 Fig.14\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"farB, Phi, Ps30, T30, T50\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.1.3, PDF pp. 43–44.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, p. 22.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 7: Combustion Systems, pp. 1–3.\"}]",
+      "scope": "turbofan",
+      "title": "Combustion, fuel-air ratio and energy balance",
+      "chunk_index": 1,
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/components/COMB.md",
+      "type": "markdown",
+      "relative_path": "fiches/components/COMB.md",
+      "id": "COMB"
+    }
+  },
+  {
+    "chunk_id": "ee996a96ad7c10591996a1a9cc48559fccffe49835cd494966d78ef1f26306a0",
+    "content": "Title: Combustion, fuel-air ratio and energy balance\n\nThe C-MAPSS farB variable describes burner fuel-to-air ratio according to the dataset convention. The phi variable describes fuel flow normalized by Ps30 and must not be confused with the equivalence ratio.\n\nThe standard sensor set does not directly provide combustor outlet total temperature.\n\n## Interpretation\n\nCombustor inlet temperature, air-to-fuel ratio and pressure ratio affect combustion performance. Aygun reports lower adiabatic flame temperature with increasing AFR in the studied turbofan range; this is not a prediction of T50. Neither farB nor phi directly measures flame temperature. Phi alone does not establish fuel flow direction. T50 also depends on turbine expansion, shaft demand and cooling.",
+    "metadata": {
+      "id": "COMB",
+      "validation_status": "draft",
+      "type": "markdown",
+      "chunk_index": 2,
+      "title": "Combustion, fuel-air ratio and energy balance",
+      "relative_path": "fiches/components/COMB.md",
+      "source": "src/rag_documents/knowledge_base/fiches/components/COMB.md",
+      "sources": "[{\"document\": \"Effects_of_air_to_fuel_ratio_on_parameters_of_combustor_used_for_gas_turbine.pdf\", \"pdf_page\": 10, \"locator\": \"§4.3, Fig.14–15\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.4\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"sensor table\"}, {\"document\": \"Effects_of_air_to_fuel_ratio_on_parameters_of_combustor_used_for_gas_turbine.pdf\", \"pdf_page\": 10, \"locator\": \"§4.3 Fig.14\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"farB, Phi, Ps30, T30, T50\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.1.3, PDF pp. 43–44.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, p. 22.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 7: Combustion Systems, pp. 1–3.\"}]",
+      "scope": "turbofan"
+    }
+  },
+  {
+    "chunk_id": "5aa47a0d1fcc0fa1ecd26298c867def60e2b4d3222520fd050559a6a119add15",
+    "content": "Title: Fan — operation and tip speed\n\n# Fan — operation and tip speed\n\nThe fan transfers mechanical work to the air. Bypass ratio (BPR) is the bypass mass flow divided by core mass flow. Fan pressure ratio is a total-pressure ratio across the fan. In a conventional two-spool architecture, the low-pressure turbine drives the fan and LPC; a geared configuration permits different rotational speeds.\n\nC-MAPSS candidate variables: Nf, NRf, Nf_dmd, PCNfR_dmd, T2, P2, P15, BPR. P15 is bypass-duct total pressure, not necessarily the exact fan exit station. A change in Nf does not determine BPR or thrust without operating conditions and component maps. See REL-LP.\n\n## Fan geometry and speed",
+    "metadata": {
+      "relative_path": "fiches/components/FAN.md",
+      "validation_status": "draft",
+      "chunk_index": 0,
+      "id": "FAN",
+      "sources": "[{\"document\": \"thermodynamic_analysis_turbofan_engine_un.pdf\", \"pdf_page\": 1, \"locator\": \"Introduction\"}, {\"document\": \"etude_thermodynamique_turboreacteur_un.pdf\", \"pdf_page\": 2, \"locator\": \"§1.1\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"sensor table\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"Nf, BPR\"}]",
+      "source": "src/rag_documents/knowledge_base/fiches/components/FAN.md",
+      "type": "markdown",
+      "title": "Fan — operation and tip speed",
+      "scope": "turbofan"
+    }
+  },
+  {
+    "chunk_id": "76b6669af4a0b076a025b2541ebe38d5e4ef69f2234ae247aa8a29b9de32c987",
+    "content": "Title: Fan — operation and tip speed\n\n## Fan geometry and speed\n\nV_tip = 2 × pi × Nf × r_tip / 60 (Nf in rpm, radius in m). At fixed radius, tip speed is proportional to Nf. At fixed tip speed, a larger radius requires lower fan speed. This is a design comparison, not a trend of BPR within an engine. Lu et al. discuss implications for LPC/LPT stage count and shaft torque; a gearbox permits different fan and LP turbomachinery speeds.",
+    "metadata": {
+      "validation_status": "draft",
+      "id": "FAN",
+      "scope": "turbofan",
+      "title": "Fan — operation and tip speed",
+      "source": "src/rag_documents/knowledge_base/fiches/components/FAN.md",
+      "chunk_index": 1,
+      "relative_path": "fiches/components/FAN.md",
+      "type": "markdown",
+      "sources": "[{\"document\": \"thermodynamic_analysis_turbofan_engine_un.pdf\", \"pdf_page\": 1, \"locator\": \"Introduction\"}, {\"document\": \"etude_thermodynamique_turboreacteur_un.pdf\", \"pdf_page\": 2, \"locator\": \"§1.1\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"sensor table\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"Nf, BPR\"}]"
+    }
+  },
+  {
+    "chunk_id": "91371c0eb5060059b17908b39d233a102ceb42d5f81a0c3f48fc4d21a498d7b3",
+    "content": "Title: High-pressure compressor (HPC) — compresseur haute pression\n\n# High-pressure compressor (HPC) — compresseur haute pression\n\nThe HPC increases core-flow total pressure before combustion by receiving mechanical work from the high-pressure spool. The associated C-MAPSS outlet variables are T30 (total temperature), P30 (total pressure), Ps30 (static pressure). T24 describes LPC outlet total temperature; Nc and NRc describe core speed and corrected core speed, respectively.\n\nRelevant physical principles: steady-flow energy balance, compressible flow, isentropic and polytropic compression, shaft power balance. See EQ-COMP, EQ-TOTAL, EQ-COMP, REL-P30-PS30, REL-HP. A rising T30 at unchanged T24 is not a unique signature of HPC degradation. Inlet total pressure, mass flow, operating point and efficiency must be considered.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/components/HPC.md",
+      "relative_path": "fiches/components/HPC.md",
+      "scope": "turbofan",
+      "id": "HPC",
+      "type": "markdown",
+      "chunk_index": 0,
+      "title": "High-pressure compressor (HPC) — compresseur haute pression",
+      "validation_status": "draft",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 10, \"locator\": \"§3.8\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.2–3.6\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"sensor table\"}]"
+    }
+  },
+  {
+    "chunk_id": "4536bfd4829c08a787bb7670cb6e7fabc5ebfcca615f23b1ad2568d4346dbaff",
+    "content": "Title: High-pressure turbine (HPT) — turbine haute pression\n\n# High-pressure turbine (HPT) — turbine haute pression\n\nThe HPT extracts work from hot gases to drive the high-pressure compressor through the high-pressure shaft. Turbine work depends on mass flow and total enthalpy drop. W31 is HPT coolant bleed, not turbine shaft power or metal temperature. The available sensor table does not list a direct HPT inlet/outlet temperature pair. See REL-HP and COOL.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/components/HPT.md",
+      "id": "HPT",
+      "relative_path": "fiches/components/HPT.md",
+      "sources": "[{\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"W31\"}]",
+      "title": "High-pressure turbine (HPT) — turbine haute pression",
+      "validation_status": "draft",
+      "scope": "turbofan",
+      "chunk_index": 0,
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "be9be2a38c0dfa1d64f969a95a5d37e131f2c506d91b7bfbbe4e52f3c29cdc84",
+    "content": "Title: Low-pressure compressor (LPC) — compresseur basse pression\n\n# Low-pressure compressor (LPC) — compresseur basse pression\n\nThe LPC compresses the core airflow upstream of the HPC. Compression requires shaft work and raises total enthalpy in the adiabatic model. T24 is total temperature at LPC outlet; it is an upstream thermal boundary for HPC analysis if the stations coincide and intervening effects are negligible. T24 alone cannot determine LPC pressure ratio or efficiency. The LP spool power balance couples LPC, fan and LPT (REL-LP).",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/components/LPC.md",
+      "title": "Low-pressure compressor (LPC) — compresseur basse pression",
+      "scope": "turbofan",
+      "id": "LPC",
+      "relative_path": "fiches/components/LPC.md",
+      "chunk_index": 0,
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 10, \"locator\": \"§3.7\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"T24\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.2–3.3\"}]",
+      "validation_status": "draft",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "858ce0a5eeefd68e9b342e28beecf9e3f66993e6cbf675be766dc1994746fd6b",
+    "content": "Title: Low-pressure turbine (LPT) — turbine basse pression\n\n# Low-pressure turbine (LPT) — turbine basse pression\n\nThe LPT supplies mechanical work to the fan and LPC in the conventional two-spool model. T50 is total temperature at LPT outlet; W32 is LPT coolant bleed. T50 is downstream of combustion and turbine expansion, so its trend depends on upstream gas temperature, expansion, flow, cooling and operating point. It does not isolate LPT efficiency. See REL-LP and EQ-TURB.",
+    "metadata": {
+      "chunk_index": 0,
+      "validation_status": "draft",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 10, \"locator\": \"§3.7\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6–3.7\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"T50, W32\"}]",
+      "title": "Low-pressure turbine (LPT) — turbine basse pression",
+      "id": "LPT",
+      "source": "src/rag_documents/knowledge_base/fiches/components/LPT.md",
+      "type": "markdown",
+      "scope": "turbofan",
+      "relative_path": "fiches/components/LPT.md"
+    }
+  },
+  {
+    "chunk_id": "4d612d477e21b58dcb44f7f61ecb809272f645bb820ecb71241d4eb964c82d38",
+    "content": "Title: Turbine cooling, bleed extraction and mixing\n\n# Turbine cooling, bleed extraction and mixing\n\nInternal convection, multipass channels with turbulence promoters, pin fins, impingement cooling (jets impactants) and external film cooling are techniques described for gas turbine blades and vanes, including aircraft-engine examples. Cooling aims to maintain metal temperature compatible with material limits. The actual cooling layout depends on manufacturer and machine.\n\nW31 and W32 denote HPT and LPT coolant bleed in the supplied sensor table. Their variation cannot establish blade metal temperature or cooling-hole blockage. A quantitative prediction requires coolant inlet state, gas state, geometry and heat-transfer model. Do not assume bypass air supplies the cooling circuit.\n\n\n\n## Mass and energy balances",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/physics/COOL.md",
+      "sources": "[{\"document\": \"refroidissement_turbines_gaz.pdf\", \"pdf_page\": 1, \"locator\": \"Introduction\"}, {\"document\": \"refroidissement_turbines_gaz.pdf\", \"pdf_page\": 2, \"locator\": \"§1–1.1\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"W31,W32\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III.C and III.E.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, compressor bleed and turbine cooling models.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equations 7–8, and Section III.E, Equation 11.\"}]",
+      "title": "Turbine cooling, bleed extraction and mixing",
+      "type": "markdown",
+      "scope": "gas turbine cooling; aircraft examples, C-MAPSS layout unverified",
+      "validation_status": "draft",
+      "chunk_index": 0,
+      "id": "COOL",
+      "relative_path": "fiches/physics/COOL.md"
+    }
+  },
+  {
+    "chunk_id": "42b9bc01542cacda0e5bdf9bf80e611aa06113b1411abab1a0fc0a1a1fb70726",
+    "content": "Title: Turbine cooling, bleed extraction and mixing\n\n## Mass and energy balances\n\nCompressed air may be extracted from the compressor to supply turbine cooling or other engine systems.\n\nFor a steady compressor with one main outlet and one bleed outlet:\n\nmass_flow_in = mass_flow_main + mass_flow_bleed\n\nFor an adiabatic compressor, the shaft power transferred to the airflow is:\n\nPower_compressor = mass_flow_main × ht_main + mass_flow_bleed × ht_bleed - mass_flow_in × ht_in\n\nThe thermodynamic state of the extracted air depends on the compressor stage from which it is removed.\n\nBleed air extracted before the compressor outlet may have lower total enthalpy and total pressure than the main compressor outlet flow.\n\nFor simplified adiabatic mixing of hot gas and cooling air without shaft work:\n\nmass_flow_mix = mass_flow_hot + mass_flow_cool",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/physics/COOL.md",
+      "relative_path": "fiches/physics/COOL.md",
+      "chunk_index": 1,
+      "scope": "gas turbine cooling; aircraft examples, C-MAPSS layout unverified",
+      "validation_status": "draft",
+      "title": "Turbine cooling, bleed extraction and mixing",
+      "sources": "[{\"document\": \"refroidissement_turbines_gaz.pdf\", \"pdf_page\": 1, \"locator\": \"Introduction\"}, {\"document\": \"refroidissement_turbines_gaz.pdf\", \"pdf_page\": 2, \"locator\": \"§1–1.1\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"W31,W32\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III.C and III.E.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, compressor bleed and turbine cooling models.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equations 7–8, and Section III.E, Equation 11.\"}]",
+      "id": "COOL",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "81e5e16e2a8c7617b6e91f0de90f8515f583197fbf5b16be7a5d24aaa0750d8f",
+    "content": "Title: Turbine cooling, bleed extraction and mixing\n\nFor simplified adiabatic mixing of hot gas and cooling air without shaft work:\n\nmass_flow_mix = mass_flow_hot + mass_flow_cool\n\nht_mix = (mass_flow_hot × ht_hot + mass_flow_cool × ht_cool)/(mass_flow_hot + mass_flow_cool)\n\nAt fixed hot gas conditions and cooling air enthalpy, increasing the cooling mass flow decreases the mixed total enthalpy if the cooling air enthalpy is lower than the hot gas enthalpy.\n\nHowever, turbine cooling also affects aerodynamic losses, turbine work extraction, component matching and metal temperatures.\n\nW31 and W32 represent cooling bleed mass flows associated with the high-pressure and low-pressure turbines.\n\nhtBleed represents a bleed enthalpy quantity whose exact measurement convention must be verified.",
+    "metadata": {
+      "type": "markdown",
+      "scope": "gas turbine cooling; aircraft examples, C-MAPSS layout unverified",
+      "id": "COOL",
+      "relative_path": "fiches/physics/COOL.md",
+      "validation_status": "draft",
+      "title": "Turbine cooling, bleed extraction and mixing",
+      "sources": "[{\"document\": \"refroidissement_turbines_gaz.pdf\", \"pdf_page\": 1, \"locator\": \"Introduction\"}, {\"document\": \"refroidissement_turbines_gaz.pdf\", \"pdf_page\": 2, \"locator\": \"§1–1.1\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"W31,W32\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III.C and III.E.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, compressor bleed and turbine cooling models.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equations 7–8, and Section III.E, Equation 11.\"}]",
+      "chunk_index": 2,
+      "source": "src/rag_documents/knowledge_base/fiches/physics/COOL.md"
+    }
+  },
+  {
+    "chunk_id": "9af2cb9117cd2d17abd964fec470d07ce8425fdab1ff1c389c30893d6f5d546b",
+    "content": "Title: Turbine cooling, bleed extraction and mixing\n\nhtBleed represents a bleed enthalpy quantity whose exact measurement convention must be verified.\n\nAn increase in W31 or W32 does not necessarily produce a decrease in T50 because combustion conditions, turbine work and gas mass flow may also change.\n\nCooling effectiveness depends on coolant temperature, pressure, flow, geometry and hot gas conditions. Gas mixing temperature is distinct from blade metal temperature.",
+    "metadata": {
+      "scope": "gas turbine cooling; aircraft examples, C-MAPSS layout unverified",
+      "validation_status": "draft",
+      "chunk_index": 3,
+      "id": "COOL",
+      "type": "markdown",
+      "sources": "[{\"document\": \"refroidissement_turbines_gaz.pdf\", \"pdf_page\": 1, \"locator\": \"Introduction\"}, {\"document\": \"refroidissement_turbines_gaz.pdf\", \"pdf_page\": 2, \"locator\": \"§1–1.1\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"W31,W32\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III.C and III.E.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, compressor bleed and turbine cooling models.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equations 7–8, and Section III.E, Equation 11.\"}]",
+      "relative_path": "fiches/physics/COOL.md",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/COOL.md",
+      "title": "Turbine cooling, bleed extraction and mixing"
+    }
+  },
+  {
+    "chunk_id": "99b1ad3493211c70ec4ec6c6675bdcd7aae6f23fb2bb2277d079bf134f58e6fb",
+    "content": "Title: Bypass ratio and turbofan mass flow balance\n\n# Bypass ratio and turbofan mass flow balance\n\nThe airflow entering a turbofan is divided into a core stream and a bypass stream.\n\nAt the flow separation station, neglecting additional extraction and leakage:\n\nmass_flow_total = mass_flow_core + mass_flow_bypass\n\nThe bypass ratio is defined as:\n\nBPR = mass_flow_bypass/mass_flow_core\n\nCombining these equations gives:\n\nmass_flow_total = mass_flow_core × (1 + BPR)\n\nThe bypass fraction of the total inlet airflow is:\n\nbypass_fraction = BPR/(1 + BPR)\n\nThe core fraction is:\n\ncore_fraction = 1/(1 + BPR)\n\nThese fractions can be calculated from the BPR measurement without knowing the absolute mass flow rate.\n\nAbsolute core and bypass mass flow rates require at least one additional independent airflow measurement.",
+    "metadata": {
+      "scope": "turbofan",
+      "title": "Bypass ratio and turbofan mass flow balance",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-BYPASS-MASS-BALANCE.md",
+      "id": "EQ-BYPASS-MASS-BALANCE",
+      "relative_path": "fiches/physics/EQ-BYPASS-MASS-BALANCE.md",
+      "type": "markdown",
+      "chunk_index": 0,
+      "validation_status": "draft",
+      "sources": "[{\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 1, p. 3.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 14–15.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.4.\"}, {\"reference\": \"Provided turbofan explanatory screenshot, mass flow and bypass ratio relationships.\"}]"
+    }
+  },
+  {
+    "chunk_id": "66577bf387ab8d47e54e23210dbb3482eb6d9cc9ca1188aa73ee4052e6bfc334",
+    "content": "Title: Bypass ratio and turbofan mass flow balance\n\nAbsolute core and bypass mass flow rates require at least one additional independent airflow measurement.\n\nThe bypass ratio also affects the fan power requirement because the fan processes both core and bypass airflow.\n\nFor a separate-flow turbofan, thrust is generated by both streams. In a simplified momentum-based model neglecting fuel mass and pressure thrust:\n\nF ≈ mass_flow_bypass × (V_bypass - V0)\n+ mass_flow_core × (V_core - V0)\n\nP15 measures bypass duct total pressure and does not directly measure bypass mass flow.\n\nBPR alone cannot determine thrust, absolute airflow or fuel consumption.",
+    "metadata": {
+      "type": "markdown",
+      "scope": "turbofan",
+      "chunk_index": 1,
+      "title": "Bypass ratio and turbofan mass flow balance",
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-BYPASS-MASS-BALANCE.md",
+      "relative_path": "fiches/physics/EQ-BYPASS-MASS-BALANCE.md",
+      "id": "EQ-BYPASS-MASS-BALANCE",
+      "sources": "[{\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 1, p. 3.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 14–15.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.4.\"}, {\"reference\": \"Provided turbofan explanatory screenshot, mass flow and bypass ratio relationships.\"}]"
+    }
+  },
+  {
+    "chunk_id": "143eb64e378424f85d45f0c6e9b5557ffef545b95fa7090a0a560caf7ba8256e",
+    "content": "Title: Compression work, shaft power and torque\n\n# Compression work, shaft power and torque\n\nThe steady-flow energy equation relates compressor work input to the increase in total enthalpy of the working fluid.\n\nFor a steady, approximately adiabatic compressor with a single inlet and outlet:\n\nw_c = ht_out - ht_in\n\nFor a calorically perfect gas with constant specific heat:\n\nw_c = cp × (Tt_out - Tt_in)\n\nThe corresponding power transferred to the airflow is:\n\nPower_c = mass_flow × w_c\n\nwhere specific work is expressed in J/kg, mass flow in kg/s and power in W.\n\nFor the high-pressure compressor:\n\nw_HPC ≈ cp_air × (T30 - T24)\n\nFor the overall core compression path:\n\nw_core ≈ cp_air × (T30 - T2)\n\nC-MAPSS temperatures expressed in degrees Rankine must be converted to kelvins when using specific heat in J/(kg·K).",
+    "metadata": {
+      "id": "EQ-COMP-WORK",
+      "type": "markdown",
+      "title": "Compression work, shaft power and torque",
+      "scope": "turbofan",
+      "chunk_index": 0,
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-COMP-WORK.md",
+      "validation_status": "draft",
+      "relative_path": "fiches/physics/EQ-COMP-WORK.md",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.1, 4.1.2 and 4.4.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.3.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Torque and Efficiency.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equation 8.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, The Shape of Speed Lines, Torque and Efficiency, and Correlations with Speed, pp. 3, 6–8.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III.C and III.H.\"}]"
+    }
+  },
+  {
+    "chunk_id": "3dcd95d7639b67461d2feaf4e0ab0ad847cbbdb89f1bc9fe675f8444d27a74d0",
+    "content": "Title: Compression work, shaft power and torque\n\nw_core ≈ cp_air × (T30 - T2)\n\nC-MAPSS temperatures expressed in degrees Rankine must be converted to kelvins when using specific heat in J/(kg·K).\n\nTemperature differences are converted using:\n\ndelta_T_K = delta_T_R × 5/9\n\nThese equations allow the estimation of specific compression work at an individual operating cycle or across successive cycles of an engine.\n\nTotal compressor power cannot be determined without the corresponding mass flow rate.\n\nBleed extraction, variable gas properties and mechanical losses require more detailed energy balances.\n\n## Speed and torque\n\nThe mechanical power transmitted by a rotating shaft is:\n\nPower = torque × omega\n\nwhere omega is angular velocity in rad/s.\n\nFor rotational speed N expressed in rpm:\n\nomega = 2 × pi × N/60",
+    "metadata": {
+      "chunk_index": 1,
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-COMP-WORK.md",
+      "relative_path": "fiches/physics/EQ-COMP-WORK.md",
+      "id": "EQ-COMP-WORK",
+      "type": "markdown",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.1, 4.1.2 and 4.4.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.3.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Torque and Efficiency.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equation 8.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, The Shape of Speed Lines, Torque and Efficiency, and Correlations with Speed, pp. 3, 6–8.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III.C and III.H.\"}]",
+      "title": "Compression work, shaft power and torque",
+      "scope": "turbofan",
+      "validation_status": "draft"
+    }
+  },
+  {
+    "chunk_id": "23c20b5323a6011427208bcc5387a3074e6994abaddf1891b77dffb295b41496",
+    "content": "Title: Compression work, shaft power and torque\n\nPower = torque × omega\n\nwhere omega is angular velocity in rad/s.\n\nFor rotational speed N expressed in rpm:\n\nomega = 2 × pi × N/60\n\nFor an adiabatic compressor without significant bleed extraction:\n\nPower = mass_flow × specific_work\n\nConsequently:\n\ntorque × omega = mass_flow × specific_work\n\nThe compressor specific work can be expressed using a dimensionless work coefficient:\n\npsi = specific_work/u²\n\nwhere u is the blade circumferential velocity.\n\nFor a fixed blade radius r:\n\nu = omega × r\n\nTherefore, under comparable aerodynamic conditions and approximately constant work coefficient:\n\nspecific_work is proportional to N²\n\nFor constant specific heat:\n\nTt_out - Tt_in = specific_work/cp",
+    "metadata": {
+      "chunk_index": 2,
+      "validation_status": "draft",
+      "title": "Compression work, shaft power and torque",
+      "id": "EQ-COMP-WORK",
+      "relative_path": "fiches/physics/EQ-COMP-WORK.md",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.1, 4.1.2 and 4.4.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.3.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Torque and Efficiency.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equation 8.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, The Shape of Speed Lines, Torque and Efficiency, and Correlations with Speed, pp. 3, 6–8.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III.C and III.H.\"}]",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-COMP-WORK.md",
+      "scope": "turbofan",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "7860866b2ba4673398026ae62b51c4ccde31c9376a44286142d54536fc9b6e10",
+    "content": "Title: Compression work, shaft power and torque\n\nspecific_work is proportional to N²\n\nFor constant specific heat:\n\nTt_out - Tt_in = specific_work/cp\n\nAn increase in rotational speed can therefore increase compressor temperature rise and pressure ratio when comparable aerodynamic conditions and efficiencies are maintained.\n\nHowever, the work coefficient depends on airflow, blade geometry, incidence and operating point. The quadratic speed relationship is not a universal law for arbitrary operating conditions.\n\nFor C-MAPSS, T30 - T24 provides an approximate indicator of HPC specific compression work, while Nc describes core rotational speed.\n\nT24 - T2 provides an approximate indicator of the cumulative low-pressure core compression work, while Nf describes fan rotational speed.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-COMP-WORK.md",
+      "title": "Compression work, shaft power and torque",
+      "type": "markdown",
+      "validation_status": "draft",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.1, 4.1.2 and 4.4.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.3.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Torque and Efficiency.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equation 8.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, The Shape of Speed Lines, Torque and Efficiency, and Correlations with Speed, pp. 3, 6–8.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III.C and III.H.\"}]",
+      "id": "EQ-COMP-WORK",
+      "relative_path": "fiches/physics/EQ-COMP-WORK.md",
+      "chunk_index": 3,
+      "scope": "turbofan"
+    }
+  },
+  {
+    "chunk_id": "8c0966d552d461b9ab152fcccd1f4546a0125c26641dc1065966eeaaafe9e3e6",
+    "content": "Title: Compression work, shaft power and torque\n\nT24 - T2 provides an approximate indicator of the cumulative low-pressure core compression work, while Nf describes fan rotational speed.\n\nNeither rotational speed nor temperature rise alone determines shaft torque or total shaft power.",
+    "metadata": {
+      "id": "EQ-COMP-WORK",
+      "scope": "turbofan",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.1, 4.1.2 and 4.4.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.3.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Torque and Efficiency.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equation 8.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, The Shape of Speed Lines, Torque and Efficiency, and Correlations with Speed, pp. 3, 6–8.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III.C and III.H.\"}]",
+      "title": "Compression work, shaft power and torque",
+      "chunk_index": 4,
+      "relative_path": "fiches/physics/EQ-COMP-WORK.md",
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-COMP-WORK.md",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "97648f191c61f4804c0abd030090f00b525289b1e20b086cc542cc20e14d3e9c",
+    "content": "Title: Compressor pressure, temperature and isentropic efficiency\n\n# Compressor pressure, temperature and isentropic efficiency\n\nCompression increases the total pressure and total enthalpy of the working fluid through mechanical work input.\n\nFor an isentropic compression of a calorically perfect gas:\n\nTt_out_s/Tt_in = (Pt_out/Pt_in)^((gamma - 1)/gamma)\n\nThe actual compressor isentropic efficiency is:\n\neta_c = (Tt_out_s - Tt_in)/(Tt_out - Tt_in)\n\nCombining these equations gives:\n\nTt_out = Tt_in × [1 + (pi_c^((gamma - 1)/gamma) - 1)/eta_c]\n\nwhere pi_c = Pt_out/Pt_in.\n\nAt constant inlet temperature and efficiency, increasing the compressor pressure ratio increases its outlet total temperature.\n\nAt constant inlet temperature and pressure ratio, decreasing compressor efficiency increases its actual outlet total temperature.",
+    "metadata": {
+      "scope": "turbofan",
+      "id": "EQ-COMP",
+      "relative_path": "fiches/physics/EQ-COMP.md",
+      "sources": "[{\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"Eq. (3)–(5)\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"T24,T30,P30,Ps30\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"Eq. 4\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.1.2, PDF pp. 41–43.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.3.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, non-ideal turbofan cycle, pp. 32–36.\"}]",
+      "type": "markdown",
+      "validation_status": "draft",
+      "chunk_index": 0,
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-COMP.md",
+      "title": "Compressor pressure, temperature and isentropic efficiency"
+    }
+  },
+  {
+    "chunk_id": "e1babca3d1730ba9e913a2e77a4f0511b54fcd69e5d36f6974b3b21a83d71eeb",
+    "content": "Title: Compressor pressure, temperature and isentropic efficiency\n\nAt constant inlet temperature and pressure ratio, decreasing compressor efficiency increases its actual outlet total temperature.\n\nAt constant pressure ratio and efficiency, increasing inlet total temperature increases outlet total temperature.\n\nFor the HPC, T24 and T30 provide approximate inlet and outlet total temperatures, while P30 provides the outlet total pressure.\n\nThe exact HPC inlet total pressure is not directly available in the standard C-MAPSS sensor set.\n\nP2 and P15 must not be substituted for the HPC inlet pressure without a justified physical model.\n\nAn observed increase in T30 may therefore be contextualized using inlet temperature, pressure ratio and efficiency relationships, but cannot uniquely identify which parameter has changed.\n\n## LPC–HPC thermal coupling",
+    "metadata": {
+      "title": "Compressor pressure, temperature and isentropic efficiency",
+      "id": "EQ-COMP",
+      "relative_path": "fiches/physics/EQ-COMP.md",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-COMP.md",
+      "scope": "turbofan",
+      "sources": "[{\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"Eq. (3)–(5)\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"T24,T30,P30,Ps30\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"Eq. 4\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.1.2, PDF pp. 41–43.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.3.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, non-ideal turbofan cycle, pp. 32–36.\"}]",
+      "chunk_index": 1,
+      "validation_status": "draft",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "002d9dfe5a9462018b604dd6f9f2041624ea2a33705ff968966a6cabd8067ccb",
+    "content": "Title: Compressor pressure, temperature and isentropic efficiency\n\n## LPC–HPC thermal coupling\n\nT24 approximates HPC inlet total temperature if intermediate duct effects are negligible. Rising T30 at stable T24 indicates increased temperature rise, not uniquely efficiency loss. Rising T30 with falling P30 requires examination of inlet pressure, airflow, speed and efficiency. Rising T30 and P30 may reflect an operating point change. No temporal delay follows from the cycle equation. See EQ-COMP-WORK for specific work and power.",
+    "metadata": {
+      "relative_path": "fiches/physics/EQ-COMP.md",
+      "type": "markdown",
+      "validation_status": "draft",
+      "scope": "turbofan",
+      "title": "Compressor pressure, temperature and isentropic efficiency",
+      "id": "EQ-COMP",
+      "sources": "[{\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"Eq. (3)–(5)\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"T24,T30,P30,Ps30\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"Eq. 4\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.1.2, PDF pp. 41–43.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.3.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, non-ideal turbofan cycle, pp. 32–36.\"}]",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-COMP.md",
+      "chunk_index": 2
+    }
+  },
+  {
+    "chunk_id": "abb89eef715a16146129a8592d03ca945a78bdf2260aa70b3558c7dedd7f1c67",
+    "content": "Title: Corrected rotational speed and mass flow\n\n# Corrected rotational speed and mass flow\n\nGas turbine component performance depends on inlet total temperature and total pressure as well as physical rotational speed and mass flow.\n\nCorrected quantities are used to compare turbomachinery operating conditions under different inlet thermodynamic states.\n\nDefine the normalized inlet conditions:\n\ntheta = Tt_in/T_ref\n\ndelta = Pt_in/P_ref\n\nThe conventional corrected rotational speed is:\n\nN_corrected = N/sqrt(theta)\n\nThe conventional corrected mass flow is:\n\nmass_flow_corrected = mass_flow × sqrt(theta)/delta\n\nAll temperatures and pressures must be absolute.\n\nAt constant physical rotational speed, increasing inlet total temperature decreases corrected rotational speed.",
+    "metadata": {
+      "title": "Corrected rotational speed and mass flow",
+      "sources": "[{\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Compressor Map Basics, pp. 2–3.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, compressor characteristic equations.\"}, {\"reference\": \"Chapman, J. W., Lavelle, T. M., and Litt, J. S. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C.\"}]",
+      "validation_status": "draft",
+      "scope": "turbofan",
+      "type": "markdown",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-CORRECTED-PARAMETERS.md",
+      "id": "EQ-CORRECTED-PARAMETERS",
+      "relative_path": "fiches/physics/EQ-CORRECTED-PARAMETERS.md",
+      "chunk_index": 0
+    }
+  },
+  {
+    "chunk_id": "ec48b00f7c14fc2eab42e33792349e92ae73d350ef8cea16c7a4e9ef14354540",
+    "content": "Title: Corrected rotational speed and mass flow\n\nAt constant physical rotational speed, increasing inlet total temperature decreases corrected rotational speed.\n\nAt constant physical mass flow and inlet pressure, increasing inlet total temperature increases corrected mass flow.\n\nAt constant physical mass flow and inlet temperature, increasing inlet total pressure decreases corrected mass flow.\n\nCorrected rotational speed is related to blade circumferential velocity relative to the speed of sound.\n\nCorrected mass flow is related to the aerodynamic flow conditions at the component inlet.\n\nNf and Nc represent physical fan and core rotational speeds in C-MAPSS. NRf and NRc represent their corrected counterparts.",
+    "metadata": {
+      "scope": "turbofan",
+      "sources": "[{\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Compressor Map Basics, pp. 2–3.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, compressor characteristic equations.\"}, {\"reference\": \"Chapman, J. W., Lavelle, T. M., and Litt, J. S. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C.\"}]",
+      "title": "Corrected rotational speed and mass flow",
+      "chunk_index": 1,
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-CORRECTED-PARAMETERS.md",
+      "id": "EQ-CORRECTED-PARAMETERS",
+      "validation_status": "draft",
+      "type": "markdown",
+      "relative_path": "fiches/physics/EQ-CORRECTED-PARAMETERS.md"
+    }
+  },
+  {
+    "chunk_id": "a4c549d8e1a8626b12778a6be01e2e7b9326a01db40f3b578a1250a3cd6adf6e",
+    "content": "Title: Corrected rotational speed and mass flow\n\nNf and Nc represent physical fan and core rotational speeds in C-MAPSS. NRf and NRc represent their corrected counterparts.\n\nThe exact inlet station, reference values and normalization conventions used by C-MAPSS must be verified before reconstructing NRf or NRc from the available measurements.\n\nCorrected quantities are not necessarily percentages of maximum rotational speed.\n\nAt fixed inlet temperature, actual and corrected speeds are proportional. Differences in trends may reflect thermal operating conditions rather than degradation.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-CORRECTED-PARAMETERS.md",
+      "id": "EQ-CORRECTED-PARAMETERS",
+      "chunk_index": 2,
+      "type": "markdown",
+      "validation_status": "draft",
+      "scope": "turbofan",
+      "sources": "[{\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Compressor Map Basics, pp. 2–3.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, compressor characteristic equations.\"}, {\"reference\": \"Chapman, J. W., Lavelle, T. M., and Litt, J. S. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C.\"}]",
+      "title": "Corrected rotational speed and mass flow",
+      "relative_path": "fiches/physics/EQ-CORRECTED-PARAMETERS.md"
+    }
+  },
+  {
+    "chunk_id": "30df5a8b58622528974abe71530a0401efa99ff53c1a30275b53c8cefe38a86b",
+    "content": "Title: Mass flow rate and conservation of mass\n\n# Mass flow rate and conservation of mass\n\nMass flow rate is the mass of fluid passing through a cross-sectional area per unit time. It is expressed in kg/s or lbm/s.\n\nFor uniform flow normal to a cross-sectional area:\n\nmass_flow = rho × A × V\n\nwhere rho is static density, A is flow area and V is flow velocity.\n\nFor an ideal gas:\n\nrho = P_static/(R × T_static)\n\nCombining these equations gives:\n\nmass_flow = P_static × A × V/(R × T_static)\n\nAt constant area, velocity and static temperature, increasing static pressure increases mass flow.\n\nAt constant area, velocity and static pressure, increasing static temperature decreases mass flow.\n\nThese are conditional relationships. Pressure, temperature, density and velocity generally vary simultaneously during engine operation.",
+    "metadata": {
+      "chunk_index": 0,
+      "type": "markdown",
+      "validation_status": "draft",
+      "title": "Mass flow rate and conservation of mass",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-MASS-FLOW.md",
+      "id": "EQ-MASS-FLOW",
+      "relative_path": "fiches/physics/EQ-MASS-FLOW.md",
+      "scope": "turbofan",
+      "sources": "[{\"reference\": \"Connolly, J. W., Kopasakis, G., and Lemon, K. A. (2010). Turbofan Volume Dynamics Model for Investigations of Aero-Propulso-Servo-Elastic Effects in a Supersonic Commercial Transport. NASA/TM-2010-216069. Conservation equations, Equations 1–3.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Compressor Map Basics, pp. 2–3.\"}]"
+    }
+  },
+  {
+    "chunk_id": "ba8c857696ea3c247e0733ef3287d378f2c8117b0e66cde2127f33a7d14fb2bf",
+    "content": "Title: Mass flow rate and conservation of mass\n\nThese are conditional relationships. Pressure, temperature, density and velocity generally vary simultaneously during engine operation.\n\nThe conservation of mass for a control volume is:\n\ndm/dt = sum(mass_flow_in) - sum(mass_flow_out)\n\nUnder steady-state conditions, total incoming mass flow equals total outgoing mass flow.\n\nIn a turbofan, mass conservation must account for core airflow, bypass airflow, fuel addition, compressor bleed extraction and turbine cooling injection.\n\nMass flow is not mechanical work. Specific work is energy transferred per unit mass, while power is the rate of energy transfer.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-MASS-FLOW.md",
+      "id": "EQ-MASS-FLOW",
+      "scope": "turbofan",
+      "type": "markdown",
+      "validation_status": "draft",
+      "title": "Mass flow rate and conservation of mass",
+      "sources": "[{\"reference\": \"Connolly, J. W., Kopasakis, G., and Lemon, K. A. (2010). Turbofan Volume Dynamics Model for Investigations of Aero-Propulso-Servo-Elastic Effects in a Supersonic Commercial Transport. NASA/TM-2010-216069. Conservation equations, Equations 1–3.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Compressor Map Basics, pp. 2–3.\"}]",
+      "chunk_index": 1,
+      "relative_path": "fiches/physics/EQ-MASS-FLOW.md"
+    }
+  },
+  {
+    "chunk_id": "14d707285c3f98bb2fe47f3040430541024a3ab3506fd1efb799d0be617ea93f",
+    "content": "Title: Mass flow rate and conservation of mass\n\nMass flow is not mechanical work. Specific work is energy transferred per unit mass, while power is the rate of energy transfer.\n\nThe standard C-MAPSS measurements do not directly provide all flow areas and local flow velocities required to reconstruct absolute airflow from pressure and temperature measurements alone.",
+    "metadata": {
+      "scope": "turbofan",
+      "id": "EQ-MASS-FLOW",
+      "validation_status": "draft",
+      "sources": "[{\"reference\": \"Connolly, J. W., Kopasakis, G., and Lemon, K. A. (2010). Turbofan Volume Dynamics Model for Investigations of Aero-Propulso-Servo-Elastic Effects in a Supersonic Commercial Transport. NASA/TM-2010-216069. Conservation equations, Equations 1–3.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Compressor Map Basics, pp. 2–3.\"}]",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-MASS-FLOW.md",
+      "chunk_index": 2,
+      "relative_path": "fiches/physics/EQ-MASS-FLOW.md",
+      "type": "markdown",
+      "title": "Mass flow rate and conservation of mass"
+    }
+  },
+  {
+    "chunk_id": "a29b0639b76598baba64def4b659396e09238455269e985ed33b26a0c0ac3257",
+    "content": "Title: Total and static pressure and temperature — grandeurs totales et statiques\n\n# Total and static pressure and temperature — grandeurs totales et statiques\n\nFor steady compressible flow of a calorically perfect gas, $T_t=T+V^2/(2c_p)=T[1+(\\gamma-1)M^2/2]$. Total pressure is defined by reversible adiabatic deceleration: $P_t/P=[1+(\\gamma-1)M^2/2]^{\\gamma/(\\gamma-1)}$. T is static absolute temperature, V velocity (m/s), cp specific heat (J/kg/K), M Mach number, gamma specific heat ratio. P and Pt are absolute pressures. These are local stagnation relations, not a pressure-loss model across a compressor.\n\n\n## Mach number and total-to-static pressure relationship\n\n**Related sensors:** P30, Ps30, T30.\n\nThe Mach number is the ratio of local fluid velocity to local speed of sound:\n\nM = V / sqrt(gamma * R * T_static)",
+    "metadata": {
+      "chunk_index": 0,
+      "title": "Total and static pressure and temperature — grandeurs totales et statiques",
+      "type": "markdown",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 1, \"locator\": \"§2.2 total temperature\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2 total pressure\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Compressor Map Basics, pp. 2–3.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, nozzle modeling.\"}]",
+      "id": "EQ-TOTAL",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-TOTAL.md",
+      "relative_path": "fiches/physics/EQ-TOTAL.md",
+      "validation_status": "draft",
+      "scope": "general compressible flow; applicable under assumptions"
+    }
+  },
+  {
+    "chunk_id": "8f46dea3b67b2cc4b3af7bcb62056d4efeead548bd857d9e2558b1656e96921d",
+    "content": "Title: Total and static pressure and temperature — grandeurs totales et statiques\n\nThe Mach number is the ratio of local fluid velocity to local speed of sound:\n\nM = V / sqrt(gamma * R * T_static)\n\nFor a calorically perfect gas, the relationship between total and static pressure is:\n\nP_total / P_static = (1 + (gamma - 1) / 2 * M²)^(gamma / (gamma - 1))\n\nP30 and Ps30 represent total and static pressure at the HPC outlet. Their ratio depends on the local Mach number.\n\nAn increasing P30/Ps30 ratio may indicate an increasing local Mach number, assuming compatible pressure measurements and approximately constant gas properties.\n\nA difference between P30 and Ps30 trends does not necessarily indicate a pressure sensor fault.\n\nThe local Mach number at the HPC outlet must not be confused with aircraft flight Mach number.\n\n## Compressible mass flow and choking",
+    "metadata": {
+      "type": "markdown",
+      "relative_path": "fiches/physics/EQ-TOTAL.md",
+      "scope": "general compressible flow; applicable under assumptions",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-TOTAL.md",
+      "validation_status": "draft",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 1, \"locator\": \"§2.2 total temperature\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2 total pressure\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Compressor Map Basics, pp. 2–3.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, nozzle modeling.\"}]",
+      "title": "Total and static pressure and temperature — grandeurs totales et statiques",
+      "chunk_index": 1,
+      "id": "EQ-TOTAL"
+    }
+  },
+  {
+    "chunk_id": "83adefc60f92a63ad8bd930ce7df04a7fdc8681774516be3728bcf112edb42b6",
+    "content": "Title: Total and static pressure and temperature — grandeurs totales et statiques\n\nThe local Mach number at the HPC outlet must not be confused with aircraft flight Mach number.\n\n## Compressible mass flow and choking\n\nFor a calorically perfect gas undergoing isentropic flow, the mass flow rate through a cross-sectional area can be expressed using total pressure, total temperature and local Mach number:\n\nmass_flow = A × Pt/sqrt(Tt) × sqrt(gamma/R) × M × [1 + (gamma - 1)/2 × M²]^(-(gamma + 1)/(2 × (gamma - 1)))\n\nThe corresponding flow parameter is:\n\nmass_flow × sqrt(Tt)/Pt\n\nFor a fixed flow area and gas properties, this parameter depends on Mach number.\n\nThe mass flow parameter reaches its maximum at Mach 1.",
+    "metadata": {
+      "id": "EQ-TOTAL",
+      "relative_path": "fiches/physics/EQ-TOTAL.md",
+      "validation_status": "draft",
+      "chunk_index": 2,
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-TOTAL.md",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 1, \"locator\": \"§2.2 total temperature\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2 total pressure\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Compressor Map Basics, pp. 2–3.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, nozzle modeling.\"}]",
+      "title": "Total and static pressure and temperature — grandeurs totales et statiques",
+      "scope": "general compressible flow; applicable under assumptions",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "88f20423a94f167c590531ab7aaf0152d2a3a69222a558f8d7fb8311a40681ea",
+    "content": "Title: Total and static pressure and temperature — grandeurs totales et statiques\n\nFor a fixed flow area and gas properties, this parameter depends on Mach number.\n\nThe mass flow parameter reaches its maximum at Mach 1.\n\nWhen a limiting flow section becomes choked, further reduction in downstream pressure does not necessarily increase mass flow if upstream total conditions remain fixed.\n\nThis relationship explains why compressor and turbine performance maps may contain regions where corrected mass flow changes only slightly despite variations in pressure ratio.\n\nAbsolute mass flow cannot be calculated from total pressure and total temperature alone without the corresponding flow area and Mach number or equivalent information.",
+    "metadata": {
+      "id": "EQ-TOTAL",
+      "scope": "general compressible flow; applicable under assumptions",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-TOTAL.md",
+      "relative_path": "fiches/physics/EQ-TOTAL.md",
+      "chunk_index": 3,
+      "type": "markdown",
+      "title": "Total and static pressure and temperature — grandeurs totales et statiques",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 1, \"locator\": \"§2.2 total temperature\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2 total pressure\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Compressor Map Basics, pp. 2–3.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, nozzle modeling.\"}]",
+      "validation_status": "draft"
+    }
+  },
+  {
+    "chunk_id": "e2d15c15c4b20e9d5b172ac2e18b081a22b2f4c0882baade15a64fc0382a67f3",
+    "content": "Title: Turbine expansion, work and efficiency\n\n# Turbine expansion, work and efficiency\n\nA gas turbine extracts mechanical work from a high-temperature gas stream through expansion.\n\nFor a steady, adiabatic, uncooled turbine:\n\nw_t = ht_in - ht_out\n\nUsing constant specific heat:\n\nw_t = cp_gas × (Tt_in - Tt_out)\n\nThe power extracted from the gas stream is:\n\nPower_t = mass_flow_gas × w_t\n\nFor isentropic expansion of a calorically perfect gas:\n\nTt_out_s/Tt_in = (Pt_out/Pt_in)^((gamma - 1)/gamma)\n\nThe turbine isentropic efficiency is:\n\neta_t = (Tt_in - Tt_out)/(Tt_in - Tt_out_s)\n\nThe actual outlet total temperature is therefore:\n\nTt_out = Tt_in × [1 - eta_t × (1 - (Pt_out/Pt_in)^((gamma - 1)/gamma))]",
+    "metadata": {
+      "id": "EQ-TURB",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-TURB.md",
+      "sources": "[{\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6–3.7, Eq. 14\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.1.4, PDF pp. 45–46.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.3.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 8: Turbines.\"}]",
+      "validation_status": "draft",
+      "relative_path": "fiches/physics/EQ-TURB.md",
+      "chunk_index": 0,
+      "scope": "turbofan",
+      "title": "Turbine expansion, work and efficiency",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "1c1ab878e20bf0ca3db30c62b36b690e918a6349be7b2260ad61d2b63635f974",
+    "content": "Title: Turbine expansion, work and efficiency\n\nThe actual outlet total temperature is therefore:\n\nTt_out = Tt_in × [1 - eta_t × (1 - (Pt_out/Pt_in)^((gamma - 1)/gamma))]\n\nAt fixed turbine inlet temperature and pressure ratio, decreasing turbine efficiency reduces the extracted specific work and increases the outlet total temperature.\n\nAt fixed inlet temperature and efficiency, increasing the expansion ratio Pt_in/Pt_out increases the extracted specific work.\n\nT50 measures the LPT outlet total temperature.\n\nT50 alone cannot determine turbine work or turbine efficiency because the corresponding turbine inlet temperature and pressure ratio are required.\n\nCooling flows such as W31 and W32 introduce additional mass and enthalpy terms, limiting the direct applicability of the uncooled turbine model.\n\n## Polytropic efficiency",
+    "metadata": {
+      "type": "markdown",
+      "validation_status": "draft",
+      "id": "EQ-TURB",
+      "sources": "[{\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6–3.7, Eq. 14\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.1.4, PDF pp. 45–46.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.3.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 8: Turbines.\"}]",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-TURB.md",
+      "scope": "turbofan",
+      "chunk_index": 1,
+      "relative_path": "fiches/physics/EQ-TURB.md",
+      "title": "Turbine expansion, work and efficiency"
+    }
+  },
+  {
+    "chunk_id": "0b3341749b31e3b1e0c358d675d52586cd15c71ec8bee7d8c362763411bb0832",
+    "content": "Title: Turbine expansion, work and efficiency\n\n## Polytropic efficiency\n\nTurbine polytropic efficiency compares actual differential work extracted with ideal differential work for a specified pressure change. It differs from finite-stage isentropic efficiency. Separate cold and hot gas properties may be needed (Cihangir et al., Eq. 14).",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/physics/EQ-TURB.md",
+      "type": "markdown",
+      "id": "EQ-TURB",
+      "title": "Turbine expansion, work and efficiency",
+      "scope": "turbofan",
+      "sources": "[{\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6–3.7, Eq. 14\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.1.4, PDF pp. 45–46.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.3.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 8: Turbines.\"}]",
+      "chunk_index": 2,
+      "relative_path": "fiches/physics/EQ-TURB.md",
+      "validation_status": "draft"
+    }
+  },
+  {
+    "chunk_id": "20ce83b0c5c51e7789930d9cde1e75aba28eda9191f0ef6286bee01e4e7c8192",
+    "content": "Title: Turbofan thrust and specific fuel consumption — poussée et consommation spécifique\n\n# Turbofan thrust and specific fuel consumption — poussée et consommation spécifique\n\nA separate-flow turbofan has cold-stream and hot-stream thrust contributions. Momentum balance includes momentum flux and pressure-area terms at exhaust. The single-inlet single-exhaust equation in NASA §2.1.1 must not be used unchanged for a separate-flow turbofan. SFC is fuel mass flow divided by thrust. The supplied sensor table does not explicitly provide thrust, exhaust areas, exhaust velocities or core and bypass mass flows; direct calculation of total thrust is therefore not established. BPR alone is insufficient.\n\n## Engine efficiency and fuel consumption\n\nThrust-specific fuel consumption is defined as:\n\nTSFC = mass_flow_fuel/F\n\nThe useful propulsive power is:\n\nPower_propulsive = F × V0",
+    "metadata": {
+      "id": "THRUST",
+      "validation_status": "draft",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 1, \"locator\": \"§2.1.1–2.1.2\"}, {\"document\": \"thermodynamic_analysis_turbofan_engine_un.pdf\", \"pdf_page\": 1, \"locator\": \"Introduction\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 5, \"locator\": \"§3.8–3.10\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 1, pp. 3–5.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.2.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, Section 5.4.\"}]",
+      "chunk_index": 0,
+      "type": "markdown",
+      "relative_path": "fiches/physics/THRUST.md",
+      "title": "Turbofan thrust and specific fuel consumption — poussée et consommation spécifique",
+      "scope": "turbofan",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/THRUST.md"
+    }
+  },
+  {
+    "chunk_id": "4824a24985d4f307d7e27eb148673027ffafc3d4b7f2b3309e0a8b0b7652b8fa",
+    "content": "Title: Turbofan thrust and specific fuel consumption — poussée et consommation spécifique\n\nThrust-specific fuel consumption is defined as:\n\nTSFC = mass_flow_fuel/F\n\nThe useful propulsive power is:\n\nPower_propulsive = F × V0\n\nThe chemical power supplied by the fuel is:\n\nPower_fuel = mass_flow_fuel × LHV\n\nThe overall propulsive system efficiency is:\n\neta_overall = Power_propulsive/Power_fuel\n\nUnder consistent definitions:\n\neta_overall = eta_thermal × eta_propulsive\n\nThermal efficiency characterizes the conversion of fuel energy into useful mechanical or jet energy.\n\nPropulsive efficiency characterizes the conversion of the available jet energy into useful aircraft propulsive power.\n\nThese efficiencies must not be confused with the isentropic efficiencies of individual compressors and turbines.",
+    "metadata": {
+      "title": "Turbofan thrust and specific fuel consumption — poussée et consommation spécifique",
+      "validation_status": "draft",
+      "chunk_index": 1,
+      "relative_path": "fiches/physics/THRUST.md",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 1, \"locator\": \"§2.1.1–2.1.2\"}, {\"document\": \"thermodynamic_analysis_turbofan_engine_un.pdf\", \"pdf_page\": 1, \"locator\": \"Introduction\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 5, \"locator\": \"§3.8–3.10\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 1, pp. 3–5.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.2.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, Section 5.4.\"}]",
+      "scope": "turbofan",
+      "id": "THRUST",
+      "type": "markdown",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/THRUST.md"
+    }
+  },
+  {
+    "chunk_id": "638a36f824921d76d461d2fecf8cb88f1d4a84975591957fc605ee47b957dd9c",
+    "content": "Title: Turbofan thrust and specific fuel consumption — poussée et consommation spécifique\n\nThese efficiencies must not be confused with the isentropic efficiencies of individual compressors and turbines.\n\nThe standard C-MAPSS sensor set does not directly provide all the thrust, flight velocity and fuel energy information required to calculate these engine-level performance quantities.",
+    "metadata": {
+      "relative_path": "fiches/physics/THRUST.md",
+      "scope": "turbofan",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 1, \"locator\": \"§2.1.1–2.1.2\"}, {\"document\": \"thermodynamic_analysis_turbofan_engine_un.pdf\", \"pdf_page\": 1, \"locator\": \"Introduction\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 5, \"locator\": \"§3.8–3.10\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 1, pp. 3–5.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, Section II.2.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, Section 5.4.\"}]",
+      "validation_status": "draft",
+      "type": "markdown",
+      "id": "THRUST",
+      "title": "Turbofan thrust and specific fuel consumption — poussée et consommation spécifique",
+      "source": "src/rag_documents/knowledge_base/fiches/physics/THRUST.md",
+      "chunk_index": 2
+    }
+  },
+  {
+    "chunk_id": "94bfc30ea6b627c70a786eb45745c6ee2326d470575d40150fb79ace4545f301",
+    "content": "Title: Gas turbine component matching and off-design operation\n\n# Gas turbine component matching and off-design operation\n\nGas turbine components operate as a coupled thermodynamic and mechanical system.\n\nThe operating point of each component depends on the states of upstream and downstream components, shaft power balances, mass conservation and engine control inputs.\n\nCompressor and turbine performance maps describe the possible operating states of individual components.\n\nComponent matching determines a compatible system operating point satisfying mass flow continuity and mechanical power balances.\n\nFor a conventional two-spool turbofan, the high-pressure turbine is mechanically coupled to the high-pressure compressor, while the low-pressure turbine drives the fan and low-pressure compressor.",
+    "metadata": {
+      "chunk_index": 0,
+      "type": "markdown",
+      "scope": "turbofan",
+      "relative_path": "fiches/relationships/REL-COMPONENT-MATCHING.md",
+      "title": "Gas turbine component matching and off-design operation",
+      "id": "REL-COMPONENT-MATCHING",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-COMPONENT-MATCHING.md",
+      "sources": "[{\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III, IV and V.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, spool dynamics, Equations 25–26.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Introduction and Correlations with Speed.\"}]",
+      "validation_status": "draft"
+    }
+  },
+  {
+    "chunk_id": "2348fc797a2789af491a1052ff48543b7098c85b2fd0857d88c147ed65b316e3",
+    "content": "Title: Gas turbine component matching and off-design operation\n\nAt steady state, turbine torque balances compressor torque and other resisting torques on each shaft.\n\nDuring transient operation, a net torque imbalance changes shaft rotational speed.\n\nChanging fuel flow modifies combustion energy input and can change turbine power, shaft speeds, compressor operating points, pressures and temperatures.\n\nChanging inlet conditions can also modify the operating points of several components simultaneously.\n\nConsequently, a variation in one engine measurement can be associated with variations in several other measurements without representing a direct causal relationship between those sensors.\n\nConstant inlet conditions do not guarantee constant internal operating conditions.",
+    "metadata": {
+      "relative_path": "fiches/relationships/REL-COMPONENT-MATCHING.md",
+      "id": "REL-COMPONENT-MATCHING",
+      "type": "markdown",
+      "validation_status": "draft",
+      "scope": "turbofan",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-COMPONENT-MATCHING.md",
+      "title": "Gas turbine component matching and off-design operation",
+      "chunk_index": 1,
+      "sources": "[{\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III, IV and V.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, spool dynamics, Equations 25–26.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Introduction and Correlations with Speed.\"}]"
+    }
+  },
+  {
+    "chunk_id": "a6b3c68590dbbed58e356986db18ebc294758559e9033c8ffab64a7e6c39610f",
+    "content": "Title: Gas turbine component matching and off-design operation\n\nConstant inlet conditions do not guarantee constant internal operating conditions.\n\nOff-design performance relationships depend on the engine architecture, component maps, control strategy and operating regime.\n\nGeneral physical principles can contextualize observed sensor variations, but exact numerical predictions require an appropriate engine model and sufficient operating data.",
+    "metadata": {
+      "chunk_index": 2,
+      "relative_path": "fiches/relationships/REL-COMPONENT-MATCHING.md",
+      "scope": "turbofan",
+      "validation_status": "draft",
+      "id": "REL-COMPONENT-MATCHING",
+      "sources": "[{\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Sections III, IV and V.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, spool dynamics, Equations 25–26.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, Introduction and Correlations with Speed.\"}]",
+      "type": "markdown",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-COMPONENT-MATCHING.md",
+      "title": "Gas turbine component matching and off-design operation"
+    }
+  },
+  {
+    "chunk_id": "ec66d6b08c987b77d70e63a97867f1ac9f5f208efd578e9249dbae3155c1a906",
+    "content": "Title: Compressor operating maps and operating conditions\n\n# Compressor operating maps and operating conditions\n\nCompressor performance depends on rotational speed, airflow, pressure ratio, inlet thermodynamic conditions and component geometry.\n\nA compressor map represents the relationships between compressor pressure ratio, mass flow rate, rotational speed and efficiency.\n\nCompressor maps commonly contain:\n\n- Constant-speed lines.\n- Efficiency contours.\n- A surge boundary.\n- A high-flow or choking region.\n- An operating line.\n\nThe operating point results from the matching of the compressor with the other engine components and the control system.\n\nAt a given rotational speed, different mass flow rates can correspond to different pressure ratios and efficiencies.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-COMPRESSOR-MAPS.md",
+      "title": "Compressor operating maps and operating conditions",
+      "id": "REL-COMPRESSOR-MAPS",
+      "sources": "[{\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 6: Compressors, pp. 10–12, Figure 12.\"}, {\"reference\": \"Williams, J. M. (2022). Design of a Efficient Turbofan Engine with Afterburner(s), Chapter 6, compressor maps and off-design analysis.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.2.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, pp. 2–8.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equation 6.\"}]",
+      "validation_status": "draft",
+      "relative_path": "fiches/relationships/REL-COMPRESSOR-MAPS.md",
+      "scope": "turbofan",
+      "chunk_index": 0,
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "3c0e7da57789a186cae5b4e1add24be48551799b571803db46e24c9b09f2b5a2",
+    "content": "Title: Compressor operating maps and operating conditions\n\nAt a given rotational speed, different mass flow rates can correspond to different pressure ratios and efficiencies.\n\nTherefore, rotational speed alone does not uniquely determine compressor outlet pressure or temperature.\n\nVariable stator vanes and compressor bleed valves modify airflow conditions and compressor operating characteristics, particularly during off-design operation.\n\nNc and NRc provide information about core shaft speed. Nf and NRf provide information about fan or low-pressure shaft speed.\n\nP30 and T30 describe HPC outlet thermodynamic conditions, but they are insufficient to locate an exact HPC operating point without additional information such as inlet pressure, corrected airflow and the appropriate compressor map.",
+    "metadata": {
+      "type": "markdown",
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-COMPRESSOR-MAPS.md",
+      "chunk_index": 1,
+      "title": "Compressor operating maps and operating conditions",
+      "sources": "[{\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 6: Compressors, pp. 10–12, Figure 12.\"}, {\"reference\": \"Williams, J. M. (2022). Design of a Efficient Turbofan Engine with Afterburner(s), Chapter 6, compressor maps and off-design analysis.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.2.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, pp. 2–8.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equation 6.\"}]",
+      "id": "REL-COMPRESSOR-MAPS",
+      "relative_path": "fiches/relationships/REL-COMPRESSOR-MAPS.md",
+      "scope": "turbofan"
+    }
+  },
+  {
+    "chunk_id": "67d16d9eb71fb1e13cd90d2e17a348cf80f04de1a5f04023d8c9cac342bf8c9f",
+    "content": "Title: Compressor operating maps and operating conditions\n\nA constant rotational speed does not necessarily imply constant compressor pressure ratio, airflow or efficiency.\n\n\n## Physical interpretation of compressor speed lines\n\nA compressor speed line represents the possible operating points at a constant corrected rotational speed.\n\nAlong a speed line, corrected mass flow, pressure ratio, specific work and efficiency can vary simultaneously.\n\nTwo dimensionless parameters used to interpret compressor aerodynamic performance are:\n\nflow_coefficient = V_axial/u\n\nwork_coefficient = specific_work/u²\n\nwhere V_axial is the axial flow velocity and u is the blade circumferential velocity.\n\nThe relationship between flow coefficient and work coefficient depends on blade geometry, flow incidence, compressibility and aerodynamic losses.",
+    "metadata": {
+      "validation_status": "draft",
+      "relative_path": "fiches/relationships/REL-COMPRESSOR-MAPS.md",
+      "scope": "turbofan",
+      "type": "markdown",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-COMPRESSOR-MAPS.md",
+      "title": "Compressor operating maps and operating conditions",
+      "id": "REL-COMPRESSOR-MAPS",
+      "sources": "[{\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 6: Compressors, pp. 10–12, Figure 12.\"}, {\"reference\": \"Williams, J. M. (2022). Design of a Efficient Turbofan Engine with Afterburner(s), Chapter 6, compressor maps and off-design analysis.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.2.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, pp. 2–8.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equation 6.\"}]",
+      "chunk_index": 2
+    }
+  },
+  {
+    "chunk_id": "f6c634467b79b1f166629e7bc0ceb16c06cb12a4c0cba0a8af4252cad6285130",
+    "content": "Title: Compressor operating maps and operating conditions\n\nThe relationship between flow coefficient and work coefficient depends on blade geometry, flow incidence, compressibility and aerodynamic losses.\n\nAt low to moderate subsonic flow conditions, the relationship may be approximately linear over a limited operating range.\n\nNear surge or choke, aerodynamic losses and flow limitations modify these relationships.\n\nIn some compressor configurations, choking can cause corrected mass flow or specific work to remain approximately constant over a range of pressure ratios.\n\nTherefore, constant corrected speed does not imply constant pressure ratio, temperature rise, efficiency or specific work.",
+    "metadata": {
+      "relative_path": "fiches/relationships/REL-COMPRESSOR-MAPS.md",
+      "type": "markdown",
+      "id": "REL-COMPRESSOR-MAPS",
+      "sources": "[{\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 6: Compressors, pp. 10–12, Figure 12.\"}, {\"reference\": \"Williams, J. M. (2022). Design of a Efficient Turbofan Engine with Afterburner(s), Chapter 6, compressor maps and off-design analysis.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.2.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, pp. 2–8.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equation 6.\"}]",
+      "scope": "turbofan",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-COMPRESSOR-MAPS.md",
+      "title": "Compressor operating maps and operating conditions",
+      "chunk_index": 3,
+      "validation_status": "draft"
+    }
+  },
+  {
+    "chunk_id": "8773f5aba19cbfd438d4accea8fc43c913f4b5d5496582681650d4ce601343d5",
+    "content": "Title: Compressor operating maps and operating conditions\n\nTherefore, constant corrected speed does not imply constant pressure ratio, temperature rise, efficiency or specific work.\n\nSimilarly, an increase in corrected speed does not establish a unique increase in outlet pressure without information about the corresponding operating point.\n\nFor the HPC, interpreting relationships between NRc, P30 and T30 requires knowledge of inlet conditions, corrected airflow and compressor performance characteristics.",
+    "metadata": {
+      "title": "Compressor operating maps and operating conditions",
+      "scope": "turbofan",
+      "relative_path": "fiches/relationships/REL-COMPRESSOR-MAPS.md",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-COMPRESSOR-MAPS.md",
+      "chunk_index": 4,
+      "id": "REL-COMPRESSOR-MAPS",
+      "validation_status": "draft",
+      "type": "markdown",
+      "sources": "[{\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 6: Compressors, pp. 10–12, Figure 12.\"}, {\"reference\": \"Williams, J. M. (2022). Design of a Efficient Turbofan Engine with Afterburner(s), Chapter 6, compressor maps and off-design analysis.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.2.\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, pp. 2–8.\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.C, Equation 6.\"}]"
+    }
+  },
+  {
+    "chunk_id": "29625235a6f718861131b39da81bfc4d33518071c6c981773181ffd8cde8e859",
+    "content": "Title: Desired fan speed, measured fan speed and fuel flow\n\n# Desired fan speed, measured fan speed and fuel flow\n\nIn the default closed-loop C-MAPSS v2 model, throttle input is converted to desired fan speed. The scheduled fan-speed controller compares desired and measured speed to calculate a fuel-flow adjustment. This is the documented simulator control architecture, not proof that the dataset exposes the complete controller state or a fixed response delay.\n\nSource: S18 — §2.0, printed p.3 — https://ntrs.nasa.gov/api/citations/20120003211/downloads/20120003211.pdf#page=9\n\n\n## Fan speed demand and tracking error\n\n**Related sensors:** Nf, Nf_dmd, NRf, PCNfR_dmd, Phi.\n\nNf_dmd represents a fan rotational speed demand, whereas Nf represents actual fan rotational speed.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-DYN-CONTROL.md",
+      "sources": "[{\"id\": \"S18\", \"url\": \"https://ntrs.nasa.gov/api/citations/20120003211/downloads/20120003211.pdf#page=9\", \"locator\": \"§2.0, printed p.3\"}]",
+      "title": "Desired fan speed, measured fan speed and fuel flow",
+      "chunk_index": 0,
+      "relative_path": "fiches/relationships/REL-DYN-CONTROL.md",
+      "validation_status": "draft",
+      "scope": "documented model or transient mechanism; not universal C-MAPSS signature",
+      "type": "markdown",
+      "id": "REL-DYN-CONTROL"
+    }
+  },
+  {
+    "chunk_id": "857db4719e43031e37d778be01d78e812a3405b21b4495a221f92d5cd1a3fdfd",
+    "content": "Title: Desired fan speed, measured fan speed and fuel flow\n\nNf_dmd represents a fan rotational speed demand, whereas Nf represents actual fan rotational speed.\n\nWhen both quantities use compatible units and definitions, the tracking error can be expressed as:\n\nspeed_error = Nf_dmd - Nf\n\nA positive error indicates that actual fan speed is below the demanded value.\n\nA temporary tracking error may occur during acceleration because shaft inertia prevents an instantaneous response.\n\nPersistent tracking errors may be associated with control limitations, actuator behavior, component performance or measurement errors.\n\nPCNfR_dmd represents a corrected fan speed demand. Its exact scaling and correction convention must be established before comparing it directly with NRf.\n\nA tracking error alone is not sufficient to diagnose a control system fault.",
+    "metadata": {
+      "id": "REL-DYN-CONTROL",
+      "type": "markdown",
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-DYN-CONTROL.md",
+      "relative_path": "fiches/relationships/REL-DYN-CONTROL.md",
+      "scope": "documented model or transient mechanism; not universal C-MAPSS signature",
+      "title": "Desired fan speed, measured fan speed and fuel flow",
+      "chunk_index": 1,
+      "sources": "[{\"id\": \"S18\", \"url\": \"https://ntrs.nasa.gov/api/citations/20120003211/downloads/20120003211.pdf#page=9\", \"locator\": \"§2.0, printed p.3\"}]"
+    }
+  },
+  {
+    "chunk_id": "d18b95da18f600567b9a826d29f1194da912e3463bd47262a1aef6b2a540bd60",
+    "content": "Title: Fuel flow, turbine torque and spool speed — réponse transitoire\n\n# Fuel flow, turbine torque and spool speed — réponse transitoire\n\nIn the two-shaft gas turbine mechanism described by Kratz, a fuel-flow change alters turbine gas-path energy and extracted power. During acceleration or deceleration, compressor and turbine torques temporarily differ, changing shaft speed. Shaft inertia prevents an instantaneous speed response. This mechanism concerns power transients, not a quantified delay between C-MAPSS cycle samples.\n\n\nSource: S16 — p.1, Introduction — https://ntrs.nasa.gov/api/citations/20220016302/downloads/TransientOptimization_7.pdf#page=1\n\n\n## Shaft rotational dynamics and mechanical equilibrium\n\nThe rotational dynamics of an engine shaft follow the angular momentum balance:\n\nJ × d(omega)/dt = torque_turbine - torque_compressor - torque_other",
+    "metadata": {
+      "chunk_index": 0,
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-DYN-TORQUE.md",
+      "scope": "documented model or transient mechanism; not universal C-MAPSS signature",
+      "id": "REL-DYN-TORQUE",
+      "title": "Fuel flow, turbine torque and spool speed — réponse transitoire",
+      "relative_path": "fiches/relationships/REL-DYN-TORQUE.md",
+      "sources": "[{\"id\": \"S16\", \"url\": \"https://ntrs.nasa.gov/api/citations/20220016302/downloads/TransientOptimization_7.pdf#page=1\", \"locator\": \"p.1, Introduction\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.H, Equation 15.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, Equations 25–26.\"}]",
+      "validation_status": "draft",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "ea247362259c3f717827bf60aa3d029796d4df8d9258a7b7b483051e78b4799d",
+    "content": "Title: Fuel flow, turbine torque and spool speed — réponse transitoire\n\nThe rotational dynamics of an engine shaft follow the angular momentum balance:\n\nJ × d(omega)/dt = torque_turbine - torque_compressor - torque_other\n\nwhere J is the shaft moment of inertia and omega is angular velocity.\n\nFor shaft speed N expressed in rpm:\n\ndN/dt = 60/(2 × pi × J) × net_torque\n\nWhen turbine torque exceeds the total resisting torque, the shaft accelerates.\n\nWhen turbine torque is lower than the total resisting torque, the shaft decelerates.\n\nAt steady state, the net torque is zero and rotational speed remains constant.\n\nConstant rotational speed does not imply zero mechanical power. Turbine and compressor powers can be large while their torques remain balanced.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-DYN-TORQUE.md",
+      "title": "Fuel flow, turbine torque and spool speed — réponse transitoire",
+      "sources": "[{\"id\": \"S16\", \"url\": \"https://ntrs.nasa.gov/api/citations/20220016302/downloads/TransientOptimization_7.pdf#page=1\", \"locator\": \"p.1, Introduction\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.H, Equation 15.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, Equations 25–26.\"}]",
+      "type": "markdown",
+      "chunk_index": 1,
+      "id": "REL-DYN-TORQUE",
+      "scope": "documented model or transient mechanism; not universal C-MAPSS signature",
+      "validation_status": "draft",
+      "relative_path": "fiches/relationships/REL-DYN-TORQUE.md"
+    }
+  },
+  {
+    "chunk_id": "f5e8d972f8c703b409dda76b4921a4068d216799968087dc4dbd309363ecf202",
+    "content": "Title: Fuel flow, turbine torque and spool speed — réponse transitoire\n\nConstant rotational speed does not imply zero mechanical power. Turbine and compressor powers can be large while their torques remain balanced.\n\nThe high-pressure and low-pressure shafts have separate mechanical balances but remain coupled through the engine gas path.\n\nNf and Nc describe the corresponding physical rotational speeds.\n\nSuccessive C-MAPSS operating cycles must not automatically be interpreted as equally spaced physical time measurements in seconds.\n\nA speed variation between operating cycles does not directly provide instantaneous shaft acceleration or net torque without appropriate timing information.",
+    "metadata": {
+      "title": "Fuel flow, turbine torque and spool speed — réponse transitoire",
+      "chunk_index": 2,
+      "sources": "[{\"id\": \"S16\", \"url\": \"https://ntrs.nasa.gov/api/citations/20220016302/downloads/TransientOptimization_7.pdf#page=1\", \"locator\": \"p.1, Introduction\"}, {\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.H, Equation 15.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, Equations 25–26.\"}]",
+      "relative_path": "fiches/relationships/REL-DYN-TORQUE.md",
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-DYN-TORQUE.md",
+      "scope": "documented model or transient mechanism; not universal C-MAPSS signature",
+      "id": "REL-DYN-TORQUE",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "b93834489c0110ef2f5dedf0583cfabce386f7c5ac93865ab6b4cb57d36945e4",
+    "content": "Title: HPC–HPT interaction — high-pressure spool power balance\n\n# HPC–HPT interaction — high-pressure spool power balance\n\nDocumented coupling — Cihangir et al. use a high-pressure spool power balance to calculate turbine outlet conditions in a parametric turbofan cycle (S05, PDF p.4, §3.6, Eq.11). The HPT drives the HPC; the balance includes shaft mechanical efficiency. This is an equilibrium relationship, not a prediction of core speed Nc during a transient. See REL-DYN-TORQUE for the documented transient mechanism.\n\n## Core speed and high-pressure spool dynamics\n\n**Related sensors:** Nc, NRc, T24, T30, P30, Ps30, farB.\n\nThe HPT and HPC are mechanically coupled through the high-pressure shaft.\n\nThe rotational acceleration of the high-pressure spool depends on the difference between turbine driving torque and compressor resisting torque:",
+    "metadata": {
+      "relative_path": "fiches/relationships/REL-HP.md",
+      "scope": "turbofan",
+      "title": "HPC–HPT interaction — high-pressure spool power balance",
+      "sources": "[{\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6, Eq. 11\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 10, \"locator\": \"§3.8\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"Nc\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 21 and 36.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1.4 and 4.4.\"}]",
+      "type": "markdown",
+      "validation_status": "draft",
+      "id": "REL-HP",
+      "chunk_index": 0,
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-HP.md"
+    }
+  },
+  {
+    "chunk_id": "e149335a31088064309db71901677858aa46223b51f0d962779bd27a54e00056",
+    "content": "Title: HPC–HPT interaction — high-pressure spool power balance\n\nThe rotational acceleration of the high-pressure spool depends on the difference between turbine driving torque and compressor resisting torque:\n\nJ * d(omega)/dt = torque_HPT - torque_HPC - torque_losses\n\nAn increase in Nc indicates a positive net accelerating torque over the corresponding physical time interval.\n\nChanges in core speed influence the compressor operating point and can modify pressure ratio, airflow and temperature rise.\n\nHowever, compressor pressure and temperature are not determined by rotational speed alone. They also depend on corrected airflow, inlet conditions, component health and engine control.\n\nA correlation between Nc and P30 does not establish a unique causal direction.\n\n## High-pressure shaft energy balance",
+    "metadata": {
+      "validation_status": "draft",
+      "scope": "turbofan",
+      "chunk_index": 1,
+      "sources": "[{\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6, Eq. 11\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 10, \"locator\": \"§3.8\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"Nc\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 21 and 36.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1.4 and 4.4.\"}]",
+      "relative_path": "fiches/relationships/REL-HP.md",
+      "type": "markdown",
+      "id": "REL-HP",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-HP.md",
+      "title": "HPC–HPT interaction — high-pressure spool power balance"
+    }
+  },
+  {
+    "chunk_id": "8c4e66f1ac767784d96ed5e8f2b3a58558e95497041f704f549256ddc291d2b0",
+    "content": "Title: HPC–HPT interaction — high-pressure spool power balance\n\nA correlation between Nc and P30 does not establish a unique causal direction.\n\n## High-pressure shaft energy balance\n\nIn a conventional two-spool turbofan, the high-pressure turbine supplies mechanical power to the high-pressure compressor.\n\nUnder steady-state operating conditions:\n\neta_m_HP × Power_HPT = Power_HPC + Power_accessories_HP\n\nFor simplified adiabatic component models:\n\nPower_HPC = mass_flow_air × cp_air × (T30 - T24)\n\nPower_HPT = mass_flow_gas × (ht_HPT_in - ht_HPT_out)\n\nAn increase in HPC power demand must be matched by the available HPT power during steady operation.\n\nDuring transient operation, a mismatch between turbine torque and compressor resisting torque changes the rotational speed of the high-pressure shaft.",
+    "metadata": {
+      "scope": "turbofan",
+      "title": "HPC–HPT interaction — high-pressure spool power balance",
+      "relative_path": "fiches/relationships/REL-HP.md",
+      "type": "markdown",
+      "sources": "[{\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6, Eq. 11\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 10, \"locator\": \"§3.8\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"Nc\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 21 and 36.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1.4 and 4.4.\"}]",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-HP.md",
+      "id": "REL-HP",
+      "validation_status": "draft",
+      "chunk_index": 2
+    }
+  },
+  {
+    "chunk_id": "8f0f8dd3c0418df808216472464440f52e916e424a56b21700c826849cfa5e16",
+    "content": "Title: HPC–HPT interaction — high-pressure spool power balance\n\nNc provides information about the shaft rotational speed but does not directly measure shaft power or torque.\n\nThe available temperature measurements do not directly provide the complete HPT enthalpy drop.",
+    "metadata": {
+      "id": "REL-HP",
+      "validation_status": "draft",
+      "scope": "turbofan",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-HP.md",
+      "chunk_index": 3,
+      "relative_path": "fiches/relationships/REL-HP.md",
+      "sources": "[{\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6, Eq. 11\"}, {\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 10, \"locator\": \"§3.8\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"Nc\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 21 and 36.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1.4 and 4.4.\"}]",
+      "title": "HPC–HPT interaction — high-pressure spool power balance",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "87c04724ee83033100c159febbb8e1e1d2df64dab7d8c01f327159101a54f3dc",
+    "content": "Title: Engine inlet thermodynamic conditions\n\n# Engine inlet thermodynamic conditions\n\nThe engine inlet supplies airflow to the fan and compressor system. Its thermodynamic state depends on atmospheric conditions, flight velocity and inlet aerodynamic performance.\n\nFor a calorically perfect gas, the relationship between static temperature and total temperature is:\n\nTt = T × [1 + (gamma - 1)/2 × M²]\n\nwhere M is the local Mach number.\n\nThe corresponding isentropic total-to-static pressure relationship is:\n\nPt/P = [1 + (gamma - 1)/2 × M²]^(gamma/(gamma - 1))\n\nIn an adiabatic inlet without shaft work, total temperature remains approximately constant along the flow path. Static temperature can increase when the airflow decelerates.",
+    "metadata": {
+      "title": "Engine inlet thermodynamic conditions",
+      "scope": "turbofan",
+      "chunk_index": 0,
+      "relative_path": "fiches/relationships/REL-INLET-STATE.md",
+      "type": "markdown",
+      "id": "REL-INLET-STATE",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.3, 1.5 and 4.1.1, PDF pp. 11–15 and 39–41.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 5: Intakes, pp. 1–3.\"}]",
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-INLET-STATE.md"
+    }
+  },
+  {
+    "chunk_id": "714a4ffd6c0b080929322b8a48d43c016045d0f2d0c14863746b5e53e2671673",
+    "content": "Title: Engine inlet thermodynamic conditions\n\nReal inlet losses reduce total pressure recovery without necessarily producing a significant change in total temperature.\n\nT2 measures the total temperature at the fan inlet. It therefore depends on the incoming atmospheric temperature and the kinetic energy of the incoming airflow.\n\nP2 represents the fan inlet pressure. Its exact static or total pressure convention must be verified before applying stagnation pressure equations.\n\nConstant T2 and P2 measurements indicate stable recorded inlet quantities. They do not establish that shaft speeds, fuel flow, internal pressure ratios or component efficiencies remain constant.\n\nInlet temperature is also relevant to the interpretation of corrected rotational speeds.",
+    "metadata": {
+      "scope": "turbofan",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.3, 1.5 and 4.1.1, PDF pp. 11–15 and 39–41.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 5: Intakes, pp. 1–3.\"}]",
+      "chunk_index": 1,
+      "relative_path": "fiches/relationships/REL-INLET-STATE.md",
+      "type": "markdown",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-INLET-STATE.md",
+      "validation_status": "draft",
+      "id": "REL-INLET-STATE",
+      "title": "Engine inlet thermodynamic conditions"
+    }
+  },
+  {
+    "chunk_id": "b124d4b8fcbc0e70cf336dc73586f60a01abd8975e22d8e92862b115552c8414",
+    "content": "Title: Low-pressure spool power balance and T24–T50 coupling\n\n# Low-pressure spool power balance and T24–T50 coupling\n\nIn a conventional direct-drive two-spool turbofan, the low-pressure turbine supplies mechanical power to the fan and low-pressure compressor through the low-pressure shaft.\n\nT24 represents the LPC outlet total temperature, while T50 represents the LPT outlet total temperature.\n\nThe steady-state low-pressure shaft power balance can be expressed as:\n\neta_m × Power_LPT = Power_fan + Power_LPC + Power_accessories\n\nwhere eta_m represents the mechanical transmission efficiency.\n\nThe low-pressure turbine power is approximately:\n\nPower_LPT = mass_flow_gas × (ht_LPT_in - ht50)\n\nThe fan power depends on the airflow processed by the fan and its specific enthalpy increase.",
+    "metadata": {
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 10, \"locator\": \"Eq. 3.23–3.30\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, turbine-compressor-fan matching.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.4.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, turbine-compressor-fan matching, pp. 21 and 36.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.4, PDF pp. 55–56.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapters 6 and 8.\"}]",
+      "chunk_index": 0,
+      "scope": "turbofan",
+      "title": "Low-pressure spool power balance and T24–T50 coupling",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-LP.md",
+      "relative_path": "fiches/relationships/REL-LP.md",
+      "type": "markdown",
+      "validation_status": "draft",
+      "id": "REL-LP"
+    }
+  },
+  {
+    "chunk_id": "593d711dabdd5ed8b6abed35e23721e54daec1c7185855cb559f582085d961fa",
+    "content": "Title: Low-pressure spool power balance and T24–T50 coupling\n\nPower_LPT = mass_flow_gas × (ht_LPT_in - ht50)\n\nThe fan power depends on the airflow processed by the fan and its specific enthalpy increase.\n\nThe LPC power depends on the core airflow and its specific enthalpy increase.\n\nThe fan processes both core and bypass airflow. Consequently, the bypass ratio influences the fan power requirement.\n\nThe temperature difference T24 - T2 describes the cumulative total temperature increase along the low-pressure core compression path. It provides information about the specific energy transferred to that airflow.\n\nAt fixed LPT inlet enthalpy, gas mass flow and mechanical efficiency, an increase in required low-pressure shaft power requires greater turbine enthalpy extraction and therefore lower LPT outlet enthalpy.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-LP.md",
+      "scope": "turbofan",
+      "validation_status": "draft",
+      "chunk_index": 1,
+      "type": "markdown",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 10, \"locator\": \"Eq. 3.23–3.30\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, turbine-compressor-fan matching.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.4.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, turbine-compressor-fan matching, pp. 21 and 36.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.4, PDF pp. 55–56.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapters 6 and 8.\"}]",
+      "title": "Low-pressure spool power balance and T24–T50 coupling",
+      "id": "REL-LP",
+      "relative_path": "fiches/relationships/REL-LP.md"
+    }
+  },
+  {
+    "chunk_id": "88f6a33ccef8829212e901fb9058064622dc76c8ea1e0cc507b813970c88fd3a",
+    "content": "Title: Low-pressure spool power balance and T24–T50 coupling\n\nHowever, changes in fuel flow, turbine inlet conditions, mass flow and engine control may modify this relationship.\n\nThere is no universal positive or negative relationship between T24 and T50 across operating cycles.\n\n## Shaft dynamics\n\nA net torque imbalance changes fan speed; speed alone cannot identify driving or resisting torque. Changes in Nf can influence P15 and airflow distribution depending on maps and control. The NASA ITB architecture is an example of equilibrium power matching, not a C-MAPSS station model. See REL-DYN-TORQUE.",
+    "metadata": {
+      "chunk_index": 2,
+      "id": "REL-LP",
+      "type": "markdown",
+      "validation_status": "draft",
+      "scope": "turbofan",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-LP.md",
+      "title": "Low-pressure spool power balance and T24–T50 coupling",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 10, \"locator\": \"Eq. 3.23–3.30\"}, {\"document\": \"energy_and_performance_analysis_turbofan.pdf\", \"pdf_page\": 4, \"locator\": \"§3.6\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, turbine-compressor-fan matching.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.4.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, turbine-compressor-fan matching, pp. 21 and 36.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.4, PDF pp. 55–56.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapters 6 and 8.\"}]",
+      "relative_path": "fiches/relationships/REL-LP.md"
+    }
+  },
+  {
+    "chunk_id": "da7c77dd8c2cf9e58d25ddbe4d9e3f1f4d2575118223ed2de2a83689a7186d51",
+    "content": "Title: Low-pressure and overall core compression\n\n# Low-pressure and overall core compression\n\nThe overall core compression process includes the successive compression processes occurring between the fan inlet and the high-pressure compressor outlet.\n\nThe cumulative total temperature ratio can be decomposed into individual compression temperature ratios:\n\nT30/T2 = (T24/T2) × (T30/T24)\n\nThe cumulative temperature increase can also be decomposed:\n\nT30 - T2 = (T24 - T2) + (T30 - T24)\n\nFor approximately adiabatic compression and constant specific heat, the overall specific enthalpy increase is:\n\ndelta_h_core = cp × (T30 - T2)\n\nThe high-pressure compression contribution is:\n\ndelta_h_HPC = cp × (T30 - T24)\n\nThe low-pressure core compression contribution is:\n\ndelta_h_LP = cp × (T24 - T2)",
+    "metadata": {
+      "validation_status": "draft",
+      "type": "markdown",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1.2 and 4.4, PDF pp. 41–43 and 55–56.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 19–21 and 34–36.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.4, PDF pp. 55–56.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 6: Compressors, pp. 8–9.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 16–18 and 32–33.\"}]",
+      "title": "Low-pressure and overall core compression",
+      "id": "REL-OVERALL-COMPRESSION",
+      "chunk_index": 0,
+      "scope": "turbofan",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-OVERALL-COMPRESSION.md",
+      "relative_path": "fiches/relationships/REL-OVERALL-COMPRESSION.md"
+    }
+  },
+  {
+    "chunk_id": "5d54eef2ca51364e4a31b87227f095de2e6cf537f45c909b6ac7e00f8ef312c5",
+    "content": "Title: Low-pressure and overall core compression\n\ndelta_h_HPC = cp × (T30 - T24)\n\nThe low-pressure core compression contribution is:\n\ndelta_h_LP = cp × (T24 - T2)\n\nFor successive compatible total pressure stations, the overall pressure ratio is the product of the individual component pressure ratios.\n\nIf P2 is confirmed to represent the total pressure at the fan inlet, P30/P2 can be used as an overall core compression pressure ratio between these measurement stations.\n\nIt must not be interpreted as the isolated HPC pressure ratio.\n\nA constant T2 does not require T30 to remain constant. T30 also depends on the temperature rise produced by the successive compression stages, their pressure ratios and their efficiencies.",
+    "metadata": {
+      "type": "markdown",
+      "scope": "turbofan",
+      "title": "Low-pressure and overall core compression",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1.2 and 4.4, PDF pp. 41–43 and 55–56.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 19–21 and 34–36.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.4, PDF pp. 55–56.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 6: Compressors, pp. 8–9.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 16–18 and 32–33.\"}]",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-OVERALL-COMPRESSION.md",
+      "chunk_index": 1,
+      "id": "REL-OVERALL-COMPRESSION",
+      "relative_path": "fiches/relationships/REL-OVERALL-COMPRESSION.md",
+      "validation_status": "draft"
+    }
+  },
+  {
+    "chunk_id": "605402721d383718baaaa2d481e688c49cf77aa220323191c37abfc28aca27a5",
+    "content": "Title: Low-pressure and overall core compression\n\nThese relationships describe the thermodynamic state changes along the core flow path. They do not directly determine the cause of temporal variations.\n\n## Low-pressure core and bypass paths\n\nThe fan processes core and bypass air; LPC further compresses core air. T24 - T2 includes fan core compression and is not the LPC rise alone. P15 is bypass duct total pressure, not LPC outlet pressure. T24/T2 and P15/P2 need not describe the same process and cannot generally yield exact efficiency. At comparable ratios and efficiencies, warmer inlet air raises downstream temperature. Ambient conditions affect corrected speed and operating points. See EQ-COMP and EQ-COMP-WORK.",
+    "metadata": {
+      "scope": "turbofan",
+      "id": "REL-OVERALL-COMPRESSION",
+      "relative_path": "fiches/relationships/REL-OVERALL-COMPRESSION.md",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1.2 and 4.4, PDF pp. 41–43 and 55–56.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 19–21 and 34–36.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Section 4.4, PDF pp. 55–56.\"}, {\"reference\": \"AP3456, Volume 3 — Propulsion, Chapter 6: Compressors, pp. 8–9.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 16–18 and 32–33.\"}]",
+      "title": "Low-pressure and overall core compression",
+      "type": "markdown",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-OVERALL-COMPRESSION.md",
+      "chunk_index": 2,
+      "validation_status": "draft"
+    }
+  },
+  {
+    "chunk_id": "b0bb4877552204a8df0b3e6a852b4ae6631b7c146f4cd8bb884e812737053097",
+    "content": "Title: P30 and Ps30 — HPC outlet total/static pressure\n\n# P30 and Ps30 — HPC outlet total/static pressure\n\nPhysical principle and sensor mapping — P30 is HPC outlet total pressure and Ps30 is HPC outlet static pressure in the supplied table (S12, p.1). NASA S10 §2.2 defines total pressure through reversible adiabatic deceleration and relates it to static pressure and Mach number for a perfect gas. Application to these two variables requires a common flow state and compatible absolute pressure units. Neither the source nor the sensor table establishes a specific fault signature or mass-flow change. See EQ-TOTAL for the source equation.\n\n\n## Joint interpretation of HPC outlet pressures\n\n**Related sensors:** P30, Ps30, T30.\n\nP30 and Ps30 describe different pressure quantities at the HPC outlet.",
+    "metadata": {
+      "title": "P30 and Ps30 — HPC outlet total/static pressure",
+      "type": "markdown",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"P30, Ps30\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.1, 1.3 and 1.5.\"}]",
+      "relative_path": "fiches/relationships/REL-P30-PS30.md",
+      "scope": "turbofan",
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-P30-PS30.md",
+      "chunk_index": 0,
+      "id": "REL-P30-PS30"
+    }
+  },
+  {
+    "chunk_id": "fd96c14c629ebb40d33fd52ef925873db93edfc6baa1f6edc92cb5d9c84272d1",
+    "content": "Title: P30 and Ps30 — HPC outlet total/static pressure\n\n**Related sensors:** P30, Ps30, T30.\n\nP30 and Ps30 describe different pressure quantities at the HPC outlet.\n\nP30 includes the effect of fluid motion through the stagnation pressure definition, whereas Ps30 represents local static pressure.\n\nUnder compatible flow conditions, the ratio P30/Ps30 is related to the local Mach number.\n\nIf both pressures increase proportionally, their ratio remains constant, which is consistent with approximately constant local Mach number under constant gas properties.\n\nIf P30 increases faster than Ps30 in relative terms, their ratio increases.",
+    "metadata": {
+      "id": "REL-P30-PS30",
+      "scope": "turbofan",
+      "relative_path": "fiches/relationships/REL-P30-PS30.md",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"P30, Ps30\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.1, 1.3 and 1.5.\"}]",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-P30-PS30.md",
+      "title": "P30 and Ps30 — HPC outlet total/static pressure",
+      "chunk_index": 1,
+      "validation_status": "draft",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "1a9710a15bb1dd4334e7aca531305cebbed440d40c96ec0b1be06d61ea19267b",
+    "content": "Title: P30 and Ps30 — HPC outlet total/static pressure\n\nIf P30 increases faster than Ps30 in relative terms, their ratio increases.\n\nChanges in this pressure ratio may reflect changes in local flow conditions. They do not independently establish changes in mass flow rate, compressor efficiency or component health.\n## Local Mach number and thermodynamic state\n\nIf P30 and Ps30 represent compatible total and static pressures at the same HPC outlet station, their ratio can be related to the local Mach number.\n\nFor a calorically perfect gas:\n\nM = sqrt[2/(gamma - 1) × ((P30/Ps30)^((gamma - 1)/gamma) - 1)]\n\nIf T30 represents the corresponding local total temperature, the static temperature can be estimated as:\n\nT_static = T30/[1 + (gamma - 1)/2 × M²]\n\nThe local flow velocity is:\n\nV = M × sqrt(gamma × R × T_static)",
+    "metadata": {
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"P30, Ps30\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.1, 1.3 and 1.5.\"}]",
+      "type": "markdown",
+      "scope": "turbofan",
+      "title": "P30 and Ps30 — HPC outlet total/static pressure",
+      "chunk_index": 2,
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-P30-PS30.md",
+      "validation_status": "draft",
+      "relative_path": "fiches/relationships/REL-P30-PS30.md",
+      "id": "REL-P30-PS30"
+    }
+  },
+  {
+    "chunk_id": "c7b145f9341e99290d15bb7a1f59c4104a1c4301f5980bd55e9d65ae55566c96",
+    "content": "Title: P30 and Ps30 — HPC outlet total/static pressure\n\nT_static = T30/[1 + (gamma - 1)/2 × M²]\n\nThe local flow velocity is:\n\nV = M × sqrt(gamma × R × T_static)\n\nThe local gas density can be estimated using:\n\nrho = Ps30/(R × T_static)\n\nAll pressures and temperatures must be expressed in compatible absolute units.\n\nThese equations require consistent measurement stations and appropriate gas properties.\n\nThe resulting Mach number describes the local compressor outlet flow, not the aircraft flight Mach number.\n\nThe physical plausibility of the calculated state must be verified before interpreting the result. Inconsistent pressure conventions or measurement locations invalidate the direct application of these equations.",
+    "metadata": {
+      "relative_path": "fiches/relationships/REL-P30-PS30.md",
+      "sources": "[{\"document\": \"relation_composants_turboreacteur-10-28.pdf\", \"pdf_page\": 2, \"locator\": \"§2.2\"}, {\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"P30, Ps30\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.1, 1.3 and 1.5.\"}]",
+      "scope": "turbofan",
+      "validation_status": "draft",
+      "id": "REL-P30-PS30",
+      "type": "markdown",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-P30-PS30.md",
+      "title": "P30 and Ps30 — HPC outlet total/static pressure",
+      "chunk_index": 3
+    }
+  },
+  {
+    "chunk_id": "1bc037985254e971c0174b381dcd7f13ca36461a57d05cc2c4a1fe7032bc60d6",
+    "content": "Title: Thermodynamic relationship between HPC outlet and LPT outlet temperatures\n\n# Thermodynamic relationship between HPC outlet and LPT outlet temperatures\n\nT30 measures the total temperature at the high-pressure compressor outlet. T50 measures the total temperature at the low-pressure turbine outlet.\n\nBetween these stations, the working fluid passes through the combustion chamber, high-pressure turbine and low-pressure turbine.\n\nThe combustion chamber increases total enthalpy through fuel energy addition. The turbines subsequently decrease total enthalpy by extracting mechanical work.\n\nFor a simplified core flow without cooling injection or additional bleed:\n\nht50 = ht4 - w_HPT - w_LPT\n\nwhere ht4 is the combustor outlet total enthalpy.\n\nThe simplified combustor energy balance gives:\n\nht4 = (ht30 + eta_b × f × LHV)/(1 + f)\n\nCombining these relationships gives:",
+    "metadata": {
+      "id": "REL-T30-T50",
+      "type": "markdown",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1.3, 4.1.4 and 4.4.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 19–22 and 34–36.\"}]",
+      "scope": "turbofan",
+      "chunk_index": 0,
+      "title": "Thermodynamic relationship between HPC outlet and LPT outlet temperatures",
+      "relative_path": "fiches/relationships/REL-T30-T50.md",
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-T30-T50.md"
+    }
+  },
+  {
+    "chunk_id": "0cafdc1d11306e7302ec184e49cc90d869ac2878accfd2120a335844fad0d30c",
+    "content": "Title: Thermodynamic relationship between HPC outlet and LPT outlet temperatures\n\nThe simplified combustor energy balance gives:\n\nht4 = (ht30 + eta_b × f × LHV)/(1 + f)\n\nCombining these relationships gives:\n\nht50 = (ht30 + eta_b × f × LHV)/(1 + f) - w_HPT - w_LPT\n\nThe relationship between T30 and T50 therefore depends on:\n\n- Compressor outlet total enthalpy.\n- Fuel-to-air ratio and combustion efficiency.\n- High-pressure turbine work extraction.\n- Low-pressure turbine work extraction.\n- Gas thermodynamic properties.\n- Cooling and bleed flows.\n\nAt fixed fuel-to-air ratio and turbine specific work, increasing compressor outlet enthalpy increases turbine outlet enthalpy in the simplified model.\n\nHowever, these quantities are coupled through engine operation and control. Their simultaneous variations can alter the relationship between T30 and T50.",
+    "metadata": {
+      "title": "Thermodynamic relationship between HPC outlet and LPT outlet temperatures",
+      "chunk_index": 1,
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-T30-T50.md",
+      "scope": "turbofan",
+      "id": "REL-T30-T50",
+      "relative_path": "fiches/relationships/REL-T30-T50.md",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1.3, 4.1.4 and 4.4.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 19–22 and 34–36.\"}]",
+      "validation_status": "draft",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "1a64501172d3ac84b36d642647da4c5a01f0760b853808381ccfc503b6831c78",
+    "content": "Title: Thermodynamic relationship between HPC outlet and LPT outlet temperatures\n\nA positive correlation between T30 and T50 is physically compatible with shared thermodynamic influences but does not establish a unique causal relationship.\n\nThe difference T50 - T30 must not be interpreted as the temperature rise across the combustion chamber or the temperature drop across a turbine.",
+    "metadata": {
+      "scope": "turbofan",
+      "title": "Thermodynamic relationship between HPC outlet and LPT outlet temperatures",
+      "chunk_index": 2,
+      "id": "REL-T30-T50",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-T30-T50.md",
+      "validation_status": "draft",
+      "type": "markdown",
+      "sources": "[{\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1.3, 4.1.4 and 4.4.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, pp. 19–22 and 34–36.\"}]",
+      "relative_path": "fiches/relationships/REL-T30-T50.md"
+    }
+  },
+  {
+    "chunk_id": "44d414459f187f057d3f5e3f65510b2e1039912c527c0e25b856b40c036a50a7",
+    "content": "Title: Thermodynamic cycle of a turbofan engine\n\n# Thermodynamic cycle of a turbofan engine\n\nA turbofan engine operates according to an open gas turbine cycle based on the Brayton cycle. The working fluid undergoes successive compression, combustion and expansion processes.\n\nIn the core flow path, the fan and low-pressure compressor increase the total enthalpy of the incoming air. The high-pressure compressor further increases its total pressure and total temperature. Fuel combustion increases the total enthalpy of the working fluid. The high-pressure and low-pressure turbines extract mechanical energy from the hot gases to drive the compressors and fan.",
+    "metadata": {
+      "sources": "[{\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5: The Turbofan Cycle, pp. 16–22 and 32–36.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, printed pp. 16–20.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1 and 4.4.\"}]",
+      "scope": "turbofan",
+      "id": "REL-THERMODYNAMIC-CYCLE",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-THERMODYNAMIC-CYCLE.md",
+      "validation_status": "draft",
+      "relative_path": "fiches/relationships/REL-THERMODYNAMIC-CYCLE.md",
+      "type": "markdown",
+      "title": "Thermodynamic cycle of a turbofan engine",
+      "chunk_index": 0
+    }
+  },
+  {
+    "chunk_id": "35a63b6406b8328ab4e9c9c0661d181509dcd159a6852ac28bc4eaca56206b74",
+    "content": "Title: Thermodynamic cycle of a turbofan engine\n\nIn the ideal Brayton cycle, compression and expansion are isentropic, while heat addition occurs at constant pressure. In a real engine, compression and expansion involve irreversible losses, and combustion produces a total pressure loss.\n\nIn the C-MAPSS sensor nomenclature:\n\n- T2 represents the fan inlet total temperature.\n- T24 represents the LPC outlet total temperature.\n- T30 represents the HPC outlet total temperature.\n- T50 represents the LPT outlet total temperature.\n\nT30 is normally higher than T24 during powered compression. The combustion outlet temperature is higher than the compressor outlet temperature during normal heat addition. The turbine outlet temperature is lower than the turbine inlet temperature during work extraction.",
+    "metadata": {
+      "scope": "turbofan",
+      "id": "REL-THERMODYNAMIC-CYCLE",
+      "title": "Thermodynamic cycle of a turbofan engine",
+      "chunk_index": 1,
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-THERMODYNAMIC-CYCLE.md",
+      "relative_path": "fiches/relationships/REL-THERMODYNAMIC-CYCLE.md",
+      "sources": "[{\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5: The Turbofan Cycle, pp. 16–22 and 32–36.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, printed pp. 16–20.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1 and 4.4.\"}]",
+      "type": "markdown",
+      "validation_status": "draft"
+    }
+  },
+  {
+    "chunk_id": "e280785f22b2f03fe34dcf947557b9ad07b83eb5fa67fbcce6b6a85e404603ef",
+    "content": "Title: Thermodynamic cycle of a turbofan engine\n\nHowever, no universal ordering between T30 and T50 can be established because combustion adds energy between these measurement stations, while the turbines subsequently extract energy.\n\nSpatial temperature differences between engine stations must not be confused with temporal temperature variations across operating cycles.",
+    "metadata": {
+      "id": "REL-THERMODYNAMIC-CYCLE",
+      "sources": "[{\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5: The Turbofan Cycle, pp. 16–22 and 32–36.\"}, {\"reference\": \"Étude thermodynamique globale d'un turboréacteur, Chapter II, printed pp. 16–20.\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 4.1 and 4.4.\"}]",
+      "chunk_index": 2,
+      "relative_path": "fiches/relationships/REL-THERMODYNAMIC-CYCLE.md",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-THERMODYNAMIC-CYCLE.md",
+      "type": "markdown",
+      "title": "Thermodynamic cycle of a turbofan engine",
+      "validation_status": "draft",
+      "scope": "turbofan"
+    }
+  },
+  {
+    "chunk_id": "767169840d93751f7200b6a627f9d3d651f5a7756f13392ea86aa8e91510a34a",
+    "content": "Title: Turbine performance maps and HPT–LPT coupling\n\n# Turbine performance maps and HPT–LPT coupling\n\nTurbine performance depends on inlet thermodynamic conditions, rotational speed, gas mass flow, expansion ratio and efficiency.\n\nA turbine performance map commonly relates corrected rotational speed and expansion pressure ratio to corrected mass flow and turbine efficiency.\n\nFor a simplified uncooled turbine:\n\nspecific_work = ht_in - ht_out\n\nPower_turbine = mass_flow_gas × specific_work\n\nThe expansion pressure ratio and turbine efficiency determine the enthalpy drop for a given inlet thermodynamic state.\n\nAt fixed inlet temperature and efficiency, increasing the expansion ratio Pt_in/Pt_out increases the extracted specific work.",
+    "metadata": {
+      "validation_status": "draft",
+      "type": "markdown",
+      "chunk_index": 0,
+      "relative_path": "fiches/relationships/REL-TURBINE-PERFORMANCE.md",
+      "sources": "[{\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.E, Equation 10, and Figure 11.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, turbine component modeling.\"}]",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-TURBINE-PERFORMANCE.md",
+      "id": "REL-TURBINE-PERFORMANCE",
+      "title": "Turbine performance maps and HPT–LPT coupling",
+      "scope": "turbofan"
+    }
+  },
+  {
+    "chunk_id": "1da7dfec65e831bad22d8b97b3c2f8a31e8db66ef7d0f0c5888f282280486c93",
+    "content": "Title: Turbine performance maps and HPT–LPT coupling\n\nAt fixed inlet temperature and efficiency, increasing the expansion ratio Pt_in/Pt_out increases the extracted specific work.\n\nWhen turbine flow becomes choked, corrected mass flow may become relatively insensitive to further increases in expansion ratio. This does not imply constant physical mass flow under changing inlet conditions.\n\nThe turbine operating point is coupled to compressor power demand, combustion conditions and shaft speed.\n\nNf and Nc provide information about the rotational speeds of the low-pressure and high-pressure spools.\n\nT50 describes the outlet total temperature of the low-pressure turbine.\n\nThe available C-MAPSS measurements do not provide all turbine inlet conditions, expansion ratios or gas mass flows required to identify the exact turbine map operating point.",
+    "metadata": {
+      "sources": "[{\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.E, Equation 10, and Figure 11.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, turbine component modeling.\"}]",
+      "type": "markdown",
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-TURBINE-PERFORMANCE.md",
+      "scope": "turbofan",
+      "id": "REL-TURBINE-PERFORMANCE",
+      "relative_path": "fiches/relationships/REL-TURBINE-PERFORMANCE.md",
+      "title": "Turbine performance maps and HPT–LPT coupling",
+      "chunk_index": 1
+    }
+  },
+  {
+    "chunk_id": "8b482a587691485c2aab1e9967ff7c7b8fd5e8a011dbe89dee6f17d02205a043",
+    "content": "Title: Turbine performance maps and HPT–LPT coupling\n\nA turbine map must not be reconstructed from T50 and rotational speed alone.\n\n## HPT–LPT coupling\n\n**Related sensors:** T50, Nc, Nf, W31, W32, farB.\n\nThe high-pressure turbine extracts energy from the combustion gases to drive the high-pressure compressor.\n\nThe gas leaving the HPT subsequently enters the LPT in a conventional two-spool turbofan without interstage combustion.\n\nThe thermodynamic outlet conditions of the HPT therefore influence the inlet conditions of the LPT.\n\nThe LPT extracts additional energy to drive the fan and low-pressure compressor.\n\nT50 represents the total temperature after these successive expansion processes.\n\nChanges in combustion energy, HPT work extraction, LPT work extraction or cooling airflow can influence T50.",
+    "metadata": {
+      "chunk_index": 2,
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-TURBINE-PERFORMANCE.md",
+      "relative_path": "fiches/relationships/REL-TURBINE-PERFORMANCE.md",
+      "id": "REL-TURBINE-PERFORMANCE",
+      "sources": "[{\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.E, Equation 10, and Figure 11.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, turbine component modeling.\"}]",
+      "type": "markdown",
+      "validation_status": "draft",
+      "title": "Turbine performance maps and HPT–LPT coupling",
+      "scope": "turbofan"
+    }
+  },
+  {
+    "chunk_id": "a36218933a0d53b7ee2d36976c2c2be18d4874cf0c9f17a363629a3bf058f2e5",
+    "content": "Title: Turbine performance maps and HPT–LPT coupling\n\nChanges in combustion energy, HPT work extraction, LPT work extraction or cooling airflow can influence T50.\n\nA variation in T50 cannot be uniquely attributed to one turbine because intermediate turbine temperatures and pressures are not directly available in the standard dataset.\n\nFor a simplified uncooled flow without interstage combustion, ht50 = ht_HPT_in - w_HPT - w_LPT. See EQ-TURB for expansion equations.",
+    "metadata": {
+      "type": "markdown",
+      "sources": "[{\"reference\": \"Chapman et al. Practical Techniques for Modeling Gas Turbine Engine Performance, Section III.E, Equation 10, and Figure 11.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, turbine component modeling.\"}]",
+      "title": "Turbine performance maps and HPT–LPT coupling",
+      "validation_status": "draft",
+      "relative_path": "fiches/relationships/REL-TURBINE-PERFORMANCE.md",
+      "scope": "turbofan",
+      "chunk_index": 3,
+      "id": "REL-TURBINE-PERFORMANCE",
+      "source": "src/rag_documents/knowledge_base/fiches/relationships/REL-TURBINE-PERFORMANCE.md"
+    }
+  },
+  {
+    "chunk_id": "9dce54917f7ec38e4f537240fc08dd608460f33c5fd8877f85c795ca575701d4",
+    "content": "Title: BPR — Bypass ratio\n\n# BPR — Bypass ratio\n\nOriginal table terminology: Bypass ratio. Unit: dimensionless. Associated knowledge: FAN. Interpretation: bypass/core mass flow ratio; FAN.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.\n\n## Bypass ratio and airflow distribution\n\n**Related sensors:** BPR, Nf, NRf, P15, P2.\n\nThe bypass ratio is defined as:\n\nBPR = bypass_air_mass_flow / core_air_mass_flow\n\nAn increasing bypass ratio may result from increasing bypass airflow, decreasing core airflow, or simultaneous changes in both.",
+    "metadata": {
+      "id": "SENSOR-BPR",
+      "type": "markdown",
+      "relative_path": "fiches/sensors/SENSOR-BPR.md",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row BPR\"}]",
+      "title": "BPR — Bypass ratio",
+      "chunk_index": 0,
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-BPR.md",
+      "scope": "C-MAPSS candidate metadata; provenance to verify"
+    }
+  },
+  {
+    "chunk_id": "84819844ef1bd795ea42f364f2d7a2acfb44af897e1683126d0c36f06a6de827",
+    "content": "Title: BPR — Bypass ratio\n\nAn increasing bypass ratio may result from increasing bypass airflow, decreasing core airflow, or simultaneous changes in both.\n\nFan operating conditions influence the distribution of airflow between the bypass duct and engine core.\n\nP15 represents total pressure in the bypass duct, but it does not directly measure bypass mass flow rate.\n\nAn increase in P15 does not necessarily imply an increase in BPR.\n\nBypass ratio variations within one engine must be distinguished from design comparisons between engines with different nominal bypass ratios.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-BPR.md",
+      "title": "BPR — Bypass ratio",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row BPR\"}]",
+      "chunk_index": 1,
+      "validation_status": "draft",
+      "type": "markdown",
+      "id": "SENSOR-BPR",
+      "relative_path": "fiches/sensors/SENSOR-BPR.md"
+    }
+  },
+  {
+    "chunk_id": "efa7812b4920688b706518a6f65d9e29394c4669bd8f3a6f885e4a817d7f1ce9",
+    "content": "Title: NRc — Corrected core speed\n\n# NRc — Corrected core speed\n\nOriginal table terminology: Corrected core speed. Unit: rpm. Associated knowledge: HPC. Interpretation: correction reference and equation not supplied.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "relative_path": "fiches/sensors/SENSOR-NRc.md",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row NRc\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, pp. 2–3.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, corrected compressor characteristics.\"}]",
+      "chunk_index": 0,
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-NRc.md",
+      "id": "SENSOR-NRc",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "type": "markdown",
+      "validation_status": "draft",
+      "title": "NRc — Corrected core speed"
+    }
+  },
+  {
+    "chunk_id": "89c89e01ed915c47737e83f70f839945dd7a41e5765902c58e384587d0276072",
+    "content": "Title: NRf — Corrected fan speed\n\n# NRf — Corrected fan speed\n\nOriginal table terminology: Corrected fan speed. Unit: rpm. Associated knowledge: FAN. Interpretation: correction reference and equation not supplied.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.\n\n## Physical context\n\nSee EQ-CORRECTED-PARAMETERS for correction equations and assumptions.",
+    "metadata": {
+      "relative_path": "fiches/sensors/SENSOR-NRf.md",
+      "id": "SENSOR-NRf",
+      "title": "NRf — Corrected fan speed",
+      "validation_status": "draft",
+      "type": "markdown",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-NRf.md",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "chunk_index": 0,
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row NRf\"}, {\"reference\": \"Kurzke, J. (2011). Correlations Hidden in Compressor Maps. ASME GT2011-45519, pp. 2–3.\"}, {\"reference\": \"Connolly et al. (2010). NASA/TM-2010-216069, corrected compressor characteristics.\"}]"
+    }
+  },
+  {
+    "chunk_id": "ed04a8348c6e6473ef7e45b828c8315d18f2cb4537c3bd9bc34b12b13ba0212e",
+    "content": "Title: Nc — Physical core speed\n\n# Nc — Physical core speed\n\nOriginal table terminology: Physical core speed. Unit: rpm. Associated knowledge: HPC. Interpretation: core speed; exact spool mapping requires documentation.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row Nc\"}]",
+      "type": "markdown",
+      "validation_status": "draft",
+      "relative_path": "fiches/sensors/SENSOR-Nc.md",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-Nc.md",
+      "chunk_index": 0,
+      "id": "SENSOR-Nc",
+      "title": "Nc — Physical core speed"
+    }
+  },
+  {
+    "chunk_id": "c4a9b267aaa3f67eb46deb3210ff6259d5d633f6c5db14320bb7d39a351fe40c",
+    "content": "Title: Nf — Physical fan speed\n\n# Nf — Physical fan speed\n\nOriginal table terminology: Physical fan speed. Unit: rpm. Associated knowledge: FAN. Interpretation: actual rotational speed; FAN.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "type": "markdown",
+      "title": "Nf — Physical fan speed",
+      "relative_path": "fiches/sensors/SENSOR-Nf.md",
+      "id": "SENSOR-Nf",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-Nf.md",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "chunk_index": 0,
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row Nf\"}]",
+      "validation_status": "draft"
+    }
+  },
+  {
+    "chunk_id": "a4e1e7449d47351f2018633d3f0552a0b98e95b4da002db620060e2408b729f5",
+    "content": "Title: Nf_dmd — Demanded fan speed\n\n# Nf_dmd — Demanded fan speed\n\nOriginal table terminology: Demanded fan speed. Unit: rpm. Associated knowledge: FAN. Interpretation: command, not actual speed; compare Nf only if compatible.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row Nf_dmd\"}]",
+      "relative_path": "fiches/sensors/SENSOR-Nf_dmd.md",
+      "chunk_index": 0,
+      "validation_status": "draft",
+      "type": "markdown",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "id": "SENSOR-Nf_dmd",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-Nf_dmd.md",
+      "title": "Nf_dmd — Demanded fan speed"
+    }
+  },
+  {
+    "chunk_id": "fd46d1055197542dd67ec0257f986db35c40c4f424a3ce6df2b3c1ec49a63be3",
+    "content": "Title: P15 — Total pressure in bypass-duct\n\n# P15 — Total pressure in bypass-duct\n\nOriginal table terminology: Total pressure in bypass-duct. Unit: psia. Associated knowledge: FAN. Interpretation: bypass pressure; exact station unverified.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-P15.md",
+      "relative_path": "fiches/sensors/SENSOR-P15.md",
+      "id": "SENSOR-P15",
+      "chunk_index": 0,
+      "validation_status": "draft",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row P15\"}]",
+      "title": "P15 — Total pressure in bypass-duct",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "4f85e2182f3db82a1b245e829cedfcae832ea09890d55e3f5a0f771a66adfa66",
+    "content": "Title: P2 — Pressure at fan inlet\n\n# P2 — Pressure at fan inlet\n\nOriginal table terminology: Pressure at fan inlet. Unit: psia. Associated knowledge: FAN. Interpretation: total/static unspecified in table.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row P2\"}]",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-P2.md",
+      "chunk_index": 0,
+      "id": "SENSOR-P2",
+      "relative_path": "fiches/sensors/SENSOR-P2.md",
+      "title": "P2 — Pressure at fan inlet",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "0c0852bf32d4952eda093d4424425a3b35bcd26822e468fd415dd4789978c0ea",
+    "content": "Title: P30 — Total pressure at HPC outlet\n\n# P30 — Total pressure at HPC outlet\n\nOriginal table terminology: Total pressure at HPC outlet. Unit: psia. Associated knowledge: HPC. Interpretation: not pressure ratio; REL-P30-PS30.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "relative_path": "fiches/sensors/SENSOR-P30.md",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-P30.md",
+      "validation_status": "draft",
+      "type": "markdown",
+      "chunk_index": 0,
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row P30\"}]",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "title": "P30 — Total pressure at HPC outlet",
+      "id": "SENSOR-P30"
+    }
+  },
+  {
+    "chunk_id": "0ad996ebc08af656d696be2adcaffa9b5778061ab435354a48189fbe6410e9e2",
+    "content": "Title: PCNfR_dmd — Demanded corrected fan speed\n\n# PCNfR_dmd — Demanded corrected fan speed\n\nOriginal table terminology: Demanded corrected fan speed. Unit: rpm as printed; verify. Associated knowledge: FAN. Interpretation: command; correction convention unknown.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-PCNfR_dmd.md",
+      "chunk_index": 0,
+      "title": "PCNfR_dmd — Demanded corrected fan speed",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row PCNfR_dmd\"}]",
+      "validation_status": "draft",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "id": "SENSOR-PCNfR_dmd",
+      "type": "markdown",
+      "relative_path": "fiches/sensors/SENSOR-PCNfR_dmd.md"
+    }
+  },
+  {
+    "chunk_id": "0ab087c266b4c7816790d94235770912bcf396be6a7d983181e0a620217c26c2",
+    "content": "Title: Phi — Ratio of fuel flow to Ps30\n\n# Phi — Ratio of fuel flow to Ps30\n\nOriginal table terminology: Ratio of fuel flow to Ps30. Unit: pps/psi. Associated knowledge: COMB. Interpretation: COMB; verify unit convention.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.\n\n## Fuel flow reconstruction and trend interpretation\n\n**Related sensors:** Phi, Ps30, farB, Nc, Nf.\n\nPhi is defined as fuel flow divided by HPC outlet static pressure:\n\nPhi = fuel_flow / Ps30\n\nConsequently:\n\nfuel_flow = Phi * Ps30",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-Phi.md",
+      "id": "SENSOR-Phi",
+      "title": "Phi — Ratio of fuel flow to Ps30",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row Phi\"}]",
+      "validation_status": "draft",
+      "type": "markdown",
+      "relative_path": "fiches/sensors/SENSOR-Phi.md",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "chunk_index": 0
+    }
+  },
+  {
+    "chunk_id": "0396dd9ed6abb12f7515816da5512a9f9c5f311b18cd7678464cad2539aad111",
+    "content": "Title: Phi — Ratio of fuel flow to Ps30\n\nPhi is defined as fuel flow divided by HPC outlet static pressure:\n\nPhi = fuel_flow / Ps30\n\nConsequently:\n\nfuel_flow = Phi * Ps30\n\nAn increasing Phi does not necessarily indicate increasing fuel flow because Ps30 may also change.\n\nAt constant Ps30, an increase in Phi corresponds to increasing fuel flow.\n\nAt constant fuel flow, decreasing Ps30 increases Phi.\n\nThe product Phi * Ps30 can be used to reconstruct the corresponding fuel flow when the original variables have compatible units and have not been independently normalized.\n\nFuel flow and combustor fuel-to-air ratio farB are different quantities. Their relationship also depends on combustor airflow.",
+    "metadata": {
+      "validation_status": "draft",
+      "relative_path": "fiches/sensors/SENSOR-Phi.md",
+      "chunk_index": 1,
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-Phi.md",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "type": "markdown",
+      "title": "Phi — Ratio of fuel flow to Ps30",
+      "id": "SENSOR-Phi",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row Phi\"}]"
+    }
+  },
+  {
+    "chunk_id": "407d36373e8a144ee3582891d0cbbab53daa53d9d71dedf22620670e7e96da89",
+    "content": "Title: Ps30 — Static pressure at HPC outlet\n\n# Ps30 — Static pressure at HPC outlet\n\nOriginal table terminology: Static pressure at HPC outlet. Unit: psia. Associated knowledge: HPC. Interpretation: REL-P30-PS30.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "chunk_index": 0,
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "type": "markdown",
+      "id": "SENSOR-Ps30",
+      "relative_path": "fiches/sensors/SENSOR-Ps30.md",
+      "validation_status": "draft",
+      "title": "Ps30 — Static pressure at HPC outlet",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-Ps30.md",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row Ps30\"}]"
+    }
+  },
+  {
+    "chunk_id": "45398e49ab4475369b0c18515bf07116bfdede4d3966264ef699b851b9f1ed25",
+    "content": "Title: T2 — Total temperature at fan inlet\n\n# T2 — Total temperature at fan inlet\n\nOriginal table terminology: Total temperature at fan inlet. Unit: °R. Associated knowledge: FAN. Interpretation: inlet thermal state; compare operating conditions.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.\n\n## Physical significance and engineering applications\n\nT2 is the total temperature of the airflow entering the fan. Total temperature includes both the static thermal state and the kinetic energy contribution of the airflow.\n\nFor a calorically perfect gas:\n\nTt = T + V²/(2 × cp)",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-T2.md",
+      "title": "T2 — Total temperature at fan inlet",
+      "chunk_index": 0,
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "id": "SENSOR-T2",
+      "validation_status": "draft",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row T2\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.5 and 4.1.1.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, Sections 5.2 and 5.5.\"}]",
+      "type": "markdown",
+      "relative_path": "fiches/sensors/SENSOR-T2.md"
+    }
+  },
+  {
+    "chunk_id": "08f1d341eb55432e0b1f4d9c3e63471cfe7bc437e9a9df9069d033ea844fd608",
+    "content": "Title: T2 — Total temperature at fan inlet\n\nFor a calorically perfect gas:\n\nTt = T + V²/(2 × cp)\n\nT2 provides the upstream thermal reference for the core compression system.\n\nThe difference T24 - T2 characterizes the cumulative temperature increase along the low-pressure core compression path.\n\nThe difference T30 - T2 characterizes the cumulative temperature increase along the overall core compression path.\n\nThe ratios T24/T2 and T30/T2 describe the corresponding total temperature ratios.\n\nConstant T2 does not imply constant compressor outlet temperatures because compressor work, pressure ratios and efficiencies may vary independently of the recorded inlet temperature.\n\nT2 is also relevant to corrected rotational speed calculations, subject to the reference temperature and station conventions used by the simulator.",
+    "metadata": {
+      "id": "SENSOR-T2",
+      "relative_path": "fiches/sensors/SENSOR-T2.md",
+      "title": "T2 — Total temperature at fan inlet",
+      "validation_status": "draft",
+      "type": "markdown",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row T2\"}, {\"reference\": \"El-Sadi, H. Aircraft Engine: Design and Analysis, Sections 1.5 and 4.1.1.\"}, {\"reference\": \"Cantwell, B. J. (2024). AA283 — Chapter 5, Sections 5.2 and 5.5.\"}]",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-T2.md",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "chunk_index": 1
+    }
+  },
+  {
+    "chunk_id": "a6347125b39b8b0d3deb37163f01d172d16f898b635bc85af37a7c800f00603f",
+    "content": "Title: T24 — Total temperature at LPC outlet\n\n# T24 — Total temperature at LPC outlet\n\nOriginal table terminology: Total temperature at LPC outlet. Unit: °R. Associated knowledge: LPC. Interpretation: upstream HPC thermal state; EQ-COMP.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "relative_path": "fiches/sensors/SENSOR-T24.md",
+      "validation_status": "draft",
+      "type": "markdown",
+      "id": "SENSOR-T24",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-T24.md",
+      "title": "T24 — Total temperature at LPC outlet",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row T24\"}]",
+      "chunk_index": 0,
+      "scope": "C-MAPSS candidate metadata; provenance to verify"
+    }
+  },
+  {
+    "chunk_id": "24b4d0c161b7a86bfdb6362f72b8d8c4220eb55661d00d6de5aa7810afccbd7d",
+    "content": "Title: T30 — Total temperature at HPC outlet\n\n# T30 — Total temperature at HPC outlet\n\nOriginal table terminology: Total temperature at HPC outlet. Unit: °R. Associated knowledge: HPC. Interpretation: compression temperature rise; EQ-COMP.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-T30.md",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row T30\"}]",
+      "type": "markdown",
+      "title": "T30 — Total temperature at HPC outlet",
+      "chunk_index": 0,
+      "relative_path": "fiches/sensors/SENSOR-T30.md",
+      "id": "SENSOR-T30",
+      "validation_status": "draft",
+      "scope": "C-MAPSS candidate metadata; provenance to verify"
+    }
+  },
+  {
+    "chunk_id": "36f1a806cebef49ea2abfdbaf7d4578c72c6f2565a686e8f514e2c253ac5e89e",
+    "content": "Title: T50 — Total temperature at LPT outlet\n\n# T50 — Total temperature at LPT outlet\n\nOriginal table terminology: Total temperature at LPT outlet. Unit: °R. Associated knowledge: LPT. Interpretation: downstream thermal state; not turbine inlet temperature.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "chunk_index": 0,
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-T50.md",
+      "validation_status": "draft",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row T50\"}]",
+      "type": "markdown",
+      "title": "T50 — Total temperature at LPT outlet",
+      "relative_path": "fiches/sensors/SENSOR-T50.md",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "id": "SENSOR-T50"
+    }
+  },
+  {
+    "chunk_id": "d4c1ec7e55bec6000a62668ffbb92b3c117dfb1e02c5e63e60a04bd1cdbd15a5",
+    "content": "Title: W31 — HPT coolant bleed\n\n# W31 — HPT coolant bleed\n\nOriginal table terminology: HPT coolant bleed. Unit: lbm/s. Associated knowledge: HPT. Interpretation: coolant flow; COOL.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "id": "SENSOR-W31",
+      "validation_status": "draft",
+      "type": "markdown",
+      "chunk_index": 0,
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-W31.md",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row W31\"}]",
+      "relative_path": "fiches/sensors/SENSOR-W31.md",
+      "title": "W31 — HPT coolant bleed"
+    }
+  },
+  {
+    "chunk_id": "7014a637786641becc50cd4e5c0fe7b35d82ade8af957cd37c42ae1c2546dede",
+    "content": "Title: W32 — LPT coolant bleed\n\n# W32 — LPT coolant bleed\n\nOriginal table terminology: LPT coolant bleed. Unit: lbm/s. Associated knowledge: LPT. Interpretation: coolant flow; COOL.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.",
+    "metadata": {
+      "type": "markdown",
+      "chunk_index": 0,
+      "id": "SENSOR-W32",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row W32\"}]",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "validation_status": "draft",
+      "relative_path": "fiches/sensors/SENSOR-W32.md",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-W32.md",
+      "title": "W32 — LPT coolant bleed"
+    }
+  },
+  {
+    "chunk_id": "570ae532388661018cd22212bb33ae0f37715a352bcb9928aeeb095afaeeb530",
+    "content": "Title: epr — Engine pressure ratio\n\n# epr — Engine pressure ratio\n\nOriginal table terminology: Engine pressure ratio. Unit: dimensionless. Associated knowledge: ARCH. Interpretation: numerator/denominator not specified in supplied table.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.\n\n## Engine pressure ratio and pressure reconstruction\n\n**Related sensors:** epr, P2, T50.\n\nThe engine pressure ratio is defined as:\n\nepr = P50 / P2\n\nThe corresponding numerator pressure can therefore be reconstructed as:\n\nP50 = epr * P2",
+    "metadata": {
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "type": "markdown",
+      "chunk_index": 0,
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-epr.md",
+      "id": "SENSOR-epr",
+      "validation_status": "draft",
+      "relative_path": "fiches/sensors/SENSOR-epr.md",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row epr\"}]",
+      "title": "epr — Engine pressure ratio"
+    }
+  },
+  {
+    "chunk_id": "684a4ad1d9aff270dee7db991a037288a41b97062cd88470d5b174bffaa3d61b",
+    "content": "Title: epr — Engine pressure ratio\n\nThe engine pressure ratio is defined as:\n\nepr = P50 / P2\n\nThe corresponding numerator pressure can therefore be reconstructed as:\n\nP50 = epr * P2\n\nAn increasing epr may result from increasing P50, decreasing P2, or a combination of both.\n\nAt constant P2, increasing epr corresponds to increasing P50.\n\nAt constant P50, decreasing P2 increases epr.\n\nP50 is not independently listed among the standard C-MAPSS sensor variables.\n\nEngine pressure ratio is a global engine pressure relationship and must not be confused with the HPC compression ratio.\n\nReconstruction requires original, compatible pressure units and unnormalized variables.",
+    "metadata": {
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row epr\"}]",
+      "id": "SENSOR-epr",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "chunk_index": 1,
+      "relative_path": "fiches/sensors/SENSOR-epr.md",
+      "validation_status": "draft",
+      "title": "epr — Engine pressure ratio",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-epr.md",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "866746c70ca427a5b3e93181b319126e2323aaf57545611dfbb1f06902a8fc44",
+    "content": "Title: farB — Burner fuel-air ratio\n\n# farB — Burner fuel-air ratio\n\nOriginal table terminology: Burner fuel-air ratio. Unit: dimensionless. Associated knowledge: COMB. Interpretation: COMB.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.\n\n## Fuel-to-air ratio and combustion energy\n\n**Related sensors:** farB, Phi, Ps30, T30, T50.\n\nThe combustor fuel-to-air ratio represents the ratio of fuel mass flow rate to the corresponding combustion airflow mass flow rate.\n\nAn increase in farB may result from increasing fuel flow, decreasing airflow, or both.",
+    "metadata": {
+      "title": "farB — Burner fuel-air ratio",
+      "relative_path": "fiches/sensors/SENSOR-farB.md",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-farB.md",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "id": "SENSOR-farB",
+      "type": "markdown",
+      "chunk_index": 0,
+      "validation_status": "draft",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row farB\"}]"
+    }
+  },
+  {
+    "chunk_id": "c6054e2de34a6e15e037875564a39e11160a8870c1f6675302c0cbf11a3bae75",
+    "content": "Title: farB — Burner fuel-air ratio\n\nAn increase in farB may result from increasing fuel flow, decreasing airflow, or both.\n\nAt comparable inlet conditions and combustion efficiency, increasing fuel-to-air ratio tends to increase combustion outlet temperature.\n\nThe fuel-to-air ratio is not equivalent to Phi, which normalizes fuel flow by HPC outlet static pressure.\n\nAn increasing farB does not independently establish increasing fuel consumption or increasing T50.\n\nInterpretation requires consideration of airflow, combustion inlet temperature, turbine expansion and engine control.",
+    "metadata": {
+      "type": "markdown",
+      "validation_status": "draft",
+      "id": "SENSOR-farB",
+      "chunk_index": 1,
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-farB.md",
+      "title": "farB — Burner fuel-air ratio",
+      "relative_path": "fiches/sensors/SENSOR-farB.md",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row farB\"}]"
+    }
+  },
+  {
+    "chunk_id": "ae7101b3943c77b47cd203ceddc6c377661b0b354668d9c49488ac54376e7484",
+    "content": "Title: htBleed — Bleed enthalpy\n\n# htBleed — Bleed enthalpy\n\nOriginal table terminology: Bleed enthalpy. Unit: unspecified. Associated knowledge: COOL. Interpretation: unit and exact bleed station unknown.\n\nThe supplied image table has no bibliographic provenance or definition of the conditions behind its Trend column. Trend arrows are deliberately not imported as universal causal or degradation rules. This variable may be measured, computed or commanded; the table alone does not establish the acquisition method.\n\n## Bleed air enthalpy and thermal conditions\n\n**Related sensors:** htBleed, T30, W31, W32.\n\nSpecific enthalpy represents the energy content of a flowing fluid associated with its internal energy and flow work.\n\nFor a calorically perfect gas:\n\nh = cp * T",
+    "metadata": {
+      "chunk_index": 0,
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row htBleed\"}]",
+      "type": "markdown",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-htBleed.md",
+      "relative_path": "fiches/sensors/SENSOR-htBleed.md",
+      "validation_status": "draft",
+      "title": "htBleed — Bleed enthalpy",
+      "id": "SENSOR-htBleed"
+    }
+  },
+  {
+    "chunk_id": "10620d6cfc1ec9435bb653dc34527d5d4e0d961fe18cfc6b039394e2b72c3960",
+    "content": "Title: htBleed — Bleed enthalpy\n\nFor a calorically perfect gas:\n\nh = cp * T\n\nFor approximately constant specific heat, increasing air temperature corresponds to increasing specific enthalpy.\n\nBleed air enthalpy is relevant to the energy balance of cooling airflow and other air extraction systems.\n\nThe cooling capacity of bleed air depends on both its thermal state and mass flow rate.\n\nThe exact extraction station, unit and static or total enthalpy convention of htBleed must be verified before deriving a quantitative relationship with T30, W31 or W32.",
+    "metadata": {
+      "chunk_index": 1,
+      "id": "SENSOR-htBleed",
+      "title": "htBleed — Bleed enthalpy",
+      "relative_path": "fiches/sensors/SENSOR-htBleed.md",
+      "type": "markdown",
+      "scope": "C-MAPSS candidate metadata; provenance to verify",
+      "source": "src/rag_documents/knowledge_base/fiches/sensors/SENSOR-htBleed.md",
+      "sources": "[{\"document\": \"tableau_sensors_un.pdf\", \"pdf_page\": 1, \"locator\": \"row htBleed\"}]",
+      "validation_status": "draft"
+    }
+  },
+  {
+    "chunk_id": "da50a7e3443e346a4d491bbd7ea2e1a367f9469d808cd633cb26519c7d1c7d4a",
+    "content": "Title: Mean, variance and moving average — interprétation des moyennes\n\n# Mean, variance and moving average — interprétation des moyennes\n\nDocumented observation — Lacaille describes an N2 tachometer acquisition-chain intermittency on a turbofan test bench: short grounding periods in the analog signal result in lower computed speed and increased variance. The author also describes a small decrease in mean and increased variance as possible precursors to intermittency (S11, PDF p.2, Fig.3 and surrounding text). This is a specific sensor fault example, not a general core-speed degradation signature.",
+    "metadata": {
+      "relative_path": "fiches/statistics/STAT-MEAN.md",
+      "source": "src/rag_documents/knowledge_base/fiches/statistics/STAT-MEAN.md",
+      "chunk_index": 0,
+      "title": "Mean, variance and moving average — interprétation des moyennes",
+      "id": "STAT-MEAN",
+      "scope": "turbofan",
+      "validation_status": "draft",
+      "sources": "[{\"document\": \"RobustMonitoringofTurbofanSensors_deux.pdf\", \"pdf_page\": 2, \"locator\": \"Intermittencies and other known patterns\"}]",
+      "type": "markdown"
+    }
+  },
+  {
+    "chunk_id": "db530d9bf51ff8363e0b3e5491b3ba55c7bc34245e3635cf2b7ce1c35e3db3e2",
+    "content": "Title: Sensor dependencies — residuals, correlation and operating context\n\n# Sensor dependencies — residuals, correlation and operating context\n\nLacaille §3 proposes analyzing pressure or temperature curves against shaft speed as an alternative to time, and regressing each sensor on simultaneous measurements to analyze residuals. A residual is observed minus model-predicted measurement (standard statistical definition). A large residual indicates disagreement with the reference model, not proof of a specific failed component. Dependent faulty measurements can contaminate the model. The paper describes a test-bench setting; validation is needed for C-MAPSS cycle data.",
+    "metadata": {
+      "id": "STAT-RESID",
+      "chunk_index": 0,
+      "scope": "turbofan",
+      "relative_path": "fiches/statistics/STAT-RESID.md",
+      "source": "src/rag_documents/knowledge_base/fiches/statistics/STAT-RESID.md",
+      "validation_status": "draft",
+      "type": "markdown",
+      "title": "Sensor dependencies — residuals, correlation and operating context",
+      "sources": "[{\"document\": \"RobustMonitoringofTurbofanSensors_deux.pdf\", \"pdf_page\": 1, \"locator\": \"Abstract\"}, {\"document\": \"RobustMonitoringofTurbofanSensors_deux.pdf\", \"pdf_page\": 3, \"locator\": \"§3, Features extraction\"}]"
+    }
+  },
+  {
+    "chunk_id": "afed6ac25556756ae73ade983fe0ada8492781b60a86a8c8e4f1aaeb8c80a9b9",
+    "content": "Title: Sensor dependencies — residuals, correlation and operating context\n\nCorrelation or lag between T24 and T30, or Nc and P30, can arise from common operating conditions or control. Correlation does not establish causal direction. Compare within regimes and account for shared trends and autocorrelation.\n\n## Physical relationships and multivariate residuals\n\nPhysical relationships between engine variables can support multivariate monitoring.\n\nA reference model may estimate an expected sensor value from related variables and operating conditions.\n\nThe difference between the observed value and the expected value defines a residual:\n\nresidual = observed_value - expected_value\n\nFor example, an expected T30 may be estimated from T24, pressure-related variables, rotational speed and operating conditions.",
+    "metadata": {
+      "id": "STAT-RESID",
+      "source": "src/rag_documents/knowledge_base/fiches/statistics/STAT-RESID.md",
+      "type": "markdown",
+      "chunk_index": 1,
+      "scope": "turbofan",
+      "title": "Sensor dependencies — residuals, correlation and operating context",
+      "relative_path": "fiches/statistics/STAT-RESID.md",
+      "validation_status": "draft",
+      "sources": "[{\"document\": \"RobustMonitoringofTurbofanSensors_deux.pdf\", \"pdf_page\": 1, \"locator\": \"Abstract\"}, {\"document\": \"RobustMonitoringofTurbofanSensors_deux.pdf\", \"pdf_page\": 3, \"locator\": \"§3, Features extraction\"}]"
+    }
+  },
+  {
+    "chunk_id": "1837cf80eafe533126c8d5b6b236a7ec5b54c7fb6033a2df034406c0ea8f828c",
+    "content": "Title: Sensor dependencies — residuals, correlation and operating context\n\nFor example, an expected T30 may be estimated from T24, pressure-related variables, rotational speed and operating conditions.\n\nA persistent residual trend indicates that the observed relationship differs from the reference behavior.\n\nSuch a deviation may result from component degradation, changing operating conditions, sensor errors or model limitations.\n\nCorrelation and temporal precedence alone do not establish physical causality.\n\nA lag measured in C-MAPSS cycles must not be interpreted directly as a physical propagation delay in seconds.",
+    "metadata": {
+      "sources": "[{\"document\": \"RobustMonitoringofTurbofanSensors_deux.pdf\", \"pdf_page\": 1, \"locator\": \"Abstract\"}, {\"document\": \"RobustMonitoringofTurbofanSensors_deux.pdf\", \"pdf_page\": 3, \"locator\": \"§3, Features extraction\"}]",
+      "validation_status": "draft",
+      "source": "src/rag_documents/knowledge_base/fiches/statistics/STAT-RESID.md",
+      "chunk_index": 2,
+      "title": "Sensor dependencies — residuals, correlation and operating context",
+      "relative_path": "fiches/statistics/STAT-RESID.md",
+      "type": "markdown",
+      "scope": "turbofan",
+      "id": "STAT-RESID"
+    }
+  },
+  {
+    "chunk_id": "027336f118f7617ba3301eba906f6d3f2907e3e98de758e234994107d7e9a80e",
+    "content": "Title: Sensor trend — linear temporal regression and drift\n\n# Sensor trend — linear temporal regression and drift\n\nDocumented method — Lacaille estimates a local trend using linear temporal regression over a buffer of past observations, then compares it with a confidence interval around the normal tendency (S11, PDF p.2, Dealing with trends). The paper distinguishes sensor deterioration from normal wear, speed or consumption trends. This is a test-bench monitoring method; its statistical assumptions and transfer to cycle-indexed C-MAPSS observations require validation.\n\n## Spatial thermodynamic relationships and temporal trends\n\nA spatial thermodynamic relationship describes the evolution of fluid properties between different engine stations.\n\nA temporal trend describes the evolution of a variable at a given station over successive observations.",
+    "metadata": {
+      "validation_status": "draft",
+      "relative_path": "fiches/statistics/STAT-TREND.md",
+      "type": "markdown",
+      "sources": "[{\"document\": \"RobustMonitoringofTurbofanSensors_deux.pdf\", \"pdf_page\": 2, \"locator\": \"Dealing with trends\"}]",
+      "chunk_index": 0,
+      "id": "STAT-TREND",
+      "title": "Sensor trend — linear temporal regression and drift",
+      "scope": "test-bench method; statistical transfer conditional",
+      "source": "src/rag_documents/knowledge_base/fiches/statistics/STAT-TREND.md"
+    }
+  },
+  {
+    "chunk_id": "8b7623e55d9013d1501ac1e887c344a9e75d4f7bf37cdb313346f3eb0a0d7794",
+    "content": "Title: Sensor trend — linear temporal regression and drift\n\nA temporal trend describes the evolution of a variable at a given station over successive observations.\n\nFor example, T30 being higher than T24 is consistent with normal compression. However, an increasing T30 over successive engine cycles requires a separate explanation.\n\nChanges in operating conditions, component efficiency, airflow, engine control and measurement errors can produce temporal trends.\n\nSteady-state thermodynamic equations provide conditional interpretation mechanisms but do not independently predict the direction of long-term sensor trends.\n\nSensor trends should be compared under similar operating conditions whenever possible.",
+    "metadata": {
+      "id": "STAT-TREND",
+      "sources": "[{\"document\": \"RobustMonitoringofTurbofanSensors_deux.pdf\", \"pdf_page\": 2, \"locator\": \"Dealing with trends\"}]",
+      "title": "Sensor trend — linear temporal regression and drift",
+      "chunk_index": 1,
+      "type": "markdown",
+      "relative_path": "fiches/statistics/STAT-TREND.md",
+      "source": "src/rag_documents/knowledge_base/fiches/statistics/STAT-TREND.md",
+      "scope": "test-bench method; statistical transfer conditional",
+      "validation_status": "draft"
+    }
+  }
+]

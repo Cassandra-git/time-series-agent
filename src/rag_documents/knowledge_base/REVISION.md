@@ -1,0 +1,28 @@
+# Consolidation — 2026-12-17
+
+69 original fiches; 52 retained. Draft, not independently source-validated.
+
+## Removed
+- REL-DYN-FAN
+- REL-DYN-MARGIN
+- REL-DYN-THROTTLE
+- REL-DYN-WEAR
+
+## Merged / renamed
+- REL-FAN → FAN
+- REL-COMPRESSOR-PRESSURE-TEMPERATURE → EQ-COMP
+- REL-T24-T30 → EQ-COMP
+- REL-TURBINE-MAPS → REL-TURBINE-PERFORMANCE
+- REL-HPT-LPT → REL-TURBINE-PERFORMANCE
+- EQ-CORRECTER-PARAMETERS → EQ-CORRECTED-PARAMETERS
+- REL-CORRECTED-SPEED → EQ-CORRECTED-PARAMETERS
+- REL-SPEED-WORK-TORQUE → EQ-COMP-WORK
+- REL-T24-T50 → REL-LP
+- EQ-TURB-EXPANSION → EQ-TURB
+- REL-INLET-LP → REL-OVERALL-COMPRESSION
+- REL-LP-COMPRESSION → REL-OVERALL-COMPRESSION
+- EQ-BLEED-MIXING → COOL
+- REL-COMB → COMB
+- EQ-COMP-ENERGY → COMB
+
+All fiches have JSON front matter. Source locators retained from supplied archive; no new PDF verification. Reindex in a fresh collection and reannotate benchmark chunk IDs.

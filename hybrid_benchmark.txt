@@ -1,0 +1,276 @@
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://172.20.128.1:11434/api/embed "HTTP/1.1 200 OK"
+
+==========================================================================================
+Question 1: How are turbine nozzle guide vanes cooled?
+Expected fiche: COOL
+==========================================================================================
+
+--- VECTOR SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. COOL <-- EXPECTED
+2. LPT
+3. HPT
+4. EQ-TURB
+5. ARCH
+
+--- LEXICAL SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. COOL <-- EXPECTED
+2. HPT
+3. LPT
+4. REL-DYN-TORQUE
+5. EQ-TURB
+
+--- HYBRID SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. COOL <-- EXPECTED
+2. LPT
+3. HPT
+4. REL-DYN-TORQUE
+5. EQ-TURB
+
+--- LEXICAL SCORES ---
+1. COOL | BM25: 5.7459 | Coverage: 42.86%
+2. HPT | BM25: 2.7522 | Coverage: 14.29%
+3. LPT | BM25: 2.6384 | Coverage: 14.29%
+4. REL-DYN-TORQUE | BM25: 2.5568 | Coverage: 14.29%
+5. EQ-TURB | BM25: 2.3372 | Coverage: 14.29%
+
+--- HYBRID IMPACT ---
+UNCHANGED: same ranking.
+
+==========================================================================================
+Question 2: How does a gearbox allow the fan and low-pressure turbine to rotate at different speeds?
+Expected fiche: REL-FAN
+==========================================================================================
+
+--- VECTOR SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. REL-FAN <-- EXPECTED
+2. FAN
+3. LPT
+4. REL-LP
+5. REL-DYN-TORQUE
+
+--- LEXICAL SEARCH ---
+Number of passages: 5
+Expected fiche rank: 2
+1. FAN
+2. REL-FAN <-- EXPECTED
+3. LPT
+4. REL-LP
+5. ARCH
+
+--- HYBRID SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. REL-FAN <-- EXPECTED
+2. FAN
+3. LPT
+4. REL-LP
+5. ARCH
+
+--- LEXICAL SCORES ---
+1. FAN | BM25: 13.6284 | Coverage: 68.75%
+2. REL-FAN | BM25: 13.5385 | Coverage: 56.25%
+3. LPT | BM25: 11.7430 | Coverage: 56.25%
+4. REL-LP | BM25: 9.2153 | Coverage: 50.00%
+5. ARCH | BM25: 8.3761 | Coverage: 43.75%
+
+--- HYBRID IMPACT ---
+UNCHANGED: same ranking.
+
+==========================================================================================
+Question 3: How can sensor measurement trends be modeled using local regression?
+Expected fiche: STAT-TREND
+==========================================================================================
+
+--- VECTOR SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. STAT-TREND <-- EXPECTED
+2. STAT-RESID
+3. REL-DYN-WEAR
+4. STAT-RESID
+5. STAT-MEAN
+
+--- LEXICAL SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. STAT-TREND <-- EXPECTED
+2. STAT-RESID
+3. STAT-RESID
+4. COMB
+5. EQ-TOTAL
+
+--- HYBRID SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. STAT-TREND <-- EXPECTED
+2. STAT-RESID
+3. REL-DYN-WEAR
+4. STAT-RESID
+5. COMB
+
+--- LEXICAL SCORES ---
+1. STAT-TREND | BM25: 18.7376 | Coverage: 50.00%
+2. STAT-RESID | BM25: 9.2500 | Coverage: 30.00%
+3. STAT-RESID | BM25: 7.8170 | Coverage: 30.00%
+4. COMB | BM25: 2.6929 | Coverage: 10.00%
+5. EQ-TOTAL | BM25: 2.4234 | Coverage: 10.00%
+
+--- HYBRID IMPACT ---
+UNCHANGED: same ranking.
+
+==========================================================================================
+Question 4: How does a fuel flow change affect turbine torque and spool speed during transients?
+Expected fiche: REL-DYN-TORQUE
+==========================================================================================
+
+--- VECTOR SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. REL-DYN-TORQUE <-- EXPECTED
+2. REL-HP
+3. REL-DYN-MARGIN
+4. REL-LP
+5. REL-DYN-THROTTLE
+
+--- LEXICAL SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. REL-DYN-TORQUE <-- EXPECTED
+2. REL-DYN-MARGIN
+3. REL-HP
+4. REL-DYN-THROTTLE
+5. COMB
+
+--- HYBRID SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. REL-DYN-TORQUE <-- EXPECTED
+2. REL-HP
+3. REL-DYN-MARGIN
+4. REL-DYN-THROTTLE
+5. COMB
+
+--- LEXICAL SCORES ---
+1. REL-DYN-TORQUE | BM25: 21.0907 | Coverage: 78.57%
+2. REL-DYN-MARGIN | BM25: 11.4345 | Coverage: 42.86%
+3. REL-HP | BM25: 9.7395 | Coverage: 42.86%
+4. REL-DYN-THROTTLE | BM25: 8.4250 | Coverage: 42.86%
+5. COMB | BM25: 7.0521 | Coverage: 35.71%
+
+--- HYBRID IMPACT ---
+UNCHANGED: same ranking.
+
+==========================================================================================
+Question 5: How does high angle of attack affect fan performance and compressor stability margins?
+Expected fiche: REL-DYN-FAN
+==========================================================================================
+
+--- VECTOR SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. REL-DYN-FAN <-- EXPECTED
+2. REL-DYN-MARGIN
+3. REL-DYN-THROTTLE
+4. REL-FAN
+5. EQ-COMP
+
+--- LEXICAL SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. REL-DYN-FAN <-- EXPECTED
+2. HPT
+3. HPC
+4. COMB
+5. REL-FAN
+
+--- HYBRID SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. REL-DYN-FAN <-- EXPECTED
+2. REL-DYN-MARGIN
+3. REL-DYN-THROTTLE
+4. HPT
+5. HPC
+
+--- LEXICAL SCORES ---
+1. REL-DYN-FAN | BM25: 26.3653 | Coverage: 76.92%
+2. HPT | BM25: 7.0596 | Coverage: 30.77%
+3. HPC | BM25: 6.5450 | Coverage: 30.77%
+4. COMB | BM25: 6.5118 | Coverage: 23.08%
+5. REL-FAN | BM25: 6.0603 | Coverage: 30.77%
+
+--- HYBRID IMPACT ---
+UNCHANGED: same ranking.
+
+==========================================================================================
+Question 6: What is the relationship between fuel flow and compressor discharge pressure during throttle transients?
+Expected fiche: REL-DYN-THROTTLE
+==========================================================================================
+
+--- VECTOR SEARCH ---
+Number of passages: 5
+Expected fiche rank: 2
+1. REL-DYN-TORQUE
+2. REL-DYN-THROTTLE <-- EXPECTED
+3. REL-DYN-MARGIN
+4. HPC
+5. REL-HP
+
+--- LEXICAL SEARCH ---
+Number of passages: 5
+Expected fiche rank: 1
+1. REL-DYN-THROTTLE <-- EXPECTED
+2. REL-DYN-TORQUE
+3. REL-DYN-MARGIN
+4. REL-DYN-CONTROL
+5. REL-COMB
+
+--- HYBRID SEARCH ---
+Number of passages: 5
+Expected fiche rank: 2
+1. REL-DYN-TORQUE
+2. REL-DYN-THROTTLE <-- EXPECTED
+3. REL-DYN-MARGIN
+4. REL-DYN-CONTROL
+5. REL-COMB
+
+--- LEXICAL SCORES ---
+1. REL-DYN-THROTTLE | BM25: 16.2403 | Coverage: 71.43%
+2. REL-DYN-TORQUE | BM25: 14.0634 | Coverage: 57.14%
+3. REL-DYN-MARGIN | BM25: 11.9777 | Coverage: 28.57%
+4. REL-DYN-CONTROL | BM25: 9.3701 | Coverage: 42.86%
+5. REL-COMB | BM25: 9.1942 | Coverage: 42.86%
+
+--- HYBRID IMPACT ---
+UNCHANGED: same ranking.
+
+==========================================================================================
+GLOBAL BENCHMARK RESULTS
+Number of questions: 6
+==========================================================================================
+Method          Recall@1    Recall@3    Recall@5   Recall final     MRR@5    Avg docs
+-------------------------------------------------------------------------------------
+vector            83.33%     100.00%     100.00%        100.00%    0.9167        5.00
+lexical           83.33%     100.00%     100.00%        100.00%    0.9167        5.00
+hybrid            83.33%     100.00%     100.00%        100.00%    0.9167        5.00
+
+Hybrid benchmark completed successfully.
