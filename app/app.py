@@ -8,8 +8,10 @@ from pathlib import Path
 from uuid import uuid4
 from httpx import ConnectError, TimeoutException
 from langgraph.checkpoint.sqlite import SqliteSaver
+from langchain_core.messages import AIMessage, HumanMessage
 
-from agent.builder import AgentSession, build_agent
+from agent.builder import AgentSession, build_agent, build_model
+from agent.conversation import generate_conversation_title
 from agent.config import Settings
 
 HISTORY_DB = Path(__file__).resolve().parents[1] / "runtime" / "ui_history.sqlite3"
@@ -77,7 +79,7 @@ def read_conversations():
             ORDER BY updated_at DESC, title
         """).fetchall()
 
-def save_conversation(conversation_id, messages):
+def save_conversation(conversation_id, messages, new_title=None):
     title_text = next(
         (message["text"] for message in messages if message["role"] == "user"),
         messages[0]["text"] if messages else "New conversation",
@@ -85,6 +87,8 @@ def save_conversation(conversation_id, messages):
     title = " ".join(title_text.split())
     if len(title) > 40:
         title = title[:39].rstrip() + "…"
+    
+    title = new_title or generate_conversation_title(title)
 
     with closing(sqlite3.connect(HISTORY_DB)) as connection, connection:
         connection.execute(
@@ -92,11 +96,18 @@ def save_conversation(conversation_id, messages):
             INSERT INTO conversations (id, title, messages)
             VALUES (?, ?, ?)
             ON CONFLICT(id) DO UPDATE SET
-                title = excluded.title,
+                title = COALESCE(?, conversations.title),
                 messages = excluded.messages,
                 updated_at = CURRENT_TIMESTAMP
             """,
-            (conversation_id, title, json.dumps(messages, ensure_ascii=False)),
+            (conversation_id, title, json.dumps(messages, ensure_ascii=False), new_title),
+        )
+
+def rename_conversation(conversation_id, title):
+    with closing(sqlite3.connect(HISTORY_DB)) as connection, connection:
+        connection.execute(
+            "UPDATE conversations SET title = ? WHERE id = ?",
+            (title, conversation_id),
         )
 
 def delete_conversation(conversation_id):
@@ -106,6 +117,20 @@ def delete_conversation(conversation_id):
             "DELETE FROM conversations WHERE id = ?",
             (conversation_id,),
         )
+
+@st.dialog("Rename conversation")
+def show_rename_dialog(conversation_id, current_title):
+    with st.form(f"rename-form-{conversation_id}"):
+        title = st.text_input("Title", value=current_title, max_chars=80)
+
+        if st.form_submit_button("Save", type="primary"):
+            title = " ".join(title.split())
+            if not title:
+                st.warning("Please enter a title.")
+                return
+
+            rename_conversation(conversation_id, title)
+            st.rerun()
 
 st.set_page_config(page_title="Time Series Agent", layout="wide")
 
@@ -140,6 +165,73 @@ st.markdown(
 
     .st-key-chat_header {
         padding: 0.5rem 0;
+    }
+    [data-testid="stSidebar"] [class*="st-key-conversation-row-"] {
+        border-radius: 0.5rem;
+        padding: 0.15rem 0.25rem;
+    }
+
+    [data-testid="stSidebar"] [class*="st-key-conversation-row-active-"],
+    [data-testid="stSidebar"] [class*="st-key-conversation-row-"]:hover {
+        background: rgba(128, 128, 128, 0.16);
+    }
+
+    [data-testid="stSidebar"] [class*="st-key-conversation-"] button {
+        justify-content: flex-start;
+    }
+
+    [data-testid="stSidebar"] [class*="st-key-conversation-"] button p {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    /* Centre le bouton dans sa colonne. */
+    [data-testid="stSidebar"] [class*="st-key-conversation-menu-"] {
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Donne au bouton une taille fixe et retire le padding natif. */
+    [data-testid="stSidebar"] [class*="st-key-conversation-menu-"]
+    button[data-testid="stPopoverButton"] {
+        position: relative;
+        box-sizing: border-box;
+        width: 2rem;
+        min-width: 2rem;
+        height: 2rem;
+        min-height: 2rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0.4rem;
+        background: transparent;
+        color: #fff;
+    }
+
+    /* Masque le texte d'origine et la flèche. */
+    [data-testid="stSidebar"] [class*="st-key-conversation-menu-"]
+    button[data-testid="stPopoverButton"] > * {
+        display: none;
+    }
+
+    /* Centre le point du milieu et place les deux autres à distance égale. */
+    [data-testid="stSidebar"] [class*="st-key-conversation-menu-"]
+    button[data-testid="stPopoverButton"]::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 3px;
+        height: 3px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: -6px 0 currentColor, 6px 0 currentColor;
+        pointer-events: none;
+    }
+
+    [data-testid="stSidebar"] [class*="st-key-conversation-menu-"]
+    button[data-testid="stPopoverButton"]:hover {
+        background: rgba(128, 128, 128, 0.2);
     }
     </style>
     """,
@@ -218,10 +310,29 @@ if question and question.strip():
     try:
         with st.spinner("Analysis in progress…"):
             session = get_agent_session(conversation_id)
-            turn = session.send(question_text)
+
+            if question_text == "/retry":
+                question_text, turn = session.retry()
+            else:
+                if session.can_retry():
+                    raise ValueError(
+                        "An existing model call is pending. Send /retry to resume it."
+                    )
+
+                # Rend aussi la première conversation réouvrable si Ollama échoue.
+                if not any(row[0] == conversation_id for row in conversations):
+                    save_conversation(conversation_id, st.session_state.messages)
+                    conversations = read_conversations()
+
+                turn = session.send(question_text)
+
     except (ConnectError, TimeoutException):
-        st.session_state.get("agent_sessions", {}).pop(conversation_id, None)
-        st.error("Connection to Ollama unavailable. Check OLLAMA_HOST and try again.")
+        if session.can_retry():
+            st.error("Ollama is unavailable. Start it, then send /retry.")
+        else:
+            st.error("Ollama is unavailable. Start it, then resend your question.")
+    except ValueError as error:
+        st.warning(str(error))
     else:
         if turn.question is not None:
             st.session_state.get("agent_sessions", {}).pop(conversation_id, None)
@@ -239,11 +350,32 @@ if question and question.strip():
                     "figures": turn.figures,
                 },
             ]
-            save_conversation(conversation_id, messages)
+            new_title = None
+            first_exchange = not any(
+                message["role"] == "user" for message in st.session_state.messages
+            )
+
+            if first_exchange:
+                new_title = " ".join(question_text.split())
+                if len(new_title) > 40:
+                    new_title = new_title[:39].rstrip() + "…"
+
+                if isinstance(turn.answer, str) and turn.answer.strip():
+                    try:
+                        new_title = generate_conversation_title(
+                            build_model(session.settings),
+                            [HumanMessage(question_text), AIMessage(turn.answer)],
+                        )
+                    except Exception:
+                        st.caption("Automatic title unavailable. The question serves as the title.")
+
+            save_conversation(conversation_id, messages, new_title=new_title)
             st.session_state.messages = messages
             conversations = read_conversations()
         else:
             st.warning("The agent has returned an empty response.")
+
+rename_target = None
 
 with st.sidebar:
     heading, action = st.columns([4, 1])
@@ -259,32 +391,64 @@ with st.sidebar:
 
     for conversation_id, title, saved_messages in conversations:
         is_active = conversation_id == st.session_state.conversation_id
-        name_column, delete_column = st.columns([5, 1])
+        row_state = "active" if is_active else "inactive"
 
-        with name_column:
-            if st.button(
-                title,
-                key=f"conversation-{conversation_id}",
-                type="primary" if is_active else "secondary",
-            ):
-                st.session_state.conversation_id = conversation_id
-                st.session_state.messages = json.loads(saved_messages)
-                st.session_state.pop("pending_delete", None)
-                st.rerun()
+        with st.container(key=f"conversation-row-{row_state}-{conversation_id}"):
+            name_column, menu_column = st.columns(
+                [6, 1],
+                gap="small",
+                vertical_alignment="center",
+            )
 
-        with delete_column:
-            if st.button("-", key=f"delete-{conversation_id}", help="Delete this conversation"):
-                st.session_state.pending_delete = conversation_id
-                st.rerun()
+            with name_column:
+                if st.button(
+                    title,
+                    key=f"conversation-{conversation_id}",
+                    type="tertiary",
+                    width="stretch",
+                ):
+                    st.session_state.conversation_id = conversation_id
+                    st.session_state.messages = json.loads(saved_messages)
+                    st.session_state.pop("pending_delete", None)
+                    st.rerun()
 
-        if st.session_state.get("pending_delete") == conversation_id:
-            st.caption(f"Delete « {title} » ?")
-            confirm_column, cancel_column = st.columns(2)
+            with menu_column:
+                with st.popover(
+                    "⋯",
+                    key=f"conversation-menu-{conversation_id}",
+                    type="tertiary",
+                    help="Actions for this conversation",
+                ):
+                    has_exchange = any(
+                        message["role"] == "user"
+                        for message in json.loads(saved_messages)
+                    )
 
-            with confirm_column:
-                if st.button("Delete", key=f"confirm-{conversation_id}"):
+                    if st.button(
+                        "Rename",
+                        key=f"rename-action-{conversation_id}",
+                        disabled=not has_exchange,
+                        width="stretch",
+                    ):
+                        rename_target = (conversation_id, title)
+
+                    if st.button(
+                        "Delete",
+                        key=f"delete-action-{conversation_id}",
+                        width="stretch",
+                    ):
+                        st.session_state.pending_delete = conversation_id
+                        st.rerun()
+
+            if st.session_state.get("pending_delete") == conversation_id:
+                st.caption("Delete this conversation ?")
+                confirm, cancel = st.columns(2)
+
+                if confirm.button("Delete", key=f"confirm-{conversation_id}"):
                     delete_conversation(conversation_id)
-                    st.session_state.get("agent_sessions", {}).pop(conversation_id, None)
+                    st.session_state.get("agent_sessions", {}).pop(
+                        conversation_id, None
+                    )
 
                     if is_active:
                         st.session_state.conversation_id = uuid4().hex
@@ -293,10 +457,12 @@ with st.sidebar:
                     st.session_state.pop("pending_delete", None)
                     st.rerun()
 
-            with cancel_column:
-                if st.button("Cancel", key=f"cancel-{conversation_id}"):
+                if cancel.button("Cancel", key=f"cancel-{conversation_id}"):
                     st.session_state.pop("pending_delete", None)
                     st.rerun()
+
+if rename_target is not None:
+    show_rename_dialog(*rename_target)
 
 with sources_panel.container():
     for message_index, message in enumerate(st.session_state.messages):
