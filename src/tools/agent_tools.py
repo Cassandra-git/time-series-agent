@@ -26,6 +26,7 @@ from services.data_loader import inspect_dataset as audit_dataset
 
 from tools import analysis_tools
 from tools.analytics_tools import analyze_trend, compare_periods, detect_anomalies
+from tools.engine_tools import find_wear_sensors, fleet_overview, plot_before_failure
 
 from tools.visualisation_tools import (
     plot_boxplot_tool,
@@ -243,6 +244,9 @@ def make_agent_tools(processed_dir: str) -> list:
         detect_anomalies,
         analyze_trend,
         compare_periods,
+        fleet_overview,
+        find_wear_sensors,
+        plot_before_failure,
         plot_time_series,
         plot_histogram,
         plot_boxplot,

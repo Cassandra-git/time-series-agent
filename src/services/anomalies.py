@@ -1,16 +1,20 @@
 import plotly.graph_objects as go
 
+from services.engines import keep_unit, unit_title
 from services.plotting import check_numeric, load_data
 
 MAX_ANOMALIES = 10  # number of anomalies returned in detail
 
 
-def detect_anomalies(parquet_path, column, time_col, window=24, threshold=3.0):
+def detect_anomalies(parquet_path, column, time_col, window=24, threshold=3.0, unit_col=None, unit=None):
     """Find the points that are far from the values just before them.
 
+    unit_col / unit: keep only one unit (for example engine_id = 12).
     Returns a summary and a figure with the anomalies in red.
     """
-    df = load_data(parquet_path, time_col, columns=[column]).dropna()
+    columns = [column, unit_col] if unit_col else [column]
+    df = load_data(parquet_path, time_col, columns=columns).dropna()
+    df = keep_unit(df, unit_col, unit)
     check_numeric(df, [column])
     if window < 2:
         raise ValueError("window must be at least 2.")
@@ -32,10 +36,11 @@ def detect_anomalies(parquet_path, column, time_col, window=24, threshold=3.0):
         x=anomalies[time_col], y=anomalies[column],
         mode="markers", marker_color="red", name="Anomalies",
     ))
-    fig.update_layout(title=f"Anomalies in {column}", xaxis_title=time_col, yaxis_title=column)
+    fig.update_layout(title=f"Anomalies in {column}{unit_title(unit_col, unit)}", xaxis_title=time_col, yaxis_title=column)
 
     result = {
         "column": column,
+        "unit": unit,
         "points_checked": int(df["score"].notna().sum()),
         "anomaly_count": len(anomalies),
         "strongest_anomalies": [
