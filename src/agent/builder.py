@@ -311,12 +311,32 @@ class AgentSession:
         """Answer the question the agent is paused on."""
         return self._run(Command(resume=answer))
 
-    def _run(self,payload) -> Turn:
+    def can_retry(self) -> bool:
+        snapshot = self.agent.get_state(self.config)
+        return (
+            snapshot.next == ("agent",)
+            and not any(task.interrupts for task in snapshot.tasks)
+        )
+
+    def retry(self) -> tuple[str, Turn]:
+        """Resume a pending model call and return the original question."""
+        if not self.can_retry():
+            raise ValueError("No pending model call to retry.")
+
+        messages = self.state.get("messages", [])
+        for index in range(len(messages) - 1, -1, -1):
+            message = messages[index]
+            if isinstance(message, HumanMessage):
+                turn = self._run(None, before=index + 1)
+                return message.text, turn
+
+        raise ValueError("The original question is not found.")
+
+    def _run(self, payload, *, before: int | None = None) -> Turn:
         """Run or resume the graph and resolve selected evidence for the interface."""
 
-        before = len(
-            self.state.get("messages", [])
-        )
+        if before is None:
+            before = len(self.state.get("messages", []))
 
         start = perf_counter()
 

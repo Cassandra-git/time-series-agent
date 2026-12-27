@@ -33,6 +33,8 @@ dependencies = [
     "python-frontmatter>=1.3.0",
     "rank-bm25>=0.2.2",
     "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
+    "langgraph-checkpoint-sqlite>=3.1.3",
 ]
 
 [tool.setuptools.packages.find]
