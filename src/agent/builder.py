@@ -311,12 +311,32 @@ class AgentSession:
         """Answer the question the agent is paused on."""
         return self._run(Command(resume=answer))
 
-    def _run(self,payload) -> Turn:
+    def can_retry(self) -> bool:
+        snapshot = self.agent.get_state(self.config)
+        return (
+            snapshot.next == ("agent",)
+            and not any(task.interrupts for task in snapshot.tasks)
+        )
+
+    def retry(self) -> tuple[str, Turn]:
+        """Resume a pending model call and return the original question."""
+        if not self.can_retry():
+            raise ValueError("No pending model call to retry.")
+
+        messages = self.state.get("messages", [])
+        for index in range(len(messages) - 1, -1, -1):
+            message = messages[index]
+            if isinstance(message, HumanMessage):
+                turn = self._run(None, before=index + 1)
+                return message.text, turn
+
+        raise ValueError("The original question is not found.")
+
+    def _run(self, payload, *, before: int | None = None) -> Turn:
         """Run or resume the graph and resolve selected evidence for the interface."""
 
-        before = len(
-            self.state.get("messages", [])
-        )
+        if before is None:
+            before = len(self.state.get("messages", []))
 
         start = perf_counter()
 
@@ -396,6 +416,13 @@ class AgentSession:
                 turn.rag_metrics["selected_chunks"] = len(turn.scientific_passages)
                 turn.rag_metrics["evidence_status"] = turn.evidence_status
 
+            elif (
+                isinstance(last_message, ToolMessage)
+                and last_message.name == "clean_dataset"
+            ):
+
+                turn.answer = cleaning_summary(last_message.content)
+
             else:
 
                 turn.answer = (
@@ -404,6 +431,36 @@ class AgentSession:
                 )
 
         return turn
+
+
+def cleaning_summary(content: str) -> str:
+    """Short text written from the clean_dataset result, without calling the model."""
+    try:
+        result = json.loads(content)
+    except ValueError:
+        return content
+    if "error" in result:
+        return f"The data could not be prepared: {result['error']}"
+
+    applied = [
+        f"{op['operation']} on {op['column']}" if op.get("column") else op["operation"]
+        for op in result.get("approved_operations", [])
+    ]
+    before, after = result.get("rows_before_after", ["?", "?"])
+    missing = result.get("missing_values_after") or {}
+
+    lines = [f"The data is ready ({result.get('cleaned_dataset')})."]
+    lines.append("Operations applied: " + (", ".join(applied) if applied else "none") + ".")
+    lines.append(f"Rows: {before} before, {after} after.")
+    if missing:
+        lines.append("Columns still with missing values: "
+                     + ", ".join(f"{name} ({count})" for name, count in missing.items()) + ".")
+    else:
+        lines.append("No missing values left.")
+    for warning in result.get("warnings", []):
+        lines.append(f"Warning: {warning}")
+    lines.append("You can now ask your questions.")
+    return "\n".join(lines)
 
 
 def _figure_path(content) -> str | None:

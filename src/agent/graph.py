@@ -282,7 +282,7 @@ def validate_temporal_answer(answer: dict, report: dict) -> dict:
     if kind in {'datetime', 'date', 'time'}:
         if columns[column] in {'String', 'Utf8'} and (not fmt):
             raise ValueError('A format is required for textual dates/times.')
-    if kind in {'implicit', 'sample_index'} and rate is None:
+    if kind == 'implicit' and rate is None:
         raise ValueError('A sampling rate is required.')
     if rate is not None:
         if isinstance(rate, bool) or not isinstance(rate, (int, float)) or (not math.isfinite(rate)) or (rate <= 0):
@@ -397,7 +397,9 @@ def clarify_recommendations_node(state: AgentState) -> dict:
     recs = state.get('cleaning_proposals', [])
     if not any((c.get('missing_count') for c in state['quality_audit'].get('columns', []))) and (not state['quality_audit'].get('outlier_summary')):
         return {}
-    questions = ['Cause des lacunes (panne / mesure / inconnue) ?', 'Les outliers IQR sont-ils des pics réels, des erreurs, ou inconnus ?', 'Ajustements facultatifs colonne=méthode, séparés par des virgules (ex. ASE_NO2=median, QDP_CO=median, QDP_CO=outlier_drop). Méthodes : keep, median, mean, linear, forward, backward, drop, unknown (catégories), outlier_drop (suppression de lignes IQR). Entrée = conserver les propositions.']
+    # Example taken from the columns of this file, not from a fixed dataset.
+    example = next((c['name'] for c in state['quality_audit'].get('columns', []) if c.get('missing_count')), 'colonne')
+    questions = ['Cause des lacunes (panne / mesure / inconnue) ?', 'Les outliers IQR sont-ils des pics réels, des erreurs, ou inconnus ?', f'Ajustements facultatifs colonne=méthode, séparés par des virgules (ex. {example}=median). Méthodes : keep, median, mean, linear, forward, backward, drop, unknown (catégories), outlier_drop (suppression de lignes IQR). Entrée = conserver les propositions.']
     answer = interrupt({'type': 'cleaning_clarification', 'questions': questions, 'message': 'Trois réponses maximum, sans confirmation répétée.', 'recommendations': recs, 'outlier_columns': [x['column'] for x in state['quality_audit'].get('outlier_summary', [])], 'missing_columns': [c['name'] for c in state['quality_audit'].get('columns', []) if c.get('missing_count')], 'dtypes': {col['name']: str(col.get('dtype', '')) for col in state['quality_audit'].get('columns', [])}})
     if not isinstance(answer, dict):
         raise ValueError('Invalid clarification response')
@@ -668,6 +670,8 @@ def ask_temporal_answer(payload: dict) -> dict:
         print('Example: 1000 Hz means 1000 measurements per second.')
         while True:
             raw = input('Enter the sampling rate in Hz (e.g. 1000): ').strip()
+            if not raw and kind == 'sample_index':
+                break  # cycles or row numbers: no rate needed
             try:
                 rate = float(raw)
                 if math.isfinite(rate) and rate > 0:
