@@ -19,7 +19,6 @@ HISTORY_DB = Path(__file__).resolve().parents[1] / "runtime" / "ui_history.sqlit
 
 CHECKPOINT_DB = HISTORY_DB.with_name("agent_checkpoints.sqlite3")
 
-SAMPLE_DATASET = HISTORY_DB.parent.parent / "datasets" / "sample" / "ASE4.csv"
 
 @st.cache_resource
 def get_checkpointer():
@@ -51,11 +50,11 @@ def get_agent_session(conversation_id):
                 for message in reversed(st.session_state.messages)
                 if message["role"] == "source"
             ),
-            str(SAMPLE_DATASET),
+            None,
         )
 
         state = session.state
-        if not state.get("dataset_path") or state.get("source_path") != source_path:
+        if source_path and (not state.get("dataset_path") or state.get("source_path") != source_path):
             session.load_dataset(source_path)
 
         sessions[conversation_id] = session
@@ -76,7 +75,7 @@ def cleaning_form(payload):
             names = [column["name"] for column in payload["columns"]]
             temporal_kind = st.selectbox("How is time represented?", payload["temporal_kinds"])
             column = st.selectbox("Time column (none for implicit / none)", [None, *names])
-            rate = st.number_input("Sampling rate in Hz (sample_index or implicit only)", min_value=0.0)
+            rate = st.number_input("Sampling rate in Hz (needed for implicit, optional otherwise)", min_value=0.0)
             answer = {
                 "column": column,
                 "temporal_kind": temporal_kind,

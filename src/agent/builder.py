@@ -416,6 +416,13 @@ class AgentSession:
                 turn.rag_metrics["selected_chunks"] = len(turn.scientific_passages)
                 turn.rag_metrics["evidence_status"] = turn.evidence_status
 
+            elif (
+                isinstance(last_message, ToolMessage)
+                and last_message.name == "clean_dataset"
+            ):
+
+                turn.answer = cleaning_summary(last_message.content)
+
             else:
 
                 turn.answer = (
@@ -424,6 +431,36 @@ class AgentSession:
                 )
 
         return turn
+
+
+def cleaning_summary(content: str) -> str:
+    """Short text written from the clean_dataset result, without calling the model."""
+    try:
+        result = json.loads(content)
+    except ValueError:
+        return content
+    if "error" in result:
+        return f"The data could not be prepared: {result['error']}"
+
+    applied = [
+        f"{op['operation']} on {op['column']}" if op.get("column") else op["operation"]
+        for op in result.get("approved_operations", [])
+    ]
+    before, after = result.get("rows_before_after", ["?", "?"])
+    missing = result.get("missing_values_after") or {}
+
+    lines = [f"The data is ready ({result.get('cleaned_dataset')})."]
+    lines.append("Operations applied: " + (", ".join(applied) if applied else "none") + ".")
+    lines.append(f"Rows: {before} before, {after} after.")
+    if missing:
+        lines.append("Columns still with missing values: "
+                     + ", ".join(f"{name} ({count})" for name, count in missing.items()) + ".")
+    else:
+        lines.append("No missing values left.")
+    for warning in result.get("warnings", []):
+        lines.append(f"Warning: {warning}")
+    lines.append("You can now ask your questions.")
+    return "\n".join(lines)
 
 
 def _figure_path(content) -> str | None:

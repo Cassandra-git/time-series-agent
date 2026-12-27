@@ -174,7 +174,8 @@ def test_cleaning_questions_reach_the_user_and_the_cleaned_file_becomes_active(m
 
     assert asked[0] == "completeness_requirement"
     assert asked[-1] == "cleaning_approval"
-    assert turn.answer == "Données nettoyées."
+    assert turn.answer.startswith("The data is ready")
+    assert "handle_missing on temperature" in turn.answer
     state = session.state
     assert state["cleaned"] is True
     assert state["dataset_path"] != raw_path
@@ -199,8 +200,30 @@ def test_cleaning_starts_by_itself_after_loading(make_session, csv_path):
             answer = {"approved_ids": [], "extra_recommendations": []}
         turn = session.resume(answer)
 
-    assert turn.answer == "The data is cleaned."
+    assert turn.answer.startswith("The data is ready")
     assert session.state["cleaned"] is True
-    # The model is called only once, after the cleaning, to sum it up.
-    assert len(model.seen) == 1
-    assert "answer in English" in model.seen[0][0].content
+    # The summary is written by the code: the model is not called.
+    assert model.seen == []
+
+
+def test_cycles_do_not_need_a_sampling_rate():
+    from agent.graph import validate_temporal_answer
+
+    report = {"columns": [{"name": "cycle", "dtype": "Int64"}]}
+    answer = {"column": "cycle", "temporal_kind": "sample_index", "target_dtype": "Int64",
+              "format": None, "sampling_rate_hz": None}
+    assert validate_temporal_answer(answer, report)["sampling_rate_hz"] is None
+
+
+def test_cleaning_example_uses_the_columns_of_the_file(make_session, csv_path):
+    session, _ = make_session(AIMessage(content="Done."))
+    session.load_dataset(str(csv_path))
+    turn = session.start_cleaning()
+    while turn.question["type"] != "cleaning_clarification":
+        turn = session.resume("no")
+    assert "ex. temperature=median" in turn.question["questions"][2]
+
+
+def test_prompt_answers_in_english_by_default():
+    from agent.prompts import SYSTEM_PROMPT
+    assert "answer in English" in SYSTEM_PROMPT

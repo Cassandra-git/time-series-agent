@@ -54,8 +54,8 @@ def _dataset(state: dict) -> str:
     return path
 
 
-def _reply(call_id: str, content: dict, **update) -> Command:
-    message = ToolMessage(json.dumps(content, ensure_ascii=False, default=str), tool_call_id=call_id)
+def _reply(call_id: str, content: dict, name: str | None = None, **update) -> Command:
+    message = ToolMessage(json.dumps(content, ensure_ascii=False, default=str), tool_call_id=call_id, name=name)
     return Command(update={**update, "messages": [message]})
 
 
@@ -105,7 +105,7 @@ def make_agent_tools(processed_dir: str) -> list:
             "columns": [{k: c.get(k) for k in keep} for c in report["columns"]],
         }
 
-    @tool
+    @tool(return_direct=True)  # the session writes the summary, see cleaning_summary
     def clean_dataset(state: State, tool_call_id: CallId) -> Command:
         """Start the guided cleaning workflow (audit, questions to the user, approval, export).
 
@@ -130,7 +130,7 @@ def make_agent_tools(processed_dir: str) -> list:
             "missing_values_after": outcome["check"]["after"]["missing"],
             "warnings": outcome["check"]["warnings"],
         }
-        return _reply(tool_call_id, content, dataset_path=outcome["parquet_path"], cleaned=True)
+        return _reply(tool_call_id, content, name="clean_dataset", dataset_path=outcome["parquet_path"], cleaned=True)
 
     # ------------------------------------------------------------ statistics
 
