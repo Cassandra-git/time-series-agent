@@ -61,21 +61,79 @@ def get_agent_session(conversation_id):
 
     return sessions[conversation_id]
 
+# English choices shown to the user -> words expected by the cleaning workflow (agent/graph.py).
+MISSING_CAUSES = {
+    "A sensor or system failure": "panne",
+    "Some measurements were not taken": "mesure",
+    "I don't know": "inconnue",
+}
+OUTLIER_MEANINGS = {
+    "Real events, keep them": "pics réels",
+    "Measurement errors": "erreurs",
+    "I don't know": "inconnus",
+}
+TIME_KINDS = {
+    "datetime": "Date and time (2026-01-01 14:30:00)",
+    "date": "Date only (2026-01-01)",
+    "time": "Time only (14:30:00)",
+    "unix_s": "Seconds since 1970 (Unix time)",
+    "unix_ms": "Milliseconds since 1970 (Unix time)",
+    "elapsed_s": "Seconds since the start of the recording",
+    "sample_index": "A counter: cycle, step or row number",
+    "implicit": "No time column, measurements at a fixed rate",
+    "none": "No notion of time",
+}
+MISSING_METHODS = {
+    "median": "the median of the column",
+    "mean": "the mean of the column",
+    "linear": "a straight line between the neighbouring values",
+    "forward": "the previous value",
+    "backward": "the next value",
+    "unknown": "the category 'unknown'",
+}
+
+
+def describe_operation(rec):
+    """Plain English sentence for one proposed cleaning operation."""
+    column = rec.get("column")
+    parameters = rec.get("parameters", {})
+    method = parameters.get("method")
+    if rec["operation"] == "handle_missing" and method == "drop":
+        return f"Remove the rows where {column} is missing"
+    if rec["operation"] in {"handle_missing", "handle_nan", "interpolate"}:
+        return f"Fill the missing values of {column} with {MISSING_METHODS.get(method, method)}"
+    if rec["operation"] == "handle_outliers":
+        return f"Remove the rows where {column} has an unusual value (outlier)"
+    if rec["operation"] == "remove_duplicates":
+        return "Remove the duplicated rows"
+    return f"{rec['operation']} on {column} {parameters}"
+
+
 def cleaning_form(payload):
     """Show one question of the cleaning workflow. Return the answer once sent, else None."""
     kind = payload.get("type")
     with st.form(key=f"cleaning-{kind}"):
         st.markdown("**Data preparation**")
-        if payload.get("message"):
-            st.caption(payload["message"])
 
         if kind == "completeness_requirement":
-            answer = st.radio(payload["question"], payload["choices"], horizontal=True)
+            choices = {"Yes": "yes", "No": "no", "I don't know": "unknown"}
+            choice = st.radio(
+                "Do the next steps need a file with no missing values at all?",
+                list(choices), index=1, horizontal=True,
+                help="Charts and statistics work with missing values. Some models do not.",
+            )
+            answer = choices[choice]
         elif kind == "temporal_clarification":
+            st.caption("No date column was found. Tell the agent how time is stored in the file.")
             names = [column["name"] for column in payload["columns"]]
-            temporal_kind = st.selectbox("How is time represented?", payload["temporal_kinds"])
-            column = st.selectbox("Time column (none for implicit / none)", [None, *names])
-            rate = st.number_input("Sampling rate in Hz (needed for implicit, optional otherwise)", min_value=0.0)
+            temporal_kind = st.selectbox(
+                "How is time represented?", payload["temporal_kinds"],
+                format_func=lambda kind: TIME_KINDS.get(kind, kind),
+            )
+            column = st.selectbox("Which column holds the time?", [None, *names],
+                                  format_func=lambda name: name or "(no column)")
+            rate = st.number_input(
+                "Measurements per second, in Hz (only needed without a time column)", min_value=0.0)
             answer = {
                 "column": column,
                 "temporal_kind": temporal_kind,
@@ -84,19 +142,41 @@ def cleaning_form(payload):
                 "sampling_rate_hz": rate or None,
             }
         elif kind == "cleaning_clarification":
+            st.caption("Some values are missing or unusual. Your answers help choose how to treat them.")
+            cause = st.radio("Why are some values missing?", list(MISSING_CAUSES))
+            meaning = st.radio("Are the unusual values (outliers) real events or errors?",
+                               list(OUTLIER_MEANINGS))
+            adjustments = st.text_input(
+                "Optional: choose the treatment of a column yourself",
+                placeholder="e.g. temperature=median",
+                help="Write column=method, separated by commas. Methods: keep, median, mean, "
+                     "linear, forward, backward, drop, outlier_drop. Leave empty to keep the proposals.",
+            )
             answer = {
-                f"question_{number}": st.text_input(text)
-                for number, text in enumerate(payload["questions"], start=1)
+                "question_1": MISSING_CAUSES[cause],
+                "question_2": OUTLIER_MEANINGS[meaning],
+                "question_3": adjustments,
             }
         elif kind == "cleaning_approval":
             proposed = {
-                rec["id"]: f"{rec.get('column')}: {rec['operation']} {rec.get('parameters', {})}"
+                rec["id"]: describe_operation(rec)
                 for rec in payload["recommendations"]
                 if rec.get("technical_status") == "valid"
                 and rec.get("parameters", {}).get("method") != "keep"
             }
-            if not proposed:
+            kept = [
+                rec["column"] for rec in payload["recommendations"]
+                if rec.get("parameters", {}).get("method") == "keep"
+            ]
+            if proposed:
+                st.caption("Untick an operation to skip it. The original file is never changed.")
+            else:
                 st.write("No cleaning operation is proposed.")
+            if kept:
+                st.caption(
+                    "Missing values left as they are in: " + ", ".join(kept)
+                    + ". To treat them, answer the previous step with column=method."
+                )
             chosen = st.multiselect(
                 "Operations to apply", list(proposed), default=list(proposed), format_func=proposed.get
             )
@@ -108,7 +188,7 @@ def cleaning_form(payload):
         if not st.form_submit_button("Send"):
             return None
 
-    # "column=method" pairs are expected in the third clarification answer.
+    # "column=method" pairs are expected in the optional adjustments.
     adjustments = answer.get("question_3", "") if isinstance(answer, dict) else ""
     if any(part.strip() and "=" not in part for part in adjustments.split(",")):
         st.error("Write the adjustments as column=method, separated by commas.")

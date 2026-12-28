@@ -6,6 +6,8 @@ selection, and final JSON output. Raw evidence and sources are displayed by
 Python, not reproduced by Qwen.
 """
 
+import polars as pl
+
 SYSTEM_PROMPT = """\
 You are a time series analysis assistant for engineers. You analyse the user's \
 dataset only through your tools: never invent numbers, column names or charts.
@@ -21,10 +23,6 @@ Do not call it again on a dataset that is already cleaned. The user answers the 
 cleaning questions directly; do not ask them yourself.
 - For statistics on the whole file, call describe_column and do not ask for dates. \
 Use describe_period only when the user gives a time window.
-- If the dataset contains several engines (or machines), for example an engine_id column, \
-call fleet_overview first, and give unit_col and unit to analyse a single engine.
-- To find which sensors change with wear, call find_wear_sensors, then get_sensors_definitions \
-to explain them.
 - If the requested column or time window is ambiguous, ask a short question instead of guessing.
 - Use the same column and time bounds for related charts and statistics.
 - After a chart tool succeeds, say what the chart shows; the interface displays it.
@@ -255,10 +253,50 @@ Scientific documentation retrieval is disabled.
   and engineering hypotheses.
 """
 
+UNITS_RULE = """\
+This dataset contains several units in the column {unit}. Call fleet_overview first, \
+and give unit_col='{unit}' and unit to analyse a single one. To find which columns \
+change with wear, call find_wear_sensors, then get_sensors_definitions to explain them."""
+
+UNIT_WORDS = ("id", "unit", "engine", "machine")
+
+
+def _time_column(data):
+    """First date or datetime column, if any."""
+    for name, dtype in data.collect_schema().items():
+        if dtype.is_temporal():
+            return name
+    return None
+
+
+def _unit_column(data):
+    """Integer column that identifies several units (e.g. engine_id), if any."""
+    for name, dtype in data.collect_schema().items():
+        words = name.lower().replace("-", "_").replace(" ", "_").split("_")
+        if not dtype.is_integer() or not any(word in UNIT_WORDS for word in words):
+            continue
+        counts = data.select(pl.col(name).n_unique().alias("units"), pl.len().alias("rows")).collect()
+        units, rows = counts["units"][0], counts["rows"][0]
+        if 2 <= units < rows:  # several units, each one seen more than once
+            return name
+    return None
+
+
 def dataset_context(state: dict) -> str:
     """Describe the active dataset so the model knows what it is working on."""
     path = state.get("dataset_path")
     if not path:
         return "No dataset is loaded yet."
     status = "cleaned" if state.get("cleaned") else "raw (not cleaned yet)"
-    return f"Active dataset: {state.get('dataset_name') or path} ({status})."
+    text = f"Active dataset: {state.get('dataset_name') or path} ({status})."
+    try:
+        data = pl.scan_parquet(path)
+        time_column = _time_column(data)
+        unit_column = _unit_column(data)
+    except Exception:
+        return text  # the file cannot be read: keep the short description
+    if time_column:
+        text += f" Time column: {time_column}."
+    if unit_column:
+        text += "\n" + UNITS_RULE.format(unit=unit_column)
+    return text

@@ -227,3 +227,21 @@ def test_cleaning_example_uses_the_columns_of_the_file(make_session, csv_path):
 def test_prompt_answers_in_english_by_default():
     from agent.prompts import SYSTEM_PROMPT
     assert "answer in English" in SYSTEM_PROMPT
+
+
+def test_engine_rule_only_for_datasets_with_units(tmp_path, csv_path):
+    from agent.prompts import SYSTEM_PROMPT, dataset_context
+    from services.data_loader import convert_to_parquet
+    from test_engines import fleet_rows
+
+    assert "engine_id" not in SYSTEM_PROMPT
+
+    sensors = dataset_context({"dataset_path": str(convert_to_parquet(csv_path, tmp_path))})
+    assert "Time column: timestamp" in sensors
+    assert "fleet_overview" not in sensors
+
+    fleet_path = tmp_path / "fleet.parquet"
+    pl.DataFrame(fleet_rows()).write_parquet(fleet_path)
+    fleet = dataset_context({"dataset_path": str(fleet_path)})
+    assert "fleet_overview" in fleet
+    assert "unit_col='engine_id'" in fleet
