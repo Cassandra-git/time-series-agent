@@ -147,10 +147,17 @@ def cleaning_form(payload):
             meaning = st.radio("Are the unusual values (outliers) real events or errors?",
                                list(OUTLIER_MEANINGS))
             adjustments = st.text_input(
-                "Optional: choose the treatment of a column yourself",
-                placeholder="e.g. temperature=median",
-                help="Write column=method, separated by commas. Methods: keep, median, mean, "
-                     "linear, forward, backward, drop, outlier_drop. Leave empty to keep the proposals.",
+                "Optional: choose the treatment of some columns yourself",
+                placeholder="e.g. temperature=median, pressure=linear, humidity=outlier_drop",
+            )
+            st.caption(
+                "Write column=method, separated by commas. Leave empty to keep the proposals.  \n"
+                "Columns with missing values: " + (", ".join(payload.get("missing_columns", [])) or "none")
+                + ". Columns with unusual values: " + (", ".join(payload.get("outlier_columns", [])) or "none")
+                + ".  \nMethods for missing values: keep (leave them), median, mean, "
+                "linear (straight line between neighbours), forward (previous value), "
+                "backward (next value), drop (remove the rows), unknown (text columns only).  \n"
+                "Method for unusual values: outlier_drop (remove the rows)."
             )
             answer = {
                 "question_1": MISSING_CAUSES[cause],
