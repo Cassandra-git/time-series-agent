@@ -203,6 +203,71 @@ def cleaning_form(payload):
     return answer
 
 
+def display_scientific_evidence(passages):
+    """Display selected scientific passages and their references."""
+
+    if not passages:
+        return
+
+    st.markdown("#### Scientific documentation")
+
+    for passage in passages:
+
+        st.markdown(
+            f"**[{passage['evidence_id']}] "
+            f"{passage.get('title', '')}**"
+        )
+
+        st.caption(f"Fiche: {passage.get('fiche_id')}")
+
+        st.markdown(passage["content"])
+
+        sources = passage.get("sources")
+
+        if isinstance(sources, str):
+            try:
+                sources = json.loads(sources)
+            except ValueError:
+                sources = [sources]
+
+        if isinstance(sources, (dict, str)):
+            sources = [sources]
+
+        if sources:
+
+            st.markdown("**References:**")
+
+            for source in sources:
+
+                if isinstance(source, dict):
+
+                    reference = (
+                        source.get("reference")
+                        or source.get("document")
+                        or "Unknown reference"
+                    )
+
+                    details = []
+
+                    if source.get("pdf_page") is not None:
+                        details.append(
+                            f"PDF page {source['pdf_page']}"
+                        )
+
+                    if source.get("locator"):
+                        details.append(str(source["locator"]))
+
+                    if details:
+                        reference += " — " + ", ".join(details)
+
+                    st.markdown(f"- {reference}")
+
+                else:
+                    st.markdown(f"- {source}")
+
+        st.divider()
+
+
 def read_conversations():
     HISTORY_DB.parent.mkdir(parents=True, exist_ok=True)
 
@@ -220,6 +285,7 @@ def read_conversations():
             FROM conversations
             ORDER BY updated_at DESC, title
         """).fetchall()
+
 
 def save_conversation(conversation_id, messages, new_title=None):
     title_text = next(
@@ -245,12 +311,14 @@ def save_conversation(conversation_id, messages, new_title=None):
             (conversation_id, title, json.dumps(messages, ensure_ascii=False), new_title),
         )
 
+
 def rename_conversation(conversation_id, title):
     with closing(sqlite3.connect(HISTORY_DB)) as connection, connection:
         connection.execute(
             "UPDATE conversations SET title = ? WHERE id = ?",
             (title, conversation_id),
         )
+
 
 def delete_conversation(conversation_id):
     get_checkpointer().delete_thread(conversation_id)
@@ -259,6 +327,7 @@ def delete_conversation(conversation_id):
             "DELETE FROM conversations WHERE id = ?",
             (conversation_id,),
         )
+
 
 @st.dialog("Rename conversation")
 def show_rename_dialog(conversation_id, current_title):
@@ -454,6 +523,8 @@ if question and question.strip() and cleaning_waits:
     st.info("The file is being prepared: answer the questions below, then ask your question.")
     question = ""
 
+current_evidence = {}
+
 if question and question.strip():
     question_text = question.strip()
     conversation_id = st.session_state.conversation_id
@@ -476,7 +547,7 @@ if question and question.strip():
                     conversations = read_conversations()
 
                 turn = session.send(question_text)
-
+                
     except (ConnectError, TimeoutException):
         if session.can_retry():
             st.error("Ollama is unavailable. Start it, then send /retry.")
@@ -518,6 +589,9 @@ if question and question.strip():
 
             save_conversation(conversation_id, messages, new_title=new_title)
             st.session_state.messages = messages
+            current_evidence[
+                (conversation_id, len(messages) - 1)
+            ] = turn.scientific_passages
             conversations = read_conversations()
         else:
             st.warning("The agent has returned an empty response.")
@@ -653,6 +727,13 @@ for message_index, message in enumerate(st.session_state.messages):
                         f"{message_index}-{figure_index}"
                     ),
                 )
+
+            display_scientific_evidence(
+                current_evidence.get(
+                    (st.session_state.conversation_id, message_index),
+                    []
+                )
+            )
 
 
 # Cleaning workflow: it starts after an upload, then shows one form per question.
