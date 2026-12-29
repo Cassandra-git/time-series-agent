@@ -523,8 +523,6 @@ if question and question.strip() and cleaning_waits:
     st.info("The file is being prepared: answer the questions below, then ask your question.")
     question = ""
 
-current_evidence = {}
-
 if question and question.strip():
     question_text = question.strip()
     conversation_id = st.session_state.conversation_id
@@ -566,6 +564,7 @@ if question and question.strip():
                     "role": "assistant",
                     "text": turn.answer,
                     "figures": turn.figures,
+                    "scientific_passages": turn.scientific_passages,
                 },
             ]
             new_title = None
@@ -589,9 +588,6 @@ if question and question.strip():
 
             save_conversation(conversation_id, messages, new_title=new_title)
             st.session_state.messages = messages
-            current_evidence[
-                (conversation_id, len(messages) - 1)
-            ] = turn.scientific_passages
             conversations = read_conversations()
         else:
             st.warning("The agent has returned an empty response.")
@@ -729,9 +725,7 @@ for message_index, message in enumerate(st.session_state.messages):
                 )
 
             display_scientific_evidence(
-                current_evidence.get(
-                    (st.session_state.conversation_id, message_index),
-                    []
+                message.get("scientific_passages", []
                 )
             )
 
@@ -759,7 +753,7 @@ if cleaning_turn is not None:
         st.session_state.pop("pending_question", None)
         messages = [
             *st.session_state.messages,
-            {"role": "assistant", "text": cleaning_turn.answer, "figures": cleaning_turn.figures},
+            {"role": "assistant", "text": cleaning_turn.answer, "figures": cleaning_turn.figures, "scientific_passages": cleaning_turn.scientific_passages,},
         ]
         save_conversation(conversation_id, messages)
         st.session_state.messages = messages
