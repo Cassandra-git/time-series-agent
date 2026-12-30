@@ -112,7 +112,7 @@ time-series-agent/
 │       └── tests.yml
 │
 ├── app/
-│   └── streamlit_app.py
+│   └── app.py
 │
 ├── src/
 │   └── ts_agent/
@@ -867,7 +867,7 @@ uv run pytest tests/test_services.py
 Run Streamlit:
 
 ```bash
-uv run streamlit run app/streamlit_app.py
+uv run streamlit run app/app.py
 ```
 
 ### 8. Update or Remove Dependencies
