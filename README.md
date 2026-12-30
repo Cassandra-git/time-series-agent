@@ -588,7 +588,114 @@ while connecting to `auth.docker.io`, check:
 
 This error is generally unrelated to Python or Qwen3:8b.
 
-## 10. Example User Requests
+## 10. Run the Streamlit Application
+
+The Streamlit interface provides access to the complete conversational AI agent, including data preprocessing, statistical analysis, interactive visualizations, scientific knowledge retrieval (RAG), and persistent conversation history.
+
+### 10.1. Prerequisites
+
+Before launching the application, ensure that:
+
+- The repository has been cloned.
+- Python 3.14 and uv are installed.
+- Project dependencies have been installed.
+- Ollama is running and accessible from the selected environment.
+- The `chroma_langchain_db/` directory is available at the root of the repository.
+
+Synchronize the project dependencies:
+
+```bash
+uv sync --locked
+```
+
+### 10.2. Download the Required Models
+
+The application requires two Ollama models:
+
+| Model | Purpose |
+|---|---|
+| `qwen3:8b` | Conversational agent and tool orchestration |
+| `mxbai-embed-large` | Vector embeddings for scientific knowledge retrieval (RAG) |
+
+Download both models from the terminal where Ollama is installed:
+
+```bash
+ollama pull qwen3:8b
+ollama pull mxbai-embed-large
+```
+
+Verify that both models are available:
+
+```bash
+ollama list
+```
+
+### 10.3. Configure Environment Variables
+
+Configure the Ollama connection according to the selected development environment.
+
+**Windows PowerShell:**
+
+```powershell
+$env:OLLAMA_HOST="http://localhost:11434"
+$env:OLLAMA_MODEL="qwen3:8b"
+$env:OLLAMA_EMBEDDING_MODEL="mxbai-embed-large"
+```
+
+**Ubuntu WSL 2:**
+
+After configuring Ollama on Windows as described in Section 8:
+
+```bash
+export OLLAMA_HOST="http://$(ip route show default | awk '{print $3; exit}'):11434"
+export OLLAMA_MODEL=qwen3:8b
+export OLLAMA_EMBEDDING_MODEL=mxbai-embed-large
+```
+
+The Ollama server must remain running while using the application.
+
+### 10.4. Launch the Application
+
+From the root directory of the repository, run:
+
+```bash
+uv run streamlit run app/app.py
+```
+
+Once the Streamlit server has started, open the following address in a web browser:
+
+```text
+http://localhost:8501
+```
+
+### 10.5. Use the Application
+
+The user can:
+
+- Create and manage conversations.
+- Upload CSV or Excel datasets.
+- Clean and preprocess data.
+- Perform statistical analyses.
+- Generate interactive visualizations.
+- Retrieve scientific knowledge through RAG.
+- Access scientific sources supporting the agent's responses.
+- Resume previous conversations.
+
+### 10.6. Stop and Restart the Application
+
+To stop the Streamlit server, press `Ctrl + C` in the terminal.
+
+To restart the application, run:
+
+```bash
+uv run streamlit run app/app.py
+```
+
+Conversation history and agent checkpoints are stored locally in the `runtime/` directory using SQLite databases.
+
+Previous conversations remain available after restarting the application, provided that these databases are preserved.
+
+## Example User Requests
 
 Once implemented, the agent should support requests such as:
 
