@@ -18,7 +18,7 @@ class Settings:
     # system prompt, the tool schemas (~3k tokens) and a few turns.
     num_ctx: int = 8192
     # Upper bound on LLM <-> tool round trips for one user message.
-    max_tool_rounds: int = 12
+    max_tool_rounds: int = 16
     # Where cleaned / converted Parquet files are written.
     processed_dir: str = "datasets/processed"
     # Where chart JSON files are written (read by tools/visualisation_tools.py).

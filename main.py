@@ -73,6 +73,7 @@ def finish_turn(session: AgentSession, turn: Turn, question: str, trace: list | 
     for call in calls:
         print(f"  [tool] {call['tool']}({json.dumps(call['arguments'], ensure_ascii=False)})")
     print(f"\n{turn.answer}")
+    display_scientific_evidence(turn)
     for figure in figures:
         print(f"  [chart] {figure}")
     if trace is not None:
@@ -166,11 +167,12 @@ def main() -> None:
     if args.dataset:
         session.load_dataset(args.dataset)
     print(f"Model: {settings.ollama_model} @ {settings.ollama_host}")
-
+    
     trace = [] if args.trace else None
     try:
         if args.dataset:
             finish_turn(session, session.start_cleaning(), "(cleaning after loading the dataset)", trace)
+     
         if args.question:
             run_turn(session, args.question, trace)
             
